@@ -150,15 +150,15 @@
           ],
           "source": "https://en.wikipedia.org/wiki/Bethpage_State_Park",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
-          "value": "The Black is the only true public course to host a U.S. Open. Its first tee carries the warning sign about the course being 'extremely difficult'.",
-          "source": "https://en.wikipedia.org/wiki/Bethpage_State_Park",
+          "value": "The Black was the first publicly owned and operated course to host a U.S. Open (2002). Its first tee carries a warning sign calling it 'An Extremely Difficult Course'.",
+          "source": "https://en.wikipedia.org/wiki/Bethpage_Black_Course",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "rankings": [
           {
@@ -285,8 +285,8 @@
           "value": "C.B. Macdonald and Seth Raynor",
           "source": "https://en.wikipedia.org/wiki/Sleepy_Hollow_Country_Club",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "yearOpened": {
           "value": 1911,
@@ -299,8 +299,8 @@
           "value": "private",
           "source": "https://en.wikipedia.org/wiki/Sleepy_Hollow_Country_Club",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Restored by Gil Hanse. Overlooks the Hudson from the former Vanderbilt estate.",
@@ -412,28 +412,28 @@
       "facts": {
         "architect": {
           "value": "Alister MacKenzie and Robert Hunter",
-          "source": "https://en.wikipedia.org/wiki/Meadow_Club",
+          "source": "https://www.thefriedegg.com/courses/meadow-club",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1927,
-          "source": "https://en.wikipedia.org/wiki/Meadow_Club",
+          "source": "https://www.thefriedegg.com/courses/meadow-club",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "private",
-          "source": "https://www.meadowclub.org/",
+          "source": "https://www.thefriedegg.com/courses/meadow-club",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "MacKenzie's first course design in the United States. Restored by Mike DeVries. The project this map lives in is named for him.",
-          "source": "https://en.wikipedia.org/wiki/Meadow_Club",
+          "source": "https://www.thefriedegg.com/courses/meadow-club",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -636,26 +636,26 @@
           "value": "George Fazio",
           "source": "https://en.wikipedia.org/wiki/Edgewood_Tahoe",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "yearOpened": {
           "value": 1968,
           "source": "https://en.wikipedia.org/wiki/Edgewood_Tahoe",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "resort",
           "source": "https://edgewoodtahoe.com/golf/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Hosts the American Century Championship celebrity tournament each July. Finishes on the shore of Lake Tahoe.",
-          "source": "https://en.wikipedia.org/wiki/Edgewood_Tahoe",
+          "source": "https://edgewoodtahoe.com/event/american-century-championship/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -756,21 +756,21 @@
       "facts": {
         "architect": {
           "value": "C.B. Macdonald and Seth Raynor",
-          "source": "https://en.wikipedia.org/wiki/The_Creek_Club",
+          "source": "https://www.thefriedegg.com/courses/the-creek",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1923,
-          "source": "https://en.wikipedia.org/wiki/The_Creek_Club",
+          "source": "https://golf.com/courses/the-creek/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "private",
-          "source": "https://en.wikipedia.org/wiki/The_Creek_Club",
+          "source": "https://www.thefriedegg.com/courses/the-creek",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -878,28 +878,28 @@
       "facts": {
         "architect": {
           "value": "Mike Strantz",
-          "source": "https://en.wikipedia.org/wiki/Tobacco_Road_Golf_Club",
+          "source": "https://tobaccoroadgolf.com/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1998,
-          "source": "https://en.wikipedia.org/wiki/Tobacco_Road_Golf_Club",
+          "source": "https://tobaccoroadgolf.com/need-to-know/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "public",
-          "source": "https://www.tobaccoroadgolf.com/",
+          "source": "https://golf.com/courses/tobacco-road-top-100-you-can-play/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "notes": {
           "value": "Built on a former sand quarry. Blind shots and enormous sand scars — one of the most polarising modern designs in America.",
-          "source": "https://en.wikipedia.org/wiki/Tobacco_Road_Golf_Club",
+          "source": "https://tobaccoroadgolf.com/golf/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -1007,21 +1007,21 @@
       "facts": {
         "architect": {
           "value": "Jack Nicklaus (Nicklaus Course); Tom Weiskopf (Ke'olu)",
-          "source": "https://en.wikipedia.org/wiki/Hualalai_Resort",
+          "source": "https://www.hualalairesort.com/golf/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1996,
-          "source": "https://en.wikipedia.org/wiki/Hualalai_Resort",
+          "source": "https://www.hualalairesort.com/our-story/history/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "resort",
-          "source": "https://en.wikipedia.org/wiki/Hualalai_Resort",
+          "source": "https://www.hualalairesort.com/golf/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -1193,24 +1193,24 @@
       "facts": {
         "architect": {
           "value": "Tom Fazio",
-          "source": "https://en.wikipedia.org/wiki/Pelican_Hill_Golf_Club",
+          "source": "https://pelicanhill.com/golf/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1991,
-          "source": "https://en.wikipedia.org/wiki/Pelican_Hill_Golf_Club",
+          "source": "https://fore.scga.org/featured/renaissance-at-pelican-hill",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "resort",
-          "source": "https://www.pelicanhill.com/golf/",
+          "source": "https://www.pelicanhillgolfclub.com/about",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [
@@ -1407,28 +1407,28 @@
       "facts": {
         "architect": {
           "value": "Gil Hanse, Jim Wagner and Geoff Shackelford",
-          "source": "https://en.wikipedia.org/wiki/Rustic_Canyon_Golf_Course",
+          "source": "https://golf.com/course/rustic-canyon-top-100-course-you-can-play/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 2002,
-          "source": "https://en.wikipedia.org/wiki/Rustic_Canyon_Golf_Course",
+          "source": "https://www.rusticcanyongolfcourse.com/",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "municipal",
-          "source": "https://www.rusticcanyongolfcourse.com/",
+          "source": "https://www.thefriedegg.com/courses/rustic-canyon-golf-course",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Widely cited as one of the best-value public courses in America — minimalist, ground-game design on a Ventura County wash.",
-          "source": "https://en.wikipedia.org/wiki/Rustic_Canyon_Golf_Course",
+          "source": "https://www.thefriedegg.com/courses/rustic-canyon-golf-course",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -1603,7 +1603,7 @@
       "facts": {
         "displayName": {
           "value": "Royal Westmoreland Golf Club",
-          "source": "https://www.royalwestmoreland.com/golf/",
+          "source": "https://www.visitbarbados.org/royal-westmoreland-golf-club",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -1612,15 +1612,15 @@
           "value": "Robert Trent Jones Jr.",
           "source": "https://www.royalwestmoreland.com/golf/",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "yearOpened": {
-          "value": 1994,
-          "source": "https://www.royalwestmoreland.com/golf/",
+          "value": 1995,
+          "source": "https://www.rtj2.com/portfolio/royal-westmoreland-quarry-ridge-nines",
           "confidence": "low",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "resort",
@@ -1841,8 +1841,8 @@
           "value": "Pete Dye",
           "source": "https://en.wikipedia.org/wiki/PGA_West",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "yearOpened": {
           "value": 1986,
@@ -1855,8 +1855,8 @@
           "value": "resort",
           "source": "https://www.pgawest.com/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Host of The American Express. The par-3 17th 'Alcatraz' is an island green cut into rock.",
@@ -2135,14 +2135,14 @@
       "facts": {
         "architect": {
           "value": "Tom Fazio (The Country Club)",
-          "source": "https://www.sandylane.com/golf",
+          "source": "https://www.sandylane.com/barbados-golf",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "resort",
-          "source": "https://www.sandylane.com/golf",
+          "source": "https://www.sandylane.com/barbados-golf",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -2252,15 +2252,15 @@
           "value": "Doug Carrick",
           "source": "https://www.tpc.com/toronto/",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "public",
           "source": "https://www.tpc.com/toronto/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [],
@@ -2422,14 +2422,14 @@
       "facts": {
         "architect": {
           "value": "Alister MacKenzie",
-          "source": "https://en.wikipedia.org/wiki/University_of_Michigan_Golf_Course",
+          "source": "https://mgoblue.com/sports/2017/6/16/facilities-golf-course-html",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1931,
-          "source": "https://en.wikipedia.org/wiki/University_of_Michigan_Golf_Course",
+          "source": "https://mgoblue.com/sports/2017/6/16/facilities-golf-course-html",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -2544,7 +2544,7 @@
       "facts": {
         "architect": {
           "value": "George C. Thomas Jr. and Billy Bell",
-          "source": "https://en.wikipedia.org/wiki/Ojai_Valley_Inn",
+          "source": "https://www.ojaivalleyinn.com/ojai-golf-course",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -2558,10 +2558,10 @@
         },
         "access": {
           "value": "resort",
-          "source": "https://www.ojaivalleyinn.com/golf",
+          "source": "https://www.ojaivalleyinn.com/ojai-golf-course",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [
@@ -3304,8 +3304,8 @@
           "value": "Arnold Palmer",
           "source": "https://www.midsouthclub.com/",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "resort",
@@ -3517,21 +3517,21 @@
       "facts": {
         "architect": {
           "value": "William F. Bell",
-          "source": "https://en.wikipedia.org/wiki/Sandpiper_Golf_Club",
+          "source": "https://www.golflink.com/golf-courses/ca/santa-barbara/sandpiper-golf-course",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1972,
-          "source": "https://en.wikipedia.org/wiki/Sandpiper_Golf_Club",
+          "source": "https://www.golflink.com/golf-courses/ca/santa-barbara/sandpiper-golf-course",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "public",
-          "source": "https://www.sandpipergolf.com/",
+          "source": "https://www.golflink.com/golf-courses/ca/santa-barbara/sandpiper-golf-course",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -3673,7 +3673,7 @@
       "facts": {
         "architect": {
           "value": "Tom Fazio (Raptor)",
-          "source": "https://en.wikipedia.org/wiki/Grayhawk_Golf_Club",
+          "source": "https://grayhawkgolf.com/golf-overview/raptor-course/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -3682,15 +3682,15 @@
           "value": "public",
           "source": "https://www.grayhawkgolf.com/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
-          "value": "Hosted the NCAA Division I championships 2020-2023.",
-          "source": "https://en.wikipedia.org/wiki/Grayhawk_Golf_Club",
+          "value": "Hosted the NCAA Division I men's and women's golf championships 2021-2023.",
+          "source": "https://grayhawkgolf.com/golf-overview/ncaa-golf-championships/",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [],
@@ -4276,12 +4276,12 @@
           "value": "TPC Scottsdale (Champions)",
           "source": "https://www.tpc.com/scottsdale/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "resort",
-          "source": "https://www.tpc.com/scottsdale/",
+          "source": "https://en.wikipedia.org/wiki/TPC_Scottsdale",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -4290,8 +4290,8 @@
           "value": "The Champions Course, not the Stadium Course that hosts the WM Phoenix Open.",
           "source": "https://www.tpc.com/scottsdale/",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [],
@@ -6970,17 +6970,17 @@
         },
         "yearOpened": {
           "value": 1949,
-          "source": "https://en.wikipedia.org/wiki/Rancho_Park_Golf_Course",
+          "source": "https://golf.lacity.gov/course_rancho_park/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "municipal",
-          "source": "https://www.laparks.org/golf/course/rancho-park",
+          "source": "https://golf.lacity.gov/course_rancho_park/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Reputedly one of the busiest golf courses in the United States. Your single most-played course — 10 rounds.",
@@ -7112,7 +7112,7 @@
       "facts": {
         "architect": {
           "value": "George C. Thomas Jr. (Wilson)",
-          "source": "https://en.wikipedia.org/wiki/Griffith_Park",
+          "source": "https://fore.scga.org/classic-course/a-centennial-celebration-100-years-of-golf-at-griffith-park",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
@@ -7126,10 +7126,10 @@
         },
         "access": {
           "value": "municipal",
-          "source": "https://www.laparks.org/golf/course/griffith-park",
+          "source": "https://golf.lacity.gov/wilson-golf-course/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         }
       },
       "publishedRankings": [
@@ -7429,12 +7429,12 @@
           "value": 1937,
           "source": "https://en.wikipedia.org/wiki/Tilden_Regional_Park",
           "confidence": "medium",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "access": {
           "value": "public",
-          "source": "https://www.tildenparkgc.com/",
+          "source": "https://en.wikipedia.org/wiki/Tilden_Regional_Park",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
@@ -8044,24 +8044,24 @@
       "facts": {
         "architect": {
           "value": "William P. Bell",
-          "source": "https://en.wikipedia.org/wiki/Brookside_Golf_Club",
+          "source": "https://www.brooksidegc.com/the-course/",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1928,
-          "source": "https://en.wikipedia.org/wiki/Brookside_Golf_Club",
+          "source": "https://fore.scga.org/governmental-affairs/new-chapter-iconic-brookside-gc-turns-the-page-in-a-long-story",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "municipal",
-          "source": "https://www.brooksidegc.com/",
+          "source": "https://www.brooksidegc.com/the-course/",
           "confidence": "high",
-          "checked": "2026-08-01",
-          "verified": false
+          "checked": "2026-11-22",
+          "verified": true
         },
         "notes": {
           "value": "Wraps around the Rose Bowl.",
@@ -9049,28 +9049,28 @@
       "facts": {
         "architect": {
           "value": "Tom Bendelow",
-          "source": "https://en.wikipedia.org/wiki/Van_Cortlandt_Park_Golf_Course",
+          "source": "https://www.nycgovparks.org/parks/VanCortlandtPark/highlights/11046",
           "confidence": "medium",
           "checked": "2026-08-01",
           "verified": false
         },
         "yearOpened": {
           "value": 1895,
-          "source": "https://en.wikipedia.org/wiki/Van_Cortlandt_Park_Golf_Course",
+          "source": "https://www.nycgovparks.org/parks/VanCortlandtPark/highlights/11046",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "access": {
           "value": "municipal",
-          "source": "https://en.wikipedia.org/wiki/Van_Cortlandt_Park_Golf_Course",
+          "source": "https://www.nycgovparks.org/parks/VanCortlandtPark/highlights/11046",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
         },
         "notes": {
           "value": "The oldest public golf course in the United States.",
-          "source": "https://en.wikipedia.org/wiki/Van_Cortlandt_Park_Golf_Course",
+          "source": "https://en.wikipedia.org/wiki/Van_Cortlandt_Golf_Course",
           "confidence": "high",
           "checked": "2026-08-01",
           "verified": false
