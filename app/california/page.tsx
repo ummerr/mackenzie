@@ -12,50 +12,50 @@ import {
   type California100File,
   type ListRow,
 } from "@/lib/california100";
-import { loadCalifornia100, loadCalifornia100Geo, loadCalifornia100Photos, loadFacilityIndex, loadHistory } from "@/lib/load";
+import {
+  loadCalifornia100,
+  loadCalifornia100Geo,
+  loadCalifornia100Photos,
+  loadFacilityIndex,
+  loadHistory,
+} from "@/lib/load";
 import { buildSources } from "@/lib/sources";
-import { Provenance } from "../provenance";
+import { Colophon } from "../colophon";
+import { SectionBar } from "../section-bar";
+import { ShareButton } from "../share-button";
 import { StatTiles, type StatTile } from "../stat-tiles";
 import { CaliforniaList, type RowCheck, type TableRow } from "./list";
-import { Trips } from "./trips";
-
-/* The California Public 100 against the record. Server component: the list
- * is parsed, joined and ordered in lib/california100.ts (tested); the client
- * table below only picks an order and hides rows. The page answers four
- * questions in order — how many, which next, which weekends to book with
- * friends, which the index rates, which are hard — and says on every row
- * whether the row has been checked yet. A
- * hundred-square progress grid was tried first and retired the same day:
- * it repeated what the rows already say and answered nothing on its own. */
+import { Trips, TripStrip } from "./trips";
 
 export const metadata = {
-  title: "CA 100 — Mackenzie",
+  title: "California Public 100 & Golf Trips",
   description:
-    "The California Public 100: a to-play list of public-access courses, each row joined to the record — played, facility played, or still to play.",
-};
-
-const ordinal = (n: number) => {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
+    "The California Public 100 joined to the record — played, next to book from SF, nine weekend golf trips, and the 90-course map.",
+  openGraph: {
+    title: "California Public 100 & Golf Trips — Mackenzie",
+    description:
+      "The hundred best public-access courses in California, joined to the record with nine ready-to-book weekend trips.",
+  },
 };
 
 function recordLine(r: ListRow): string {
   if (r.state === "played") {
     const rds = `${r.timesPlayed} rd${r.timesPlayed === 1 ? "" : "s"}`;
-    const avg = r.avgScore === null ? "" : ` · avg ${r.avgScore}${r.shortRounds ? " (short rounds)" : ""}`;
-    const rank = r.personalRank === null ? "" : ` · your ${ordinal(r.personalRank)}`;
+    const avg =
+      r.avgScore === null ? "" : ` · avg ${r.avgScore}${r.shortRounds ? " (short)" : ""}`;
+    const rank = r.personalRank === null ? "" : ` · Personal #${r.personalRank}`;
     return `${rds}${avg}${rank}`;
   }
-  if (r.state === "facility-played") return `played ${r.layoutName ?? r.facilityName ?? "the facility"}, not this course`;
-  return "—";
+  if (r.state === "facility-played") return `played ${r.layoutName ?? r.facilityName ?? "sister course"}`;
+  return "to play";
 }
 
 function componentsLine(r: ListRow): string {
-  return AMAR_COMPONENTS.map((k) => `${AMAR_COMPONENT_WORD[k]} ${r.entry.amar.components[k].toFixed(1)}`).join(" · ");
+  return AMAR_COMPONENTS.map(
+    (k) => `${AMAR_COMPONENT_WORD[k]} ${r.entry.amar.components[k].toFixed(1)}`,
+  ).join(" · ");
 }
 
-/** A check's link: the file names a URL, or a key in `_sources` that has one. */
 function checkHref(source: string | null, file: California100File): string | null {
   if (source === null) return null;
   if (/^https?:\/\//.test(source)) return source;
@@ -94,6 +94,7 @@ function tableRows(list: California100, file: California100File): TableRow[] {
       value: e.value,
       valueOrd: valueOrdinal(e.value),
       valueNote: e.valueNote,
+      tagKeys: e.tags,
       tags: e.tags.map((t) => file.tags[t] ?? t),
       housing: e.housing,
       gwCA: e.rankings.golfweekCA,
@@ -127,15 +128,42 @@ export default function California() {
   const list = file && index ? joinCalifornia100(file, index.bySlug, index.capturedAt) : null;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-5 sm:py-8">
-      <h1 className="font-serif text-[42px] leading-[0.9] tracking-[-0.01em] sm:text-[56px] lg:text-[72px]">
-        CALIFORNIA 100
-      </h1>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <SectionBar
+        tabs={[
+          { href: "/california", label: "CA Public 100", active: true },
+          {
+            href: "/california/trips",
+            label: `Weekend Trips${list ? ` (${list.trips.length})` : ""}`,
+          },
+          {
+            href: "/courses",
+            label: `Played Map${history ? ` (${history.facilities})` : ""}`,
+            native: true,
+          },
+        ]}
+        right={
+          <ShareButton
+            path="/california"
+            title="California Public 100 — Mackenzie"
+            text={
+              list
+                ? `${list.played}/100 California Public courses played, plus ${list.trips.length} weekend trips.`
+                : "California Public 100 golf list & weekend trips."
+            }
+            label="Share CA 100"
+          />
+        }
+      />
+
       {list === null ? (
-        <p className="stamp mt-3 text-ink-3">
-          no data/california-100.json or public/data/courses.json on this checkout — run{" "}
-          <code className="text-ink-2">pnpm data:build</code>
-        </p>
+        <div>
+          <p className="kicker">Courses</p>
+          <h1 className="display-poster mt-2">California 100.</h1>
+          <p className="mt-4 font-mono text-[12px] text-ink-3">
+            No california-100.json or courses.json on this checkout.
+          </p>
+        </div>
       ) : (
         <Body list={list} file={file!} history={history} geo={geo} photos={photos} />
       )}
@@ -160,69 +188,90 @@ function Body({
   const cheap = list.cheapestUnplayed;
   const tiles: StatTile[] = [
     {
-      label: "played",
+      label: "Played",
       value: `${list.played}/100`,
-      note: `${list.roundsOnList} rounds on the list · ${list.linked - list.played} more at a facility the record holds`,
+      note: `${list.roundsOnList} rounds · ${list.linked - list.played} sister courses played`,
       accent: true,
+      kind: "num",
     },
     {
-      label: "of the top 25",
+      label: "Top 25",
       value: `${list.top25Played}/25`,
-      note: `top 50: ${list.top50Played}/50 · the index's own ten: ${list.amarTenPlayed}/10`,
+      note: `Top 50: ${list.top50Played}/50 · Amar Top 10: ${list.amarTenPlayed}/10`,
+      kind: "num",
     },
     {
-      label: "next up",
+      label: "Next Up (SF)",
       value: next ? next.entry.name : "—",
       note: next
-        ? `best value still to play on the SF shortlist · ${feeLine(next.entry.fee)} · #${next.entry.rank}`
-        : "nothing left on the SF shortlist",
+        ? `${feeLine(next.entry.fee)} · ${next.entry.value ?? "—"} · #${next.entry.rank}`
+        : undefined,
+      kind: "text",
     },
     {
-      label: "cheapest still to play",
+      label: "Best Budget Pick",
       value: cheap ? cheap.entry.name : "—",
-      note: cheap ? `${feeLine(cheap.entry.fee)} · ${cheap.entry.value ?? "—"} value · #${cheap.entry.rank}` : undefined,
+      note: cheap ? `${feeLine(cheap.entry.fee)} · #${cheap.entry.rank}` : undefined,
+      kind: "text",
     },
   ];
 
+  const getBits = (t: California100["trips"][number]) => ({
+    stops: tripStops(t, geo),
+    photos: tripPhotos(t, photos),
+  });
+
   return (
     <>
-      <p className="stamp mt-3 text-ink-3">
-        compiled {list.compiledAt} · {list.verified} of 100 rows fully checked · {list.checks} of 500 checks · joined
-        to the record captured {list.capturedAt}
-      </p>
-      <p className="mt-5 max-w-2xl border-t pt-5 text-[15px] leading-6 text-ink-1 rule">
-        The hundred best public-access courses in California, as one compilation of the published
-        lists ranks them, laid against the record: which of them have been played, how it went, and
-        which to book next. Beside the compiled rank sits the index&rsquo;s own score — nine things it
-        cares about, weighted toward architecture and toward what is worth the drive from here. Every
-        row is a claim until its checks say otherwise — the ones not yet checked say so.
-      </p>
-
-      <StatTiles tiles={tiles} className="mt-6 grid grid-cols-2 gap-px border bg-paper-2 rule sm:grid-cols-4" />
-
-      {/* ── the table ─────────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">The hundred</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          The same hundred under any heading you click — the compiled rank, the index&rsquo;s score and
-          its nine parts, the value grade, the tee, the posted fee, the drive from SF, the published
-          ranks — with filters for where you are going and a column picker for what you want to see.
-          A course name opens its row. The square on each row is the record&rsquo;s verdict: filled is
-          played, pressed is a facility the record holds under another course, hollow is still to play.
-          Only the column choice is saved; the record decides what counts as played.
+      {/* ── HERO & PROGRESS SLAB ─────────────────────────────────────────── */}
+      <section>
+        <p className="kicker">The To-Play List</p>
+        <h1 className="display-poster mt-2 text-ink-0">California 100.</h1>
+        <p className="deck mt-4 max-w-2xl">
+          The hundred best public-access courses in California laid against the record —
+          what&rsquo;s played, what to book next from San Francisco, and nine ready-to-send weekend
+          trips.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-px" aria-label="Played by area">
-          {list.byArea.map((a) => (
-            <li key={a.area} className="border bg-paper-1 px-2.5 py-1.5 font-mono text-[10px] text-ink-2 rule">
-              {file.areas[a.area] ?? a.area}{" "}
-              <span className={`tabular-nums ${a.played ? "text-accent-ink" : "text-ink-3"}`}>
-                {a.played}/{a.total}
-              </span>
-            </li>
-          ))}
-        </ul>
+
+        <div className="slab-ink mt-6 p-1">
+          <div className="bg-[var(--slab-bg)] px-5 py-3.5">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] slab-ink-muted">
+              <span>Quest Progress</span>
+              <span className="slab-ink-accent">{list.played}% complete</span>
+            </div>
+            <div className="mt-2 h-2 w-full bg-[var(--slab-bg-2)]">
+              <div
+                className="h-full bg-accent"
+                style={{ width: `${Math.min(100, list.played)}%` }}
+              />
+            </div>
+          </div>
+          <StatTiles
+            variant="slab"
+            tiles={tiles}
+            className="grid grid-cols-2 gap-px bg-[var(--slab-rule)] lg:grid-cols-4"
+          />
+        </div>
+      </section>
+
+      {/* ── 01: PROMOTED WEEKEND TRIP PHOTO STRIP (ABOVE THE 100-ROW TABLE) ─ */}
+      {file.trips && <TripStrip trips={list.trips} bits={getBits} />}
+
+      {/* ── 02: THE FULL 100 (INTERACTIVE PRESETS + CLICKABLE AREA CHIPS) ── */}
+      <section className="rule-broadsheet mt-12" id="full-100">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="kicker">02 / Master Ledger</p>
+            <h2 className="section-title mt-1">The Full 100</h2>
+          </div>
+          <span className="stamp text-ink-3">
+            Sort by any column · click any course for yardage, fees &amp; notes
+          </span>
+        </div>
+
         <CaliforniaList
           rows={tableRows(list, file)}
+          byArea={list.byArea}
           access={file.access}
           areas={file.areas}
           tags={file.tags}
@@ -230,90 +279,113 @@ function Body({
         />
       </section>
 
-      {/* ── the trips ─────────────────────────────────────────────────────── */}
+      {/* ── 03: FULL WEEKEND TRIP CARDS ──────────────────────────────────── */}
       {file.trips && (
-        <Trips
-          trips={list.trips}
-          note={file.trips.note}
-          geo={geo}
-          bits={(t) => ({ stops: tripStops(t, geo), photos: tripPhotos(t, photos) })}
-        />
+        <div className="rule-broadsheet mt-12">
+          <Trips trips={list.trips} note={file.trips.note} geo={geo} bits={getBits} />
+        </div>
       )}
 
-      {/* ── the index's ten ───────────────────────────────────────────────── */}
-      {file.amar && (
-        <section className="mt-10">
-          <h2 className="font-serif text-[26px] leading-tight">The index&rsquo;s ten</h2>
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            {file.amar.note} Weights:{" "}
-            {AMAR_COMPONENTS.map((k) => `${AMAR_COMPONENT_WORD[k]} ${Math.round(file.amar!.weights[k] * 100)}%`).join(", ")}.
+      {/* ── 04: CURATED SHORTLISTS (2-COLUMN BROADSHEET) ─────────────────── */}
+      <section className="rule-broadsheet mt-12 grid gap-8 lg:grid-cols-2">
+        {file.amar && (
+          <div>
+            <p className="kicker">04 / Architecture First</p>
+            <h2 className="section-title mt-1">Top 10 by Architecture &amp; Drama</h2>
+            <p className="mt-2 text-[14px] leading-6 text-ink-2">
+              Ranked by Amar Score — weighted toward architecture, coastal drama, and what&rsquo;s
+              worth the drive from San Francisco.
+            </p>
+            <ol className="mt-4 space-y-1.5">
+              {list.order.amar.slice(0, 10).map((i) => {
+                const r = list.rows[i];
+                return (
+                  <li
+                    key={r.entry.slug}
+                    className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-[3px] bg-paper-1 px-3.5 py-2.5"
+                    style={{ borderColor: r.state === "played" ? "var(--accent)" : "var(--line)" }}
+                  >
+                    <span className="w-7 shrink-0 font-mono text-[11px] font-semibold tabular-nums text-ink-3">
+                      #{r.entry.amar.rank}
+                    </span>
+                    <a
+                      href={`#r-${r.entry.rank}`}
+                      className="text-[15px] font-medium text-ink-0 hover:text-accent-ink"
+                    >
+                      {r.entry.name}
+                    </a>
+                    <span
+                      className="font-mono text-[11px] tabular-nums text-ink-2"
+                      title={componentsLine(r)}
+                    >
+                      {r.entry.amar.score.toFixed(1)} · {r.entry.drive.label}
+                    </span>
+                    <span
+                      className={`ml-auto shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                        r.state === "played" ? "text-accent-ink" : "text-ink-3"
+                      }`}
+                    >
+                      {recordLine(r)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
+
+        <div>
+          <p className="kicker">05 / Toughest Tests</p>
+          <h2 className="section-title mt-1">Hardest by slope</h2>
+          <p className="mt-2 text-[14px] leading-6 text-ink-2">
+            Slope isn&rsquo;t quality — it&rsquo;s which courses can beat you up from the rated back
+            tees.
           </p>
-          <ol className="mt-4 space-y-px">
-            {list.order.amar.slice(0, 10).map((i) => {
-              const r = list.rows[i];
-              return (
-                <li
-                  key={r.entry.slug}
-                  className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 bg-paper-1 px-3 py-2.5 sm:px-4"
-                  style={{ borderColor: r.state === "played" ? "var(--accent-ink)" : "var(--line)" }}
+          <ol className="mt-4 space-y-1.5">
+            {list.hardest.map((r) => (
+              <li
+                key={r.entry.slug}
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-[3px] bg-paper-1 px-3.5 py-2.5"
+                style={{ borderColor: r.state === "played" ? "var(--accent)" : "var(--line)" }}
+              >
+                <span className="w-7 shrink-0 font-mono text-[11px] tabular-nums text-ink-3">
+                  #{r.entry.rank}
+                </span>
+                <a
+                  href={`#r-${r.entry.rank}`}
+                  className="text-[15px] font-medium text-ink-0 hover:text-accent-ink"
                 >
-                  <span className="w-8 shrink-0 font-mono text-[11px] tabular-nums text-ink-3">#{r.entry.amar.rank}</span>
-                  <a href={`#r-${r.entry.rank}`} className="text-[14px] leading-snug text-ink-0">
-                    {r.entry.name}
-                  </a>
-                  <span className="font-mono text-[11px] tabular-nums text-ink-2" title={componentsLine(r)}>
-                    {r.entry.amar.score.toFixed(1)} · {r.entry.amar.tier} · compiled #{r.entry.rank} · {r.entry.drive.label} from SF
-                  </span>
-                  <span className={`ml-auto shrink-0 font-mono text-[10px] ${r.state === "played" ? "text-accent-ink" : "text-ink-3"}`}>
-                    {recordLine(r)}
-                  </span>
-                </li>
-              );
-            })}
+                  {r.entry.name}
+                </a>
+                <span className="font-mono text-[11px] tabular-nums text-ink-2">
+                  slope {r.entry.tee.slope} ·{" "}
+                  {r.entry.tee.yards === null
+                    ? "—"
+                    : `${r.entry.tee.yards.toLocaleString("en-US")} yd`}
+                </span>
+                <span
+                  className={`ml-auto shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                    r.state === "played" ? "text-accent-ink" : "text-ink-3"
+                  }`}
+                >
+                  {recordLine(r)}
+                </span>
+              </li>
+            ))}
           </ol>
-        </section>
-      )}
-
-      {/* ── the hardest ───────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">Hardest on the list</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          Slope is not quality. It is the answer to a different question — which of these can beat you
-          up — and the back tees here are the rated ones, not tournament stretching.
-        </p>
-        <ol className="mt-4 space-y-px">
-          {list.hardest.map((r) => (
-            <li
-              key={r.entry.slug}
-              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 bg-paper-1 px-3 py-2.5 sm:px-4"
-              style={{ borderColor: r.state === "played" ? "var(--accent-ink)" : "var(--line)" }}
-            >
-              <span className="w-8 shrink-0 font-mono text-[11px] tabular-nums text-ink-3">#{r.entry.rank}</span>
-              <a href={`#r-${r.entry.rank}`} className="text-[14px] leading-snug text-ink-0">
-                {r.entry.name}
-              </a>
-              <span className="font-mono text-[11px] tabular-nums text-ink-2">
-                slope {r.entry.tee.slope} · {r.entry.tee.yards === null ? "—" : r.entry.tee.yards.toLocaleString("en-US")} yds
-              </span>
-              <span className={`ml-auto shrink-0 font-mono text-[10px] ${r.state === "played" ? "text-accent-ink" : "text-ink-3"}`}>
-                {recordLine(r)}
-              </span>
-            </li>
-          ))}
-        </ol>
+        </div>
       </section>
 
-      <Provenance
-        sources={buildSources({ history, california: list }).filter((s) => s.id === "map" || s.id === "california")}
+      {/* ── COLLAPSIBLE COLOPHON ─────────────────────────────────────────── */}
+      <Colophon
+        sources={buildSources({ history, california: list }).filter(
+          (s) => s.id === "map" || s.id === "california",
+        )}
         note={
           <>
-            The list is <code className="text-ink-2">data/california-100.json</code>: a ChatGPT compilation
-            of Golfweek, Golf Digest and GOLF lists and its own nine-component index, both pasted{" "}
-            {list.compiledAt}, then checked row by row — each row carries a check per claim (Golfweek and GOLF
-            ranks, Golf Digest, tee, fee, architect) with the page it was read from; the index&rsquo;s scores are an opinion and carry
-            none;{" "}
-            <code className="text-ink-2">pnpm data:validate</code> refuses a verified check without a source.
-            Played / not played comes from the courses artifact, never from this page.
+            Compiled {list.compiledAt} ({list.verified}/100 rows fully verified · {list.checks}/500
+            individual claim checks) from Golfweek, Golf Digest, and GOLF lists, joined live to{" "}
+            <code>public/data/courses.json</code> captured {list.capturedAt}.
           </>
         }
       />

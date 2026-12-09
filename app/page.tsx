@@ -1,263 +1,570 @@
 import Link from "next/link";
-import { buildDataStatus, type SourceStatus } from "@/lib/data-status";
-import { PROFILE_THRESHOLDS } from "@/lib/profile";
+import {
+  feeLine,
+  joinCalifornia100,
+  tripFeeLine,
+  tripPhotos,
+  tripStops,
+} from "@/lib/california100";
+import { short } from "@/lib/clubs";
+import {
+  loadCalifornia100,
+  loadCalifornia100Geo,
+  loadCalifornia100Photos,
+  loadFacilityIndex,
+  loadHistory,
+} from "@/lib/load";
 import { lastNDistinct } from "@/lib/round-history";
 import { buildSiteData } from "@/lib/site-data";
-import { GapBar } from "./charts";
-import { fmtVal } from "./goal-row";
+import { photoSrc } from "./california/photo";
+import { ShareTrip } from "./california/share";
+import { buildTripPitch, directionsUrl, tripPath } from "./california/trips";
+import {
+  fmtVal,
+  goalProgressLine,
+  goalStatusBadge,
+  goalTitle,
+} from "./goal-row";
+import { clubColor, VERDICT } from "./palette";
+import { SectionBar } from "./section-bar";
+import { ShareButton } from "./share-button";
 
 export const metadata = {
-  title: "Now — Mackenzie",
+  title: "MACKENZIE — Chasing 79 & 100 California Courses",
   description:
-    "The command center: where the strokes are, this week's goal, the last rounds, and the state of the pipeline.",
+    "One golfer's living almanac: the Break-80 playbook, launch-monitor stock yardages, five seasons of rounds, and the California Public 100.",
 };
 
-/* The command center. One question per section, in the order they get asked:
- * where are the strokes to a 79, what is this week's goal, what happened in
- * the last rounds, and is the record current. The plan itself — every area,
- * every rule, the arithmetic — lives on /plan; the full spec, the findings,
- * the roast, the unknowns live in PROFILE.md. This page synthesises, it does
- * not restate. */
-
-export default function Now() {
+export default function Home() {
   const d = buildSiteData();
-  const status = buildDataStatus({
-    roundHistory: d.roundHistory,
-    garminShots: d.garminShots,
-    sessions: d.sessions,
-  });
+  const history = loadHistory();
+  const caFile = loadCalifornia100();
+  const facIdx = loadFacilityIndex();
+  const caGeo = loadCalifornia100Geo();
+  const caPhotos = loadCalifornia100Photos();
+  const ca = caFile && facIdx ? joinCalifornia100(caFile, facIdx.bySlug, facIdx.capturedAt) : null;
 
-  const week = d.goals.latest;
   const plan = d.plan;
-  const priced = plan.ledger.filter((o) => o.strokes !== null && o.strokes > 0);
-  const lastRounds = d.roundHistory
-    ? lastNDistinct(d.roundHistory.rounds, PROFILE_THRESHOLDS.recentRoundCount).reverse()
-    : [];
+  const topSaver =
+    plan.ledger.find((o) => o.strokes !== null && o.strokes > 0) ?? plan.ledger[0] ?? null;
+  const week = d.goals.latest;
+
+  const drawn = d.profiles.filter((p) => !p.suppressed && p.medianDistanceYd !== null);
+  const chipColors = new Map(
+    [...drawn].reverse().map((p, i) => [p.club, clubColor(i, drawn.length)]),
+  );
+  const carrySpan =
+    drawn.length >= 2
+      ? `${Math.round(drawn[drawn.length - 1].medianDistanceYd!)}–${Math.round(drawn[0].medianDistanceYd!)}`
+      : drawn.length === 1
+        ? `${Math.round(drawn[0].medianDistanceYd!)}`
+        : "—";
+  const worstGap =
+    d.gaps
+      .filter((g) => !g.suppressed && (g.verdict === "hole" || g.verdict === "inverted"))
+      .sort((a, b) => Math.abs(b.gapYd ?? 0) - Math.abs(a.gapYd ?? 0))[0] ?? null;
+
+  const latestRound = d.roundHistory ? (lastNDistinct(d.roundHistory.rounds, 1)[0] ?? null) : null;
   const scorecardByRound = new Map<string, string>();
   for (const [scorecardId, r] of d.linked) scorecardByRound.set(r.roundId, scorecardId);
   const shotCountByCard = new Map(
     (d.garminShots?.rounds ?? []).map((r) => [r.scorecardId, r.shotCount]),
   );
+  const latestCardId = latestRound ? (scorecardByRound.get(latestRound.roundId) ?? null) : null;
+  const latestHeard = latestCardId ? (shotCountByCard.get(latestCardId) ?? null) : null;
+
+  const featuredTrip =
+    ca?.trips.find((t) => t.played < t.rows.length && tripPhotos(t, caPhotos).hero !== null) ??
+    ca?.trips[0] ??
+    null;
+  const featuredHero = featuredTrip ? tripPhotos(featuredTrip, caPhotos).hero : null;
+  const featuredStops = featuredTrip ? tripStops(featuredTrip, caGeo) : [];
+  const featuredDirs = featuredTrip ? directionsUrl(featuredStops) : null;
+  const featuredPitch = featuredTrip ? buildTripPitch(featuredTrip, featuredDirs) : undefined;
+
+  const totalRounds = d.roundHistory?.rounds.length ?? 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-5 sm:py-8">
-      <h1 className="font-serif text-[42px] leading-[0.9] tracking-[-0.01em] sm:text-[56px] lg:text-[72px]">
-        NOW
-      </h1>
-      <p className="stamp mt-3 text-ink-3">
-        as of {d.goals.asOf ?? "—"} — the record&rsquo;s clock, not today&rsquo;s
-      </p>
-      <p className="mt-5 max-w-2xl border-t pt-5 text-[15px] leading-6 text-ink-1 rule">
-        What to work on, measured by every record this repo keeps. The strokes
-        between the record and a 79, the week&rsquo;s goal, the last rounds, and
-        whether the record itself is current — each with its receipts one link
-        away.
-      </p>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <SectionBar
+        dateline={`Golfer Almanac · Updated ${d.goals.asOf ?? "—"}`}
+        right={
+          <ShareButton
+            path="/"
+            title="MACKENZIE — Chasing 79 & 100 California Courses"
+            text={`Index ${plan.yours.index ?? "—"} · ${history?.facilities ?? "—"} courses played · Chasing 79.`}
+            label="Share Profile"
+          />
+        }
+      />
 
-      {/* ── the strokes ───────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">Where the strokes are</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          Strokes a round between the record and a 5–7 index, by area, against
-          sourced benchmarks — the index gap is the blue tick.{" "}
-          {plan.yours.index !== null && plan.indexGap !== null && (
-            <>
-              Index {plan.yours.index}, target ~{plan.target.indexApprox}: {plan.indexGap} a round.{" "}
-            </>
-          )}
-          <Link href="/plan" className="text-ink-1 underline decoration-1 underline-offset-2">
-            The plan
-          </Link>{" "}
-          has every area, the arithmetic, and the moves.
-        </p>
-        {priced.length > 0 && (
-          <div className="mt-4">
-            <GapBar
-              compact
-              items={priced.map((o) => ({ id: o.id, label: o.label, strokes: o.strokes as number }))}
-              total={plan.ledgerTotal}
-              gap={plan.indexGap}
-              hrefBase="/plan"
-            />
+      {/* ── HERO SPREAD ──────────────────────────────────────────────────── */}
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-stretch lg:gap-8">
+        <div className="flex flex-col justify-between py-1">
+          <div>
+            <p className="kicker">The Season Mission</p>
+            <h1 className="display-poster mt-3 text-ink-0">
+              Chasing <span className="italic text-accent-ink">79.</span>
+            </h1>
+            <p className="deck mt-5 max-w-xl">
+              {plan.yours.index !== null && plan.indexGap !== null ? (
+                <>
+                  Down from <strong className="font-semibold text-ink-0">23.9</strong> to{" "}
+                  <strong className="font-semibold text-ink-0">{plan.yours.index.toFixed(1)}</strong>{" "}
+                  across {totalRounds} posted rounds —{" "}
+                  <strong className="font-semibold text-ink-0">
+                    {plan.indexGap.toFixed(1)} strokes
+                  </strong>{" "}
+                  from breaking 80 regularly. Every lever, yardage, and tee time on the road to 79.
+                </>
+              ) : (
+                <>
+                  Every swing on the launch monitor, every round on the scorecard, and every
+                  public course worth driving to in California.
+                </>
+              )}
+            </p>
           </div>
-        )}
-        <ol className="mt-4 space-y-px">
-          {plan.ledger.slice(0, 3).map((o, i) => (
-            <li
-              key={o.id}
-              className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 bg-paper-1 px-3 py-2.5 sm:px-4"
-              style={{ borderColor: i === 0 ? "var(--accent-ink)" : "var(--line)" }}
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/plan"
+              className="inline-flex items-center gap-2 border-2 border-ink-0 bg-ink-0 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-paper-0 transition-colors hover:border-accent hover:bg-accent hover:text-white"
             >
-              <span className={`font-mono text-[11px] tabular-nums ${i === 0 ? "text-accent-ink" : "text-ink-3"}`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Link
-                href={`/plan#${o.id}`}
-                className={`text-[15px] leading-snug underline decoration-1 underline-offset-2 ${i === 0 ? "text-accent-ink" : "text-ink-0"}`}
-              >
-                {o.label}
-              </Link>
-              <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-ink-2">
-                you {fmtVal(o.yours.value, o.yours.unit)}
-                {o.bench5 ? ` · 5 index ${fmtVal(o.bench5.value, o.bench5.unit)}` : ""}
-                {o.strokes !== null ? ` · ${o.strokes} strokes` : " · outcome"}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ── this week ─────────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">This week</h2>
-        {week === null ? (
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            No goals committed. <code className="text-ink-2">pnpm goals:propose</code>{" "}
-            drafts a week from the plan; pasting it into{" "}
-            <code className="text-ink-2">data/goals.json</code> is the commit.
-          </p>
-        ) : (
-          <ul className="mt-3 space-y-1 font-mono text-[11px] leading-5">
-            {week.goals.map((g) => (
-              <li key={g.goal.id} className="flex flex-wrap gap-x-3">
-                <span className={`stamp w-16 shrink-0 ${g.status === "achieved" ? "text-accent-ink" : "text-ink-3"}`}>
-                  {g.status}
-                </span>
-                <span className="text-ink-1">
-                  {g.label}
-                  {g.status !== "invalid" && (
-                    <span className="text-ink-2">
-                      {" "}— now {fmtVal(g.value, g.unit)}, target {g.direction === "down" ? "at most " : ""}
-                      {fmtVal(g.goal.target, g.unit)}
-                    </span>
-                  )}
-                </span>
-              </li>
-            ))}
-            <li className="pt-1 text-[10px] text-ink-3">
-              The week of {week.weekOf} in record time — notes and the weeks before on{" "}
-              <Link href="/plan#week" className="text-ink-2 underline decoration-1 underline-offset-2">
-                the plan
-              </Link>
-              .
-            </li>
-          </ul>
-        )}
-      </section>
-
-      {/* ── the last rounds ───────────────────────────────────────────────── */}
-      {lastRounds.length > 0 && (
-        <section className="mt-10">
-          <h2 className="font-serif text-[26px] leading-tight">The last rounds</h2>
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            The newest {lastRounds.length} on file — every round, the arc, and the
-            hole-by-hole traces live on{" "}
-            <Link href="/rounds" className="text-ink-1 underline decoration-1 underline-offset-2">
-              the rounds page
+              <span>Break-80 Playbook</span>
+              <span aria-hidden>→</span>
             </Link>
-            .
-          </p>
-          <ul className="mt-4 space-y-px">
-            {lastRounds.map((r) => {
-              const scorecardId = scorecardByRound.get(r.roundId) ?? null;
-              const heard =
-                scorecardId !== null ? (shotCountByCard.get(scorecardId) ?? null) : null;
-              return (
-                <li
-                  key={r.roundId}
-                  className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-l-2 bg-paper-1 px-3 py-2.5 sm:px-4"
-                  style={{ borderColor: "var(--line)" }}
-                >
-                  <span className="font-mono text-[11px] tabular-nums text-ink-3">{r.date}</span>
-                  <span className="text-[15px] leading-snug text-ink-0">
-                    {r.courseName ?? "—"}
+            <Link
+              href="/bag"
+              className="inline-flex items-center gap-2 border-2 border-ink-0 bg-paper-1 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-0 transition-colors hover:bg-paper-2"
+            >
+              <span>Stock Yardage Card</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Seamless Saul Bass dark ink scorecard slab */}
+        <aside className="slab-ink flex flex-col justify-between p-1">
+          <div className="flex items-center justify-between bg-[var(--slab-bg)] px-5 py-3.5">
+            <span className="stamp slab-ink-muted">Season Ledger</span>
+            <span className="stamp slab-ink-accent">
+              {plan.yours.index !== null ? `Target ~${plan.target.indexApprox}` : "Active"}
+            </span>
+          </div>
+          <dl className="grid flex-1 grid-cols-2 gap-px bg-[var(--slab-rule)]">
+            <div className="bg-[var(--slab-bg)] p-4 sm:p-5">
+              <dt className="stamp slab-ink-muted">Handicap Index</dt>
+              <dd className="display-num mt-1.5 slab-ink-accent">
+                {plan.yours.index !== null ? plan.yours.index.toFixed(1) : "—"}
+              </dd>
+              <p className="mt-1 font-mono text-[11px] slab-ink-muted">from 23.9 · WHS</p>
+            </div>
+            <div className="bg-[var(--slab-bg)] p-4 sm:p-5">
+              <dt className="stamp slab-ink-muted">Courses Played</dt>
+              <dd className="display-num mt-1.5 text-[var(--slab-fg)]">
+                {history ? history.facilities : "—"}
+              </dd>
+              <p className="mt-1 font-mono text-[11px] slab-ink-muted">
+                {history
+                  ? `${history.usStates.length} states · ${history.countries.length} countries`
+                  : "mapped"}
+              </p>
+            </div>
+            <div className="bg-[var(--slab-bg)] p-4 sm:p-5">
+              <dt className="stamp slab-ink-muted">CA Public 100</dt>
+              <dd className="display-num mt-1.5 text-[var(--slab-fg)]">
+                {ca ? (
+                  <>
+                    {ca.played}
+                    <span className="text-[22px] slab-ink-muted">/100</span>
+                  </>
+                ) : (
+                  "—"
+                )}
+              </dd>
+              <p className="mt-1 font-mono text-[11px] slab-ink-muted">
+                {ca ? `${ca.top25Played}/25 of the top 25` : "to-play list"}
+              </p>
+            </div>
+            <div className="bg-[var(--slab-bg)] p-4 sm:p-5">
+              <dt className="stamp slab-ink-muted">Stock Carry</dt>
+              <dd className="mt-2 whitespace-nowrap font-serif text-[clamp(2rem,3.6vw,3.15rem)] leading-[0.95] tabular-nums text-[var(--slab-fg)]">
+                {carrySpan}
+              </dd>
+              <p className="mt-1 font-mono text-[11px] slab-ink-muted">
+                yd · {drawn.length} clubs measured
+              </p>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      {/* ── BAND 1: BEFORE YOUR NEXT ROUND (3-Column Broadsheet Action Deck) ─ */}
+      <section className="rule-broadsheet mt-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="kicker">01 / Action Deck</p>
+            <h2 className="section-title mt-1">Before your next round</h2>
+          </div>
+          <span className="stamp text-ink-3">
+            Top stroke saver, scorecard targets, and your next tee time
+          </span>
+        </div>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {/* Card 1: #1 Stroke Saver */}
+          <article
+            className="card flex flex-col justify-between p-5"
+            style={{ borderTopColor: "var(--accent)", borderTopWidth: 3 }}
+          >
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="kicker">01 · #1 Lever</span>
+                {topSaver?.strokes !== null && topSaver && (
+                  <span className="font-mono text-[13px] font-semibold tabular-nums text-accent-ink">
+                    −{topSaver.strokes} strokes/rd
                   </span>
-                  <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-ink-1">
-                    {r.strokes ?? "—"} strokes
-                    {r.putts !== null ? ` · ${r.putts} putts` : ""}
-                    {scorecardId !== null && heard !== null && (
+                )}
+              </div>
+              <h3 className="mt-2 font-serif text-[30px] leading-[0.98] text-ink-0">
+                {topSaver ? topSaver.label : "Break 80"}
+              </h3>
+              {topSaver && (
+                <>
+                  <p className="mt-2 font-mono text-[11px] tabular-nums text-ink-2">
+                    You {fmtVal(topSaver.yours.value, topSaver.yours.unit)}
+                    {topSaver.bench5
+                      ? ` → 5-index ${fmtVal(topSaver.bench5.value, topSaver.bench5.unit)}`
+                      : ""}
+                  </p>
+                  <p className="mt-3 text-[14px] leading-6 text-ink-1">{topSaver.move.course}</p>
+                </>
+              )}
+            </div>
+            <Link
+              href={topSaver ? `/plan#${topSaver.id}` : "/plan"}
+              className="mt-5 inline-flex items-center gap-1.5 border-t pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-0 rule hover:text-accent-ink"
+            >
+              <span>All {plan.rules.length} course rules &amp; 60-ball range card</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </article>
+
+          {/* Card 2: Next-Round Targets */}
+          <article className="card flex flex-col justify-between p-5">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="stamp text-ink-3">02 · Scorecard Targets</span>
+                {week && <span className="stamp text-ink-3">{week.weekOf}</span>}
+              </div>
+              <h3 className="mt-2 font-serif text-[30px] leading-[0.98] text-ink-0">
+                Next-round targets
+              </h3>
+              {week ? (
+                <ul className="mt-4 space-y-3">
+                  {week.goals.map((g) => {
+                    const hit = g.status === "achieved";
+                    return (
+                      <li key={g.goal.id} className="flex items-start gap-2.5 text-[14px] leading-5">
+                        <span
+                          aria-hidden
+                          className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0"
+                          style={{
+                            background: hit ? "var(--verdict-ok)" : "transparent",
+                            border: hit ? "none" : "1.5px solid var(--accent-ink)",
+                          }}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <span className="font-semibold text-ink-0">{goalTitle(g)}</span>
+                            <span
+                              className={`stamp ${
+                                hit ? "text-[var(--verdict-ok)]" : "text-ink-3"
+                              }`}
+                            >
+                              {goalStatusBadge(g.status)}
+                            </span>
+                          </div>
+                          {g.status !== "invalid" && (
+                            <div className="mt-0.5 font-mono text-[11px] tabular-nums text-ink-2">
+                              {goalProgressLine(g)}
+                            </div>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p className="mt-3 text-[14px] leading-6 text-ink-2">
+                  No weekly targets committed yet. Open the playbook to set your next-round focus.
+                </p>
+              )}
+            </div>
+            <Link
+              href="/plan#week"
+              className="mt-5 inline-flex items-center gap-1.5 border-t pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-0 rule hover:text-accent-ink"
+            >
+              <span>Weekly scorecard &amp; trends</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </article>
+
+          {/* Card 3: Book Next in California */}
+          <article className="card flex flex-col justify-between p-5">
+            <div>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="stamp text-ink-3">03 · Book Next</span>
+                {ca?.nextUp && (
+                  <span className="stamp text-accent-ink">CA #{ca.nextUp.entry.rank}</span>
+                )}
+              </div>
+              <h3 className="mt-2 font-serif text-[30px] leading-[0.98] text-ink-0">
+                {ca?.nextUp ? ca.nextUp.entry.name : "California Public 100"}
+              </h3>
+              {ca?.nextUp ? (
+                <>
+                  <p className="mt-2 font-mono text-[11px] tabular-nums text-ink-2">
+                    {feeLine(ca.nextUp.entry.fee)} · {ca.nextUp.entry.value ?? "—"} ·{" "}
+                    {ca.nextUp.entry.drive.label} from SF
+                  </p>
+                  <p className="mt-3 text-[14px] leading-6 text-ink-1">
+                    Highest-value unplayed course within driving range of San Francisco.{" "}
+                    {ca.cheapestUnplayed &&
+                    ca.cheapestUnplayed.entry.slug !== ca.nextUp.entry.slug ? (
                       <>
-                        {" · "}
-                        <Link
-                          href={`/rounds#${scorecardId}`}
-                          className="text-ink-1 underline decoration-1 underline-offset-2"
-                        >
-                          the watch heard {heard} →
-                        </Link>
+                        Best under-the-radar value:{" "}
+                        <strong className="font-medium text-ink-0">
+                          {ca.cheapestUnplayed.entry.name}
+                        </strong>{" "}
+                        ({feeLine(ca.cheapestUnplayed.entry.fee)}).
                       </>
-                    )}
-                  </span>
-                </li>
+                    ) : null}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-3 text-[14px] leading-6 text-ink-1">
+                  Browse all 100 public-access courses in California ranked by architecture, value,
+                  and drive time.
+                </p>
+              )}
+            </div>
+            <div className="mt-5 flex items-center justify-between gap-2 border-t pt-3 rule">
+              <Link
+                href={ca?.nextUp ? `/california#r-${ca.nextUp.entry.rank}` : "/california"}
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-0 hover:text-accent-ink"
+              >
+                <span>Inspect pick</span>
+                <span aria-hidden>→</span>
+              </Link>
+              <Link
+                href="/california"
+                className="stamp text-ink-3 hover:text-accent-ink"
+              >
+                All 100 →
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ── BAND 2: IN THE BAG & ON THE ROAD ─────────────────────────────── */}
+      <section className="rule-broadsheet mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        {/* Left: Quick Stock Yardage Ladder (each tile deep-links into Bag Club Finder) */}
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p className="kicker">02 / Stock Yardages</p>
+              <h2 className="section-title mt-1">Know your numbers</h2>
+            </div>
+            <Link href="/bag" className="stamp text-ink-2 hover:text-accent-ink">
+              Full dispersion chart &amp; gaps →
+            </Link>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-px border bg-paper-2 rule sm:grid-cols-4">
+            {drawn.map((p) => {
+              const med = Math.round(p.medianDistanceYd!);
+              return (
+                <Link
+                  key={p.club}
+                  href={`/bag?yd=${med}`}
+                  className="group bg-paper-1 p-3.5 transition-colors hover:bg-paper-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[12px] font-semibold text-ink-0">
+                      {short(p.club)}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="inline-block h-2.5 w-2.5"
+                      style={{ background: chipColors.get(p.club) ?? "var(--ink-3)" }}
+                    />
+                  </div>
+                  <div className="mt-2 font-serif text-[34px] leading-none tabular-nums text-ink-0 group-hover:text-accent-ink">
+                    {med}
+                    <span className="ml-0.5 font-mono text-[11px] text-ink-3">yd</span>
+                  </div>
+                  <div className="mt-1.5 font-mono text-[10px] tabular-nums text-ink-3">
+                    {p.distanceP25Yd !== null && p.distanceP75Yd !== null
+                      ? `${Math.round(p.distanceP25Yd)}–${Math.round(p.distanceP75Yd)} yd`
+                      : `${p.active} shots`}
+                  </div>
+                </Link>
               );
             })}
-          </ul>
-        </section>
-      )}
+          </div>
 
-      {/* ── data status ───────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">The record itself</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          Every number above is only as current as the last capture. Per source:
-          the newest record it carries, when it was captured, and anything
-          waiting — new raw bundles, or a join that needs a human. Capture, then{" "}
-          <code className="text-ink-2">pnpm refresh</code> runs the rest.
-        </p>
-        <ul className="mt-4 space-y-px">
-          {status.map((s) => (
-            <StatusRow key={s.id} s={s} />
-          ))}
-        </ul>
+          {worstGap && (
+            <div
+              className="mt-4 flex flex-wrap items-center justify-between gap-3 border-l-[3px] bg-paper-1 px-4 py-3"
+              style={{ borderColor: VERDICT[worstGap.verdict].color }}
+            >
+              <div className="text-[14px] text-ink-1">
+                <strong className="font-semibold text-ink-0">
+                  {worstGap.verdict === "inverted"
+                    ? `Inverted gapping (${Math.abs(worstGap.gapYd ?? 0).toFixed(1)} yd shorter)`
+                    : `${Math.abs(worstGap.gapYd ?? 0).toFixed(1)} yd carry gap`}
+                </strong>{" "}
+                between {worstGap.longer} and {worstGap.shorter}.
+              </div>
+              <Link href="/bag" className="stamp text-accent-ink hover:underline">
+                Inspect gaps →
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {/* Right: Featured Weekend Trip with 1-tap Group-Chat Pitch + 90-Course Map */}
+        <div className="flex flex-col justify-between">
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p className="kicker">03 / Golf Trips &amp; Map</p>
+                <h2 className="section-title mt-1">Pack the travel bag</h2>
+              </div>
+              <Link href="/california/trips" className="stamp text-ink-2 hover:text-accent-ink">
+                All {ca?.trips.length ?? 9} trips →
+              </Link>
+            </div>
+
+            {featuredTrip && (
+              <div className="mt-5 overflow-hidden border bg-paper-1 rule">
+                <Link
+                  href={tripPath(featuredTrip.trip.slug)}
+                  className="group relative block overflow-hidden bg-[var(--slab-bg)]"
+                >
+                  {featuredHero ? (
+                    <img
+                      src={photoSrc(featuredHero)}
+                      alt={featuredHero.caption}
+                      width={featuredHero.width}
+                      height={featuredHero.height}
+                      className="block aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="aspect-[16/10] w-full bg-[var(--slab-bg-2)]" />
+                  )}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(16,20,16,0.92) 0%, rgba(16,20,16,0.45) 50%, rgba(16,20,16,0.12) 100%)",
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-[#f6f2e8]">
+                    <p className="stamp text-[#d6d0c4]">
+                      {featuredTrip.trip.nights} nights · Fly {featuredTrip.trip.airport.code} ·{" "}
+                      {tripFeeLine(featuredTrip.fee)}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-[34px] leading-[0.95]">
+                      {featuredTrip.trip.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] text-[#e5dfd0]">
+                      {featuredTrip.rows.map((r) => r.entry.name).join(" · ")}
+                    </p>
+                  </div>
+                </Link>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t bg-paper-1 px-4 py-3 rule">
+                  <ShareTrip
+                    path={tripPath(featuredTrip.trip.slug)}
+                    title={`${featuredTrip.trip.title} — California 100 Weekend Guide`}
+                    pitch={featuredPitch}
+                    directions={featuredDirs}
+                    compact
+                  />
+                  <Link
+                    href={tripPath(featuredTrip.trip.slug)}
+                    className="stamp text-ink-2 hover:text-accent-ink"
+                  >
+                    Itinerary →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <a
+            href="/courses"
+            className="mt-4 flex items-center justify-between gap-4 border bg-paper-1 px-4 py-3.5 transition-colors rule hover:border-ink-0 hover:bg-paper-2"
+          >
+            <div>
+              <p className="stamp text-ink-3">Interactive Satellite Atlas</p>
+              <p className="mt-0.5 text-[14px] font-medium text-ink-0">
+                Every course played — {history?.facilities ?? 90} pins across{" "}
+                {history?.usStates.length ?? 11} states &amp; {history?.countries.length ?? 3}{" "}
+                countries
+              </p>
+            </div>
+            <span className="font-mono text-[14px] text-accent-ink" aria-hidden>
+              ↗
+            </span>
+          </a>
+        </div>
       </section>
 
-      <p className="mt-10 border-t pt-4 font-mono text-[10px] leading-4 text-ink-3 rule">
-        The full spec — every finding, the roast, what the record cannot say — is
-        committed as <code className="text-ink-2">PROFILE.md</code>, regenerated by{" "}
-        <code className="text-ink-2">pnpm profile</code> so a change in the golfer
-        is a diff, not a page that quietly reads differently. The leaks engine&rsquo;s
-        full accounting is on{" "}
-        <Link href="/rounds#leaks" className="text-ink-2 underline decoration-1 underline-offset-2">
-          the rounds page
-        </Link>
-        ; the map of every course played is{" "}
-        <Link href="/courses" className="text-ink-2 underline decoration-1 underline-offset-2">
-          the courses page
-        </Link>
-        ; the hundred still to play in California are on{" "}
-        <Link href="/california" className="text-ink-2 underline decoration-1 underline-offset-2">
-          the CA 100
-        </Link>
-        .
-      </p>
+      {/* ── BAND 3: LATEST ROUND DISPATCH ────────────────────────────────── */}
+      {latestRound && (
+        <section className="rule-broadsheet mt-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="kicker">04 / Latest Round</span>
+              <span className="font-mono text-[12px] tabular-nums text-ink-3">
+                {latestRound.date}
+              </span>
+              <span className="font-serif text-[28px] leading-none text-ink-0">
+                {latestRound.courseName ?? "—"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="font-mono text-[13px] tabular-nums text-ink-1">
+                <strong className="text-[18px] text-ink-0">{latestRound.strokes ?? "—"}</strong>{" "}
+                strokes
+                {latestRound.putts !== null ? ` · ${latestRound.putts} putts` : ""}
+                {latestCardId && latestHeard !== null && (
+                  <>
+                    {" · "}
+                    <Link
+                      href={`/rounds#${latestCardId}`}
+                      className="text-accent-ink underline underline-offset-2"
+                    >
+                      {latestHeard} GPS shots →
+                    </Link>
+                  </>
+                )}
+              </div>
+              <Link
+                href="/rounds"
+                className="stamp border bg-paper-1 px-3 py-2 text-ink-0 rule hover:border-ink-0 hover:text-accent-ink"
+              >
+                Career Arc ({totalRounds} rounds) →
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
-  );
-}
-
-/* ── one source's pipeline state ──────────────────────────────────────────── */
-
-function StatusRow({ s }: { s: SourceStatus }) {
-  const waiting = s.unprocessed.length > 0 || s.pending !== null;
-  return (
-    <li
-      className="border-l-2 bg-paper-1 px-3 py-2.5 sm:px-4"
-      style={{ borderColor: waiting ? "var(--accent-ink)" : "var(--line)" }}
-    >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="w-24 shrink-0 stamp text-ink-1">{s.label}</span>
-        <span className="font-mono text-[11px] leading-5 text-ink-2">
-          {s.asOf !== null ? `newest record ${s.asOf}` : "no artifact on this checkout"}
-          {s.capturedAt !== null ? ` · captured ${s.capturedAt}` : ""}
-        </span>
-      </div>
-      {s.unprocessed.length > 0 && (
-        <p className="mt-1 font-mono text-[11px] leading-5 text-ink-1 sm:pl-8">
-          {s.unprocessed.length} raw file{s.unprocessed.length === 1 ? "" : "s"} newer than
-          the artifact — run <code className="text-ink-0">{s.command}</code>
-        </p>
-      )}
-      {s.pending && (
-        <p className="mt-1 font-mono text-[11px] leading-5 text-ink-1 sm:pl-8">{s.pending}</p>
-      )}
-    </li>
   );
 }

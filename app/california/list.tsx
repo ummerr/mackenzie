@@ -50,6 +50,9 @@ export interface TableRow {
   value: string | null;
   valueOrd: number;
   valueNote: string | null;
+  /** Raw tag keys (e.g. "sf-shortlist") used by the Trip filter. */
+  tagKeys: string[];
+  /** Human-readable tag labels shown in the opened detail row. */
   tags: string[];
   housing: string;
   gwCA: number | null;
@@ -391,7 +394,7 @@ function Select({
   value,
   onChange,
   options,
-  all = "all",
+  all = "All",
 }: {
   id: string;
   label: string;
@@ -401,22 +404,60 @@ function Select({
   all?: string;
 }) {
   return (
-    <label htmlFor={id} className="flex items-center gap-2 font-mono text-[11px] text-ink-2">
-      {label}
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="min-h-9 max-w-[11rem] border bg-paper-1 px-2 text-ink-0 rule"
-      >
-        <option value="all">{all}</option>
-        {options.map(([k, v]) => (
-          <option key={k} value={k}>
-            {v}
-          </option>
-        ))}
-      </select>
+    <label htmlFor={id} className="flex min-w-[130px] flex-col gap-1">
+      <span className="stamp text-ink-3">{label}</span>
+      <span className="relative inline-block">
+        <select
+          id={id}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-9 w-full appearance-none border bg-paper-0 pl-2.5 pr-8 font-mono text-[11px] text-ink-0 transition-colors rule hover:border-ink-0 focus:border-ink-0 focus:outline-none"
+        >
+          <option value="all">{all}</option>
+          {options.map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+        <svg
+          width="8"
+          height="5"
+          viewBox="0 0 8 5"
+          aria-hidden
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-2"
+        >
+          <path d="M1 1l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      </span>
     </label>
+  );
+}
+
+function CopyCoursePitch({ r }: { r: TableRow }) {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    const url =
+      typeof window === "undefined"
+        ? `/california#r-${r.rank}`
+        : `${window.location.origin}/california#r-${r.rank}`;
+    const line = `⛳ #${r.rank} ${r.name} (${r.locality}) · ${r.fee}${r.value ? ` · ${r.value} value` : ""} · ${r.drive} from SF\n${url}`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* ignore */
+    }
+  }
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="no-print mt-2 inline-flex cursor-pointer items-center gap-1.5 border border-ink-0 bg-ink-0 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-paper-0 transition-colors hover:border-accent hover:bg-accent hover:text-white"
+    >
+      {copied ? "Pitch copied ✓" : "Copy Course Pitch"}
+    </button>
   );
 }
 
@@ -427,8 +468,10 @@ function Chip({ on, onClick, children, disabled }: { on: boolean; onClick: () =>
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      className={`flex min-h-9 items-center border px-2.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors sm:min-h-0 sm:py-1 rule ${
-        on ? "bg-paper-2 text-ink-0" : "text-ink-3 hover:text-ink-1"
+      className={`flex min-h-9 cursor-pointer items-center border px-2.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors sm:min-h-0 sm:py-1.5 rule ${
+        on
+          ? "border-ink-0 bg-ink-0 text-paper-0"
+          : "bg-paper-1 text-ink-2 hover:border-ink-0 hover:text-ink-0"
       } ${disabled ? "cursor-default opacity-60" : ""}`}
     >
       {children}
@@ -496,6 +539,9 @@ function Detail({ r, ctx }: { r: TableRow; ctx: Ctx }) {
             <span className="stamp text-ink-3">closed</span>
           </>
         )}
+        <div>
+          <CopyCoursePitch r={r} />
+        </div>
       </Block>
       <Block label="architect">{dash(r.architect)}</Block>
       <Block label="the tee">
@@ -512,9 +558,9 @@ function Detail({ r, ctx }: { r: TableRow; ctx: Ctx }) {
         {r.tags.length > 0 && <div className="text-ink-2">{r.tags.join(" · ")}</div>}
       </Block>
       <Block label="published lists">
-        {lists.length === 0 ? <span className="text-ink-3">on none of the three</span> : lists.map((l) => <div key={l}>{l}</div>)}
+        {lists.length === 0 ? <span className="text-ink-3">Not on the three national lists</span> : lists.map((l) => <div key={l}>{l}</div>)}
       </Block>
-      <Block label={`the index · ${r.amarScore.toFixed(1)} · ${r.amarTier} · #${r.amarRank}`}>
+      <Block label={`Amar Score · ${r.amarScore.toFixed(1)} · ${r.amarTier} · #${r.amarRank}`}>
         <ul className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 font-mono text-[10px] text-ink-2">
           {AMAR_COMPONENTS.map((k) => (
             <li key={k} className="contents">
@@ -527,7 +573,7 @@ function Detail({ r, ctx }: { r: TableRow; ctx: Ctx }) {
           ))}
         </ul>
       </Block>
-      <Block label={`checks · ${r.checksVerified} of 5`}>
+      <Block label={`verification · ${r.checksVerified} of 5`}>
         <ul className="space-y-1 font-mono text-[10px] leading-4">
           {r.checks.map((c) => (
             <li key={c.group} className={c.verified ? "text-ink-1" : "text-ink-3"}>
@@ -549,31 +595,75 @@ function Detail({ r, ctx }: { r: TableRow; ctx: Ctx }) {
         </ul>
       </Block>
       <Block label="your record">
-        <span className={r.state === "played" ? "text-accent-ink" : "text-ink-2"}>{STATE_WORD[r.state]}</span>
+        <span className={r.state === "played" ? "font-medium text-accent-ink" : "text-ink-2"}>{STATE_WORD[r.state]}</span>
         {r.record !== "—" && <div>{r.record}</div>}
       </Block>
     </div>
   );
 }
 
+/* ── one-tap shortlist presets ───────────────────────────────────────────── */
+
+type PresetKey = "none" | "next-sf" | "top25-unplayed" | "under-100" | "sf-day" | "played";
+
+interface PresetDef {
+  key: Exclude<PresetKey, "none">;
+  label: string;
+  match: (r: TableRow) => boolean;
+  sort: { key: string; dir: Dir };
+}
+
+const PRESETS: PresetDef[] = [
+  {
+    key: "next-sf",
+    label: "Next Up (≤2h SF)",
+    match: (r) => r.state !== "played" && r.status === "open" && r.driveMinutes <= 120,
+    sort: { key: "amar", dir: "desc" },
+  },
+  {
+    key: "top25-unplayed",
+    label: "Top 25 Unplayed",
+    match: (r) => r.state !== "played" && r.rank <= 25,
+    sort: { key: "rank", dir: "asc" },
+  },
+  {
+    key: "under-100",
+    label: "Under $100",
+    match: (r) => r.status === "open" && r.feeLow !== null && r.feeLow <= 100,
+    sort: { key: "amar", dir: "desc" },
+  },
+  {
+    key: "sf-day",
+    label: "SF Day Trips",
+    match: (r) => r.state !== "played" && r.tagKeys.includes("sf-shortlist"),
+    sort: { key: "value", dir: "desc" },
+  },
+  {
+    key: "played",
+    label: "Played",
+    match: (r) => r.state === "played",
+    sort: { key: "rank", dir: "asc" },
+  },
+];
+
 /* ── the table ───────────────────────────────────────────────────────────── */
 
 export function CaliforniaList({
   rows,
+  byArea,
   access,
   areas,
   tags,
   housing,
 }: {
   rows: TableRow[];
+  byArea: { area: string; played: number; total: number }[];
   access: Record<string, string>;
   areas: Record<string, string>;
   tags: Record<string, string>;
   housing: Record<string, string>;
 }) {
   const [sort, setSort] = useState<{ key: string; dir: Dir }>({ key: "rank", dir: "asc" });
-  /* The frame's width, so an opened row can be as wide as the frame and not
-   * as wide as the table behind it, which pans. */
   const frame = useRef<HTMLDivElement>(null);
   const [frameW, setFrameW] = useState<number | null>(null);
   useEffect(() => {
@@ -587,6 +677,7 @@ export function CaliforniaList({
   const [cols, setCols] = useState<string[]>(DEFAULT_COLS);
   const [pickingCols, setPickingCols] = useState(false);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [preset, setPreset] = useState<PresetKey>("none");
   const [q, setQ] = useState("");
   const [state, setState] = useState("all");
   const [area, setArea] = useState("all");
@@ -594,18 +685,42 @@ export function CaliforniaList({
   const [tag, setTag] = useState("all");
   const [house, setHouse] = useState("all");
 
-  /* The column set is the one viewing preference worth keeping. Read after
-   * mount so the server's and the first client render agree. */
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return;
-      const keys = (JSON.parse(raw) as unknown[]).filter((k): k is string => typeof k === "string" && COLUMNS.some((c) => c.key === k));
-      setCols(COLUMNS.filter((c) => c.fixed || keys.includes(c.key)).map((c) => c.key));
+      if (raw) {
+        const keys = (JSON.parse(raw) as unknown[]).filter(
+          (k): k is string => typeof k === "string" && COLUMNS.some((c) => c.key === k),
+        );
+        setCols(COLUMNS.filter((c) => c.fixed || keys.includes(c.key)).map((c) => c.key));
+      }
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get("preset") as PresetKey | null;
+      const found = PRESETS.find((x) => x.key === p);
+      if (found) {
+        setPreset(found.key);
+        setSort(found.sort);
+      }
+      const a = params.get("area");
+      if (a && areas[a]) setArea(a);
     } catch {
-      /* no storage: the defaults stand */
+      /* ignore */
     }
-  }, []);
+  }, [areas]);
+
+  useEffect(() => {
+    try {
+      const u = new URL(window.location.href);
+      if (preset !== "none") u.searchParams.set("preset", preset);
+      else u.searchParams.delete("preset");
+      if (area !== "all") u.searchParams.set("area", area);
+      else u.searchParams.delete("area");
+      window.history.replaceState({}, "", `${u.pathname}${u.search}${u.hash}`);
+    } catch {
+      /* ignore */
+    }
+  }, [preset, area]);
+
   const customized = !same(cols, DEFAULT_COLS);
   const saveCols = (next: string[]) => {
     setCols(next);
@@ -624,21 +739,35 @@ export function CaliforniaList({
   const ctx: Ctx = { access };
   const shown = COLUMNS.filter((c) => cols.includes(c.key));
   const sortCol = COLUMNS.find((c) => c.key === sort.key) ?? COLUMNS[0];
+  const activePreset = PRESETS.find((p) => p.key === preset) ?? null;
 
   const visible = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const kept = rows.filter(
       (r) =>
+        (!activePreset || activePreset.match(r)) &&
         (state === "all" || (state === "unplayed" ? r.state !== "played" : r.state === state)) &&
         (area === "all" || r.area === area) &&
         (acc === "all" || r.access.includes(acc)) &&
-        (tag === "all" || r.tags.includes(tag)) &&
+        (tag === "all" || r.tagKeys.includes(tag)) &&
         (house === "all" || r.housing === house) &&
         (needle === "" || `${r.name} ${r.locality} ${r.region} ${r.architect ?? ""}`.toLowerCase().includes(needle)),
     );
     const key = sortCol.sort;
     return key ? [...kept].sort((a, b) => compare(a, b, key, sort.dir)) : kept;
-  }, [rows, q, state, area, acc, tag, house, sortCol, sort.dir]);
+  }, [rows, activePreset, q, state, area, acc, tag, house, sortCol, sort.dir]);
+
+  const selectPreset = (p: PresetDef) => {
+    if (preset === p.key) {
+      setPreset("none");
+      setSort({ key: "rank", dir: "asc" });
+      return;
+    }
+    setPreset(p.key);
+    setState("all");
+    setTag("all");
+    setSort(p.sort);
+  };
 
   const clickHeader = (c: Col) => {
     if (!c.sort) return;
@@ -651,8 +780,9 @@ export function CaliforniaList({
       else n.add(slug);
       return n;
     });
-  const filtered = q !== "" || state !== "all" || area !== "all" || acc !== "all" || tag !== "all" || house !== "all";
+  const filtered = preset !== "none" || q !== "" || state !== "all" || area !== "all" || acc !== "all" || tag !== "all" || house !== "all";
   const reset = () => {
+    setPreset("none");
     setQ("");
     setState("all");
     setArea("all");
@@ -662,8 +792,6 @@ export function CaliforniaList({
     setSort({ key: "rank", dir: "asc" });
   };
 
-  /* The rank and the name stay put while the rest pans; a sticky cell needs
-   * its own paper, so it takes the row's and follows the row's hover. */
   const thCls = (c: Col, i: number, bg = "bg-paper-0") =>
     `${c.fold && !customized ? "max-sm:hidden" : ""} ${c.align === "right" ? "text-right" : "text-left"} ${
       i === 0
@@ -674,100 +802,184 @@ export function CaliforniaList({
     }`;
 
   return (
-    <div className="mt-4">
-      {/* ── filters ── */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <label htmlFor="q" className="flex items-center gap-2 font-mono text-[11px] text-ink-2">
-          Find
-          <input
-            id="q"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="course, town, architect"
-            className="min-h-9 w-44 border bg-paper-1 px-2 text-ink-0 placeholder:text-ink-3 rule"
+    <div className="mt-5">
+      {/* ── one-tap preset shortlists ── */}
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick shortlists">
+        <span className="stamp mr-1 text-ink-3">Quick views:</span>
+        {PRESETS.map((p) => {
+          const on = preset === p.key;
+          const count = rows.filter(p.match).length;
+          return (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={on}
+              onClick={() => selectPreset(p)}
+              className={`cursor-pointer border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                on
+                  ? "border-accent bg-accent text-white"
+                  : "border-ink-0/25 bg-paper-1 text-ink-0 hover:border-ink-0 hover:bg-paper-2"
+              }`}
+            >
+              {p.label}{" "}
+              <span className={`ml-1 tabular-nums ${on ? "opacity-90" : "text-ink-3"}`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── clickable regional area filter chips ── */}
+      <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
+        <button
+          type="button"
+          aria-pressed={area === "all"}
+          onClick={() => setArea("all")}
+          className={`cursor-pointer border px-2.5 py-1 font-mono text-[10px] transition-colors ${
+            area === "all"
+              ? "border-ink-0 bg-[var(--slab-bg)] text-[var(--slab-fg)]"
+              : "bg-paper-1 text-ink-2 rule hover:border-ink-0 hover:text-ink-0"
+          }`}
+        >
+          All regions <span className="tabular-nums opacity-75">{rows.length}</span>
+        </button>
+        {byArea.map((a) => {
+          const on = area === a.area;
+          return (
+            <button
+              key={a.area}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setArea(on ? "all" : a.area)}
+              className={`cursor-pointer border px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                on
+                  ? "border-ink-0 bg-[var(--slab-bg)] text-[var(--slab-fg)]"
+                  : "bg-paper-1 text-ink-2 rule hover:border-ink-0 hover:text-ink-0"
+              }`}
+            >
+              {areas[a.area] ?? a.area}{" "}
+              <span
+                className={`font-semibold tabular-nums ${
+                  on ? "slab-ink-accent" : a.played ? "text-accent-ink" : "text-ink-3"
+                }`}
+              >
+                {a.played}/{a.total}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── ruled modernist filter toolbar ── */}
+      <div className="card mt-4 p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          <label htmlFor="q" className="flex min-w-[200px] flex-1 flex-col gap-1 sm:max-w-[240px]">
+            <span className="stamp text-ink-3">Find</span>
+            <input
+              id="q"
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="course, town, architect"
+              className="h-9 w-full border bg-paper-0 px-2.5 font-mono text-[11px] text-ink-0 placeholder:text-ink-3 transition-colors rule hover:border-ink-0 focus:border-ink-0 focus:outline-none"
+            />
+          </label>
+          <Select
+            id="state"
+            label="Record"
+            value={state}
+            onChange={(v) => {
+              setPreset("none");
+              setState(v);
+            }}
+            options={[
+              ["unplayed", "Still to play"],
+              ["played", "Played"],
+              ["facility-played", "Sister course played"],
+            ]}
           />
-        </label>
-        <Select
-          id="state"
-          label="Record"
-          value={state}
-          onChange={setState}
-          options={[
-            ["unplayed", "still to play"],
-            ["played", "played"],
-            ["facility-played", "facility played, not this course"],
-          ]}
-        />
-        <Select id="area" label="Area" value={area} onChange={setArea} options={Object.entries(areas)} />
-        <Select id="access" label="Access" value={acc} onChange={setAcc} options={Object.entries(access)} />
-        <Select id="tag" label="Trip" value={tag} onChange={setTag} options={Object.entries(tags)} />
-        <Select id="housing" label="Housing" value={house} onChange={setHouse} options={Object.entries(housing)} />
-        {(filtered || sort.key !== "rank") && (
-          <button type="button" onClick={reset} className="stamp min-h-9 text-ink-3 underline decoration-[var(--line-hard)] underline-offset-4 hover:text-ink-1">
-            reset
-          </button>
-        )}
-      </div>
-
-      {/* ── columns ── */}
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Chip on={pickingCols} onClick={() => setPickingCols((v) => !v)}>
-          columns · {shown.length}
-        </Chip>
-        {!pickingCols && customized && (
-          <button type="button" onClick={() => saveCols(DEFAULT_COLS)} className="stamp min-h-9 text-ink-3 underline decoration-[var(--line-hard)] underline-offset-4 hover:text-ink-1">
-            default columns
-          </button>
-        )}
-      </div>
-      {pickingCols && (
-        <div className="mt-2 grid gap-px border bg-paper-2 rule sm:grid-cols-2 lg:grid-cols-3">
-          {GROUPS.map(([g, word]) => {
-            const members = COLUMNS.filter((c) => c.group === g);
-            const allOn = members.every((c) => cols.includes(c.key));
-            return (
-              <fieldset key={g} className="min-w-0 bg-paper-1 p-3">
-                <legend className="sr-only">{word}</legend>
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="stamp text-ink-3">{word}</span>
-                  <button type="button" onClick={() => setGroup(g, !allOn)} className="font-mono text-[10px] text-ink-3 hover:text-ink-1">
-                    {allOn ? "none" : "all"}
-                  </button>
-                </div>
-                <div className="mt-2 flex flex-wrap gap-px">
-                  {members.map((c) => (
-                    <Chip key={c.key} on={cols.includes(c.key)} disabled={c.fixed} onClick={() => toggleCol(c.key)}>
-                      {c.word ?? c.label}
-                    </Chip>
-                  ))}
-                </div>
-              </fieldset>
-            );
-          })}
+          <Select id="access" label="Access" value={acc} onChange={setAcc} options={Object.entries(access)} />
+          <Select
+            id="tag"
+            label="Trip Tag"
+            value={tag}
+            onChange={(v) => {
+              setPreset("none");
+              setTag(v);
+            }}
+            options={Object.entries(tags)}
+          />
+          <Select id="housing" label="Housing" value={house} onChange={setHouse} options={Object.entries(housing)} />
+          <div className="ml-auto flex items-center gap-2">
+            <Chip on={pickingCols} onClick={() => setPickingCols((v) => !v)}>
+              Columns · {shown.length}
+            </Chip>
+            {(filtered || sort.key !== "rank") && (
+              <button
+                type="button"
+                onClick={reset}
+                className="stamp h-9 cursor-pointer px-2 text-accent-ink underline underline-offset-4 hover:text-ink-0"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
-      )}
 
-      {/* ── the count, the order, the legend ── */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <p className="stamp text-ink-3" aria-live="polite">
-          {visible.length} of {rows.length} · by {sortCol.word ?? sortCol.label.toLowerCase()} {sort.dir === "asc" ? "↑" : "↓"}
+        {pickingCols && (
+          <div className="mt-3 grid gap-px border bg-paper-2 rule sm:grid-cols-2 lg:grid-cols-3">
+            {GROUPS.map(([g, word]) => {
+              const members = COLUMNS.filter((c) => c.group === g);
+              const allOn = members.every((c) => cols.includes(c.key));
+              return (
+                <fieldset key={g} className="min-w-0 bg-paper-1 p-3">
+                  <legend className="sr-only">{word}</legend>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="stamp text-ink-3">{word}</span>
+                    <button
+                      type="button"
+                      onClick={() => setGroup(g, !allOn)}
+                      className="cursor-pointer font-mono text-[10px] text-ink-3 hover:text-ink-0"
+                    >
+                      {allOn ? "none" : "all"}
+                    </button>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {members.map((c) => (
+                      <Chip key={c.key} on={cols.includes(c.key)} disabled={c.fixed} onClick={() => toggleCol(c.key)}>
+                        {c.word ?? c.label}
+                      </Chip>
+                    ))}
+                  </div>
+                </fieldset>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* ── count & legend ── */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <p className="stamp text-ink-2" aria-live="polite">
+          Showing <strong className="text-ink-0">{visible.length}</strong> of {rows.length} · by{" "}
+          {sortCol.word ?? sortCol.label.toLowerCase()} {sort.dir === "asc" ? "↑" : "↓"}
         </p>
         <ul className="flex flex-wrap gap-x-3 font-mono text-[10px] text-ink-3" aria-label="The record's verdict">
           {(["played", "facility-played", "unplayed"] as RecordState[]).map((s) => (
             <li key={s} className="flex items-center gap-1.5">
               <Verdict state={s} />
-              {s === "facility-played" ? "facility played" : STATE_WORD[s]}
+              {s === "facility-played" ? "sister course played" : STATE_WORD[s]}
             </li>
           ))}
         </ul>
       </div>
 
-      {/* ── the table ── */}
-      <div ref={frame} className="mt-2 border-t pan-x rule">
+      {/* ── card-framed table ── */}
+      <div ref={frame} className="card mt-2 pan-x">
         <table className="w-full border-collapse text-[12px]">
           <thead>
-            <tr className="text-ink-3">
+            <tr className="border-b bg-paper-2 text-ink-2 rule">
               {shown.map((c, i) => {
                 const active = sort.key === c.key;
                 return (
@@ -775,14 +987,14 @@ export function CaliforniaList({
                     key={c.key}
                     scope="col"
                     aria-sort={active ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}
-                    className={`whitespace-nowrap px-1.5 py-2 font-normal sm:px-2 ${thCls(c, i)}`}
+                    className={`whitespace-nowrap px-2 py-2.5 font-normal sm:px-2.5 ${thCls(c, i, "bg-paper-2")}`}
                   >
                     {c.sort ? (
                       <button
                         type="button"
                         onClick={() => clickHeader(c)}
                         title={c.title ?? `order by ${c.word ?? c.label.toLowerCase()}`}
-                        className={`stamp inline-flex min-h-7 items-center gap-1 hover:text-ink-1 ${active ? "text-ink-0" : ""}`}
+                        className={`stamp inline-flex min-h-7 cursor-pointer items-center gap-1 hover:text-ink-0 ${active ? "font-semibold text-ink-0" : ""}`}
                       >
                         {c.label}
                         <span aria-hidden className={active ? "" : "opacity-0"}>

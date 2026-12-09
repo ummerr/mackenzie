@@ -48,33 +48,29 @@ export function WatchSection({
   const record = onCourseRecord(garmin);
 
   return (
-    <section className="mt-10" id="watch">
-      <h2 className="font-serif text-[26px] leading-tight">What the watch heard</h2>
-      <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-        {heard.length} round{heard.length === 1 ? "" : "s"} · {totalShots} shots.
-        Every AutoShot the watch recorded, hole by hole, traced over the hole
-        itself — the shots from the coordinates the capture carries, laid on the
-        same satellite imagery the course map stands on. The marks are drawn
-        here; nothing is copied from Garmin. Imagery &copy; Esri, Maxar,
-        Earthstar Geographics — World Imagery tiles, loaded by your browser from
-        Esri&rsquo;s public service.
-      </p>
-      <p className="mt-3 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-        Each record hears what the other cannot: the watch the swings, the card
-        the putts. Putts and some chips never become shots, so every hole
-        prints what the watch heard against what the scorecard says happened —
-        putts ride in from the Grint card through the confirmed round link, the
-        one human-made join in the pipeline, and holes the link cannot explain
-        say so.
+    <section id="watch">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <p className="kicker">04 / Garmin S70 AutoShot</p>
+          <h2 className="section-title mt-1">On-Course GPS Log</h2>
+        </div>
+        <span className="stamp text-ink-3">
+          {heard.length} round{heard.length === 1 ? "" : "s"} · {totalShots} GPS swings
+        </span>
+      </div>
+      <p className="mt-2 max-w-2xl text-[14px] leading-6 text-ink-2">
+        Every AutoShot swing traced over satellite imagery, joined hole by hole with
+        putts and penalties from the linked Grint card.
       </p>
 
       {record && <TheRecord oc={record} />}
 
-      {heard.map((r) => (
+      {heard.map((r, i) => (
         <RoundEntry
           key={r.scorecardId}
           round={r}
           grint={linked.get(r.scorecardId) ?? null}
+          defaultOpen={i === 0}
         />
       ))}
     </section>
@@ -83,11 +79,6 @@ export function WatchSection({
 
 /* ── the aggregate record ─────────────────────────────────────────────── */
 
-/* Gate-independent by design: the profile's findings wait for minShotRounds
- * because a finding is a claim; the record itself is published as soon as it
- * exists, with every sample size printed. Moved here from the front page —
- * this is the on-course record's home, and the per-club course-vs-range
- * table's home is the bag page. */
 function TheRecord({ oc }: { oc: OnCourseRecord }) {
   const s = oc.split;
   const pctOf = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)}%` : "—");
@@ -99,20 +90,15 @@ function TheRecord({ oc }: { oc: OnCourseRecord }) {
     ["Unclassified", s.other],
   ];
   return (
-    <section className="mt-10">
-      <h2 className="stamp text-ink-2">The record</h2>
-      <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-        What AutoShot heard over {oc.rounds} round{oc.rounds === 1 ? "" : "s"} (as
-        of {oc.asOf}; the record&rsquo;s other {oc.simRounds} rounds are simulator
-        rounds with nothing to hear). Findings from this data switch on at{" "}
-        {GARMIN_THRESHOLDS.minShotRounds} shot-bearing rounds — until then this is
-        the record, not a claim. The watch hears full swings: it caught{" "}
-        {s.shots} of the {s.strokes} strokes the scorecards count (
-        {pctOf(s.shots, s.strokes)}); putts and some chips never become shots, so
-        every share below is a share of recorded shots.
+    <section className="card mt-6 p-4 sm:p-5">
+      <h3 className="stamp text-ink-2">Shot coverage</h3>
+      <p className="mt-2 max-w-2xl text-[13px] leading-5 text-ink-2">
+        Garmin AutoShot recorded <strong className="text-ink-0">{s.shots} full swings</strong>{" "}
+        across {oc.rounds} round{oc.rounds === 1 ? "" : "s"} ({pctOf(s.shots, s.strokes)} of{" "}
+        {s.strokes} total strokes; putts and short chips aren&rsquo;t tracked automatically).
       </p>
 
-      <dl className="mt-5 space-y-1 font-mono text-[11px] leading-5">
+      <dl className="mt-4 space-y-1 font-mono text-[11px] leading-5">
         {catRows.map(([label, n]) => (
           <div key={label} className="flex flex-wrap gap-x-3">
             <dt className="w-32 shrink-0 text-ink-1">{label}</dt>
@@ -136,8 +122,8 @@ function TheRecord({ oc }: { oc: OnCourseRecord }) {
       </dl>
 
       <p className="mt-3 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-        The clubs the course has measured sit beside their range numbers on{" "}
-        <Link href="/bag" className="text-ink-1 underline decoration-1 underline-offset-2">
+        On-course club medians sit beside your range numbers on{" "}
+        <Link href="/bag" className="text-ink-0 underline decoration-1 underline-offset-2 hover:text-accent-ink">
           the bag page →
         </Link>
       </p>
@@ -150,43 +136,51 @@ function TheRecord({ oc }: { oc: OnCourseRecord }) {
 function RoundEntry({
   round,
   grint,
+  defaultOpen = false,
 }: {
   round: GarminRound;
   grint: PlayedRound | null;
+  defaultOpen?: boolean;
 }) {
   const heardStrokes = round.strokes;
-  /* The card's penalty row, summed — the one thing the card records between
-   * the fairway and the green. A blank row is Grint's "not counted", so it is
-   * printed as blank, never as zero. */
   const pen = grint ? roundPenalties(grint) : null;
   const penaltyLine =
     pen === null
       ? ""
       : pen.holesMarked === 0
-        ? " · penalty row blank on the Grint card"
-        : ` · ${pen.penaltyStrokes} penalty stroke${pen.penaltyStrokes === 1 ? "" : "s"}, ${pen.bunkerShots} bunker shot${pen.bunkerShots === 1 ? "" : "s"} on the Grint card`;
+        ? ""
+        : ` · ${pen.penaltyStrokes} ${pen.penaltyStrokes === 1 ? "penalty" : "penalties"}, ${pen.bunkerShots} ${pen.bunkerShots === 1 ? "bunker" : "bunkers"}`;
   return (
-    /* Anchored by scorecard id so the scorecards' pages can point at the
-     * watch's copy of the same round. */
-    <section className="mt-10 scroll-mt-6" id={round.scorecardId}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="stamp text-ink-2">{round.date}</h2>
-        <span className="text-[15px] text-ink-0">{round.courseName ?? "—"}</span>
-      </div>
-      <p className="mt-1 font-mono text-[11px] leading-5 text-ink-3">
-        {round.teeBox ?? "—"} tees
-        {round.teeBoxRating !== null && round.teeBoxSlope !== null
-          ? ` (${round.teeBoxRating}/${round.teeBoxSlope})`
-          : ""}{" "}
-        · {heardStrokes ?? "—"} strokes
-        {grint?.putts != null ? ` · ${grint.putts} putts on the Grint card` : ""} · the
-        watch heard {round.shotCount} of{" "}
-        {heardStrokes === null ? "?" : heardStrokes} strokes
-        {penaltyLine}
-        {grint === null ? " · no confirmed Grint link, so putts and penalties are unlinked" : ""}
-      </p>
+    <details
+      open={defaultOpen}
+      id={round.scorecardId}
+      className="colophon card mt-5 scroll-mt-20 p-4 sm:p-5"
+    >
+      <summary className="group cursor-pointer">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <span className="font-mono text-[11px] tabular-nums text-ink-3">{round.date}</span>
+            <h3 className="font-serif text-[24px] leading-none text-ink-0">
+              {round.courseName ?? "—"}
+            </h3>
+            {round.teeBox && <span className="stamp text-ink-3">{round.teeBox}</span>}
+          </div>
+          <span className="colophon-toggle stamp text-ink-2 group-hover:text-accent-ink">
+            {round.holes.length} holes · {round.shotCount} GPS swings
+          </span>
+        </div>
+        <p className="mt-1.5 font-mono text-[11px] leading-5 text-ink-2">
+          {round.teeBoxRating !== null && round.teeBoxSlope !== null
+            ? `${round.teeBoxRating}/${round.teeBoxSlope} · `
+            : ""}
+          <strong className="text-ink-0">{heardStrokes ?? "—"} strokes</strong>
+          {grint?.putts != null ? ` · ${grint.putts} putts` : ""}
+          {penaltyLine}
+          {grint === null ? " · unlinked card" : ""}
+        </p>
+      </summary>
 
-      <div className="mt-4 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-px border-t pt-4 rule sm:grid-cols-2 lg:grid-cols-3">
         {round.holes.map((h) => (
           <HoleEntry
             key={h.number}
@@ -196,7 +190,7 @@ function RoundEntry({
           />
         ))}
       </div>
-    </section>
+    </details>
   );
 }
 

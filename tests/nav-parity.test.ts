@@ -27,7 +27,7 @@ describe("the courses page's hand-replicated header", () => {
   }
 
   it("marks Courses as the current page in both blocks", () => {
-    const current = [...html.matchAll(/<a href="\/courses" aria-current="page">/g)];
+    const current = [...html.matchAll(/<a href="\/california" aria-current="page">/g)];
     expect(current.length).toBe(2);
   });
 });

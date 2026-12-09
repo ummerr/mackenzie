@@ -1,51 +1,52 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { SiteFooter } from "./colophon";
 import { InlineNav, TabStrip } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
-/* A flagstick on card stock. Drawn inline rather than shipped as a file so the
- * icon travels with the palette it was cut from. */
+/* Geometric Paul Rand flagstick emblem — travels inline as favicon and masthead mark. */
 const FAVICON =
   "data:image/svg+xml," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
-      `<rect width="32" height="32" fill="#f7f4ec"/>` +
-      `<path d="M7.5 26.5h17" stroke="#5a6650" stroke-width="2.5" stroke-linecap="round"/>` +
-      `<path d="M13 26.5V5" stroke="#161a15" stroke-width="2"/>` +
-      `<path d="M14 5.4l10.5 4.1L14 13.6z" fill="#ff6b35"/>` +
+      `<rect width="32" height="32" fill="#141914"/>` +
+      `<path d="M7.5 26.5h17" stroke="#b9b3a6" stroke-width="2.2" stroke-linecap="square"/>` +
+      `<path d="M12.5 26.5V5.5" stroke="#f6f2e8" stroke-width="2.2"/>` +
+      `<path d="M13.5 5.5l11 4.2-11 4.2z" fill="#ff5a1f"/>` +
       `</svg>`,
   );
 
 export const metadata: Metadata = {
-  /* The live origin, so an Open Graph image URL on a trip page resolves to
-   * the site rather than to whatever host built it. */
   metadataBase: new URL("https://courses.ummerr.com"),
-  title: "MACKENZIE — every shot and every course",
+  title: {
+    default: "MACKENZIE — Chasing 79 & 100 California Courses",
+    template: "%s — Mackenzie",
+  },
   description:
-    "One golfer, derived from both halves of the record: the shot ledger and the course history.",
+    "One golfer's living almanac: the Break-80 playbook, launch-monitor stock yardages, five seasons of rounds, and the California Public 100.",
   icons: { icon: FAVICON },
+  openGraph: {
+    siteName: "Mackenzie",
+    type: "website",
+    title: "MACKENZIE — Chasing 79 & 100 California Courses",
+    description:
+      "One golfer's living almanac: the Break-80 playbook, launch-monitor stock yardages, five seasons of rounds, and the California Public 100.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MACKENZIE — Chasing 79 & 100 California Courses",
+    description:
+      "One golfer's living almanac: the Break-80 playbook, launch-monitor stock yardages, five seasons of rounds, and the California Public 100.",
+  },
 };
 
-/* One value, not a pair keyed to prefers-color-scheme: light is the default for
- * everyone until they say otherwise, so the browser chrome should match it.
- *
- * `width` and `initialScale` are Next's defaults and are written out anyway:
- * this app is read on a phone at the range, and the one meta tag that decides
- * whether that works at all should not be inherited silently. `maximumScale`
- * is deliberately absent — a to-scale plan view is exactly the thing somebody
- * will want to pinch into, and blocking that to stop iOS zooming on an input
- * would trade an accessibility floor for a cosmetic fix. The inputs are 16px
- * instead. */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f4ec",
+  themeColor: "#f6f2e8",
 };
 
-/* Stamps the stored choice on <html> before first paint. Inline and blocking on
- * purpose — anything deferred renders one frame of the wrong theme, which is
- * the exact thing a theme switch is judged on. */
 const SET_THEME = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="auto"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -56,32 +57,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans bg-paper-0 text-ink-0 min-h-screen antialiased">
-        {/* The top of the card: a filled band under a heavy rule, rather than a
-            hairline floating on the page ground. Below `sm` the sections drop
-            out of this row into their own strip — see site-nav.tsx. */}
-        <header className="border-b-2 bg-paper-1 rule-hard">
-          <div className="flex h-12 items-center justify-between gap-3 px-4 sm:h-14 sm:px-5">
-            <div className="flex items-baseline gap-5">
+      <body className="flex min-h-screen flex-col bg-paper-0 font-sans text-ink-0 antialiased">
+        <header className="sticky top-0 z-40 border-b-2 bg-paper-1/95 backdrop-blur-sm rule-hard">
+          <div className="mx-auto flex h-13 max-w-6xl items-center justify-between gap-4 px-4 sm:h-14 sm:px-6">
+            <div className="flex items-center gap-7">
               <Link
                 href="/"
-                className="font-serif text-[23px] leading-none tracking-[0.02em] sm:text-[27px]"
+                className="group inline-flex items-center gap-2.5 font-serif text-[24px] leading-none tracking-[0.02em] sm:text-[27px]"
               >
-                MAC<span className="text-accent-ink">KENZIE</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-hidden
+                  className="shrink-0"
+                >
+                  <path d="M5 20.5h14" stroke="var(--ink-2)" strokeWidth="2" />
+                  <path d="M9.5 20.5V3.5" stroke="var(--ink-0)" strokeWidth="2" />
+                  <path d="M10.5 3.8 20 7.4 10.5 11z" fill="var(--accent)" />
+                </svg>
+                <span>
+                  MAC<span className="text-accent-ink">KENZIE</span>
+                </span>
               </Link>
               <InlineNav />
             </div>
-            <div className="flex items-center gap-4 sm:gap-5">
+            <div className="flex items-center gap-3">
               <ThemeToggle />
             </div>
           </div>
           <TabStrip />
         </header>
-        <main>{children}</main>
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,28 +1,26 @@
 import Link from "next/link";
 import type { Benchmark } from "@/lib/benchmarks";
-import type { Break80, Measured, Opportunity, Rule } from "@/lib/break80";
+import type { Measured, Opportunity, Rule } from "@/lib/break80";
 import { buildSiteData } from "@/lib/site-data";
 import { buildSources } from "@/lib/sources";
 import type { Task } from "@/lib/tasks";
 import { Bullet, GapBar, Mini } from "../charts";
-import { GoalRow } from "../goal-row";
-import { Provenance } from "../provenance";
+import { Colophon } from "../colophon";
+import { GoalRow, goalStatusBadge, goalTarget, goalTitle } from "../goal-row";
+import { SectionBar } from "../section-bar";
+import { ShareButton } from "../share-button";
 import { StatTiles, type StatTile } from "../stat-tiles";
-
-/* The plan: how this golfer breaks 80, from the record against sourced
- * benchmarks (lib/break80.ts, data/benchmarks.json). One question per
- * section, in the order they get asked: what is the target, where are the
- * strokes, what is each area's move, what costs nothing on the course, is
- * it moving, and what is this week. Nothing here is written by hand — every
- * number recomputes on render, every benchmark carries its source, every
- * price prints its arithmetic. The range task list rides at the bottom for
- * the bag page's sake; it no longer sets the week.
- */
+import { RangeCard, type RangeBlock } from "./range-card";
 
 export const metadata = {
-  title: "Plan — Mackenzie",
+  title: "Break 80 Playbook",
   description:
-    "How this golfer breaks 80: the strokes between the record and a 5–7 index, priced by area against sourced benchmarks, with the move for each.",
+    "How this golfer breaks 80: six zero-practice on-course rules, a 60-ball range card, every stroke gap priced against 5–7 index benchmarks, and weekly targets.",
+  openGraph: {
+    title: "Break 80 Playbook — Mackenzie",
+    description:
+      "Six zero-practice on-course rules, a 60-ball range card, and every stroke between your current index and 79 priced against sourced benchmarks.",
+  },
 };
 
 const fmt = (v: number | null, unit = "") => {
@@ -30,6 +28,14 @@ const fmt = (v: number | null, unit = "") => {
   const n = Number.isInteger(v) ? String(v) : v.toFixed(1);
   return unit === "%" ? `${n}%` : n;
 };
+
+const cap = (s: string) => (s.length > 0 ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+function splitRule(text: string): { lead: string; rest: string } {
+  const idx = text.indexOf(". ");
+  if (idx === -1) return { lead: text, rest: "" };
+  return { lead: text.slice(0, idx + 1), rest: text.slice(idx + 2) };
+}
 
 export default function Plan() {
   const d = buildSiteData();
@@ -46,168 +52,282 @@ export default function Plan() {
 
   const tiles: StatTile[] = [
     {
-      label: "a 79 is",
-      value: diffBand,
-      note: sf.length ? `differential at your ${sf.length} rated SF tees${p.target.differentialAt.length > sf.length ? " · 14+ at Lincoln" : ""}` : "no rated watch round yet",
-    },
-    {
-      label: "index",
+      label: "Handicap Gap",
       value: p.yours.index === null ? "—" : `${fmt(p.yours.index)} → ~${p.target.indexApprox}`,
-      note: p.indexGap === null ? undefined : `${fmt(p.indexGap)} strokes a round, by the index`,
+      note: p.indexGap === null ? undefined : `${fmt(p.indexGap)} strokes/rd to a 5–7 index`,
       accent: true,
+      kind: "num",
     },
     {
-      label: "priced in the ledger",
-      value: p.ledgerTotal === null ? "—" : fmt(p.ledgerTotal),
-      note: "strokes a round, four areas, not additive",
+      label: "Strokes On The Table",
+      value: p.ledgerTotal === null ? "—" : `${fmt(p.ledgerTotal)}`,
+      note: "across four overlapping areas, ranked by impact",
+      kind: "num",
     },
     {
-      label: "a 5 index breaks 80",
+      label: "What A 79 Takes",
+      value: diffBand,
+      note: sf.length ? `differential across ${sf.length} rated SF tees` : "no rated watch round yet",
+      kind: "num",
+    },
+    {
+      label: "5-Index Sub-80 Rate",
       value: p.target.breakShare ? `${fmt(p.target.breakShare.value)}%` : "—",
-      note: p.target.breakShare ? "of rounds — two in five, not most" : "benchmark absent",
+      note: "roughly two in five rounds",
+      kind: "num",
     },
   ];
 
+  /* Build today's actionable 60-ball range card directly from live levers + top task. */
+  const rangeBlocks: RangeBlock[] = [];
+  if (d.tasks[0]) {
+    rangeBlocks.push({
+      id: `cal-${d.tasks[0].id}`,
+      tag: "Bag Calibration",
+      balls: 15,
+      title: d.tasks[0].title,
+      drill: d.tasks[0].action,
+      target: d.tasks[0].doneWhen,
+    });
+  }
+  if (priced[0]) {
+    rangeBlocks.push({
+      id: `lever-${priced[0].id}`,
+      tag: `#1 Lever · −${fmt(priced[0].strokes)} str/rd`,
+      balls: 20,
+      title: priced[0].label,
+      drill: priced[0].move.practice,
+      target: cap(priced[0].retiredWhen),
+    });
+  }
+  if (priced[1]) {
+    rangeBlocks.push({
+      id: `lever-${priced[1].id}`,
+      tag: `#2 Lever · −${fmt(priced[1].strokes)} str/rd`,
+      balls: 15,
+      title: priced[1].label,
+      drill: priced[1].move.practice,
+      target: cap(priced[1].retiredWhen),
+    });
+  }
+  rangeBlocks.push({
+    id: "pressure-finish",
+    tag: "First-Tee Pressure",
+    balls: 10,
+    title: "Play 5 simulated tee-to-green pairs",
+    drill:
+      "Alternate tee club and approach club every ball — full pre-shot routine, aim middle of green past 140 yd, never hit the same club twice.",
+    target: "8 of 10 balls in play or on target",
+  });
+
   const bench5 = (o: Opportunity) => o.bench5?.value ?? null;
+  const idxText = p.yours.index !== null ? p.yours.index.toFixed(1) : "here";
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-5 sm:py-8">
-      <h1 className="font-serif text-[42px] leading-[0.9] tracking-[-0.01em] sm:text-[56px] lg:text-[72px]">
-        BREAK 80
-      </h1>
-      <p className="stamp mt-3 text-ink-3">
-        the record against a 5–7 index · {p.yours.watchRounds} watch rounds, {p.yours.linkedRounds} linked ·
-        as of {d.goals.asOf ?? "—"}
-      </p>
-      <p className="mt-5 max-w-2xl border-t pt-5 text-[15px] leading-6 text-ink-1 rule">
-        The research says the strokes between a 13 and a 5–7 index are mostly
-        greens hit and up-and-downs, and they arrive as double bogeys. Fairways
-        and driving distance are not separators. This page applies that to the
-        record: each area&rsquo;s own number, the 13-band and 5-band numbers
-        beside it with their sources, and the gap priced in strokes a round with
-        the arithmetic shown.
-      </p>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <SectionBar
+        tabs={[
+          { href: "#rules", label: "Free Rules", native: true },
+          { href: "#range", label: "Range Card", native: true },
+          { href: "#levers", label: "Stroke Levers", native: true },
+          { href: "#trends", label: "Trends", native: true },
+          { href: "#week", label: "This Week", native: true },
+        ]}
+        dateline={`As of ${d.goals.asOf ?? "—"} · ${p.yours.watchRounds} watch rounds`}
+        right={
+          <ShareButton
+            path="/plan"
+            title="Break 80 Playbook — Mackenzie"
+            text={`Six zero-practice on-course rules and the exact stroke breakdown from ${idxText} to 79.`}
+            label="Share Playbook"
+            showPrint
+          />
+        }
+      />
 
-      <StatTiles tiles={tiles} className="mt-6 grid grid-cols-2 gap-px border bg-paper-2 rule sm:grid-cols-4" />
-
-      {/* ── where the strokes are ─────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">Where the strokes are</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          Strokes a round between your number and the 5 band, by area. The areas
-          overlap — a chunked chip is a short-game miss and a double — so the bar
-          is an ordering, and the blue tick is the index gap it should roughly
-          agree with.
+      {/* ── HERO ──────────────────────────────────────────────────────────── */}
+      <section>
+        <p className="kicker">The Playbook</p>
+        <h1 className="display-poster mt-2 text-ink-0">Break 80.</h1>
+        <p className="deck mt-4 max-w-2xl">
+          The difference between a 13 and a 5–7 index is greens hit and up-and-downs —
+          not driving distance. Here are the free decisions to take to the first tee,
+          a 60-ball range card, and every stroke priced against sourced benchmarks.
         </p>
-        <div className="mt-4">
-          <GapBar
-            items={priced.map((o) => ({ id: o.id, label: o.label, strokes: o.strokes as number }))}
-            total={p.ledgerTotal}
-            gap={p.indexGap}
-            hrefBase=""
+
+        <div className="slab-ink mt-6 p-1">
+          <StatTiles
+            variant="slab"
+            tiles={tiles}
+            className="grid grid-cols-2 gap-px bg-[var(--slab-rule)] lg:grid-cols-4"
           />
         </div>
+
+        {priced.length > 0 && (
+          <div className="card mt-4 p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="stamp text-ink-2">
+                Where the strokes are · strokes/round vs 5-index
+              </span>
+              <span className="font-mono text-[11px] text-ink-3">
+                Click any bar to jump to its drill
+              </span>
+            </div>
+            <div className="mt-3">
+              <GapBar
+                items={priced.map((o) => ({
+                  id: o.id,
+                  label: o.label,
+                  strokes: o.strokes as number,
+                }))}
+                total={p.ledgerTotal}
+                gap={p.indexGap}
+                hrefBase="/plan"
+              />
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* ── the opportunities ─────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">The opportunities</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          In order of strokes. Each card: your number on a scale with the two
-          bands marked, what the provider counted beside what the record
-          counted, the price and its arithmetic, one move on the course and one
-          on the range, and the number that retires it.
-        </p>
-        <ol className="mt-4 space-y-3">
+      {/* ── 01: BEFORE YOU TEE OFF (6 FREE DECISIONS) ────────────────────── */}
+      <section className="rule-broadsheet mt-12" id="rules">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="kicker">01 / Before You Tee Off</p>
+            <h2 className="section-title mt-1">Six decisions that cost zero practice</h2>
+          </div>
+          <span className="stamp text-ink-3">Course management · backed by your own misses</span>
+        </div>
+
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {p.rules.map((r, i) => (
+            <RuleCard key={r.id} r={r} rank={i + 1} />
+          ))}
+        </ol>
+      </section>
+
+      {/* ── 02: TODAY'S 45-MIN 60-BALL RANGE CARD ────────────────────────── */}
+      <RangeCard blocks={rangeBlocks} />
+
+      {/* ── 03: THE STROKE LEVERS (OPPORTUNITIES) ────────────────────────── */}
+      <section className="rule-broadsheet mt-12" id="levers">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="kicker">03 / Priced By Area</p>
+            <h2 className="section-title mt-1">Where to earn the strokes</h2>
+          </div>
+          <span className="stamp text-ink-3">Ranked by strokes/round vs 5-index benchmark</span>
+        </div>
+
+        <ol className="mt-6 space-y-5">
           {p.ledger.map((o, i) => (
             <OpportunityCard key={o.id} o={o} rank={i + 1} first={i === 0 && o.strokes !== null} />
           ))}
         </ol>
-        <p className="mt-3 font-mono text-[10px] leading-4 text-ink-3">
-          {p.coverage.pinSnapped} of {p.coverage.holes} watch holes end their last heard shot exactly on
-          the pin — the watch has no putts, so that pin is where the shot stopped. Those
-          shots are excluded from every leave and short-of-the-hole call above.
-        </p>
       </section>
 
-      {/* ── on the course ─────────────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="font-serif text-[26px] leading-tight">On the course, for nothing</h2>
-        <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-          Decisions with a sourced number behind them and no practice cost. The
-          record&rsquo;s own figure sits beside each so the rule is about you, not
-          about golfers.
-        </p>
-        <ol className="mt-4 space-y-px">
-          {p.rules.map((r, i) => (
-            <RuleRow key={r.id} r={r} rank={i + 1} />
-          ))}
-        </ol>
-      </section>
-
-      {/* ── is it moving ──────────────────────────────────────────────────── */}
+      {/* ── 04: IS IT MOVING (TRENDS) ────────────────────────────────────── */}
       {(p.trend.gir.length > 1 || p.trend.threePutt.length > 1) && (
-        <section className="mt-10">
-          <h2 className="font-serif text-[26px] leading-tight">Is it moving</h2>
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            The last {p.trend.gir.length} charted rounds, oldest to newest, with the 5-band
-            benchmark as the blue line. Positional, not dated: Grint&rsquo;s charts skip
-            nine-hole rounds.
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <section className="rule-broadsheet mt-12" id="trends">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p className="kicker">04 / Momentum</p>
+              <h2 className="section-title mt-1">Is it moving?</h2>
+            </div>
+            <span className="stamp text-ink-3">
+              Last {p.trend.gir.length} rounds · dashed line = 5-index benchmark
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {p.trend.gir.length > 1 && (
-              <Mini title="greens in regulation" min={0} max={12} ariaSuffix="over the last 20 rounds"
+              <Mini
+                title="Greens in regulation"
+                min={0}
+                max={12}
+                ariaSuffix="over the last 20 rounds"
                 pts={p.trend.gir.map((t, i) => ({ y: t.label || String(i + 1), v: t.value, n: 1 }))}
                 xLabels={["−19", "now"]}
-                refLine={bench5(p.ledger.find((o) => o.id === "approach")!) !== null ? { value: bench5(p.ledger.find((o) => o.id === "approach")!) as number, label: "5 index" } : undefined} />
+                refLine={
+                  bench5(p.ledger.find((o) => o.id === "approach")!) !== null
+                    ? { value: bench5(p.ledger.find((o) => o.id === "approach")!) as number, label: "5-index" }
+                    : undefined
+                }
+              />
             )}
             {p.trend.parSaves.length > 1 && (
-              <Mini title="par saves" min={0} max={60} unit="%" ariaSuffix="over the last 20 rounds"
+              <Mini
+                title="Scrambling (par saves)"
+                min={0}
+                max={60}
+                unit="%"
+                ariaSuffix="over the last 20 rounds"
                 pts={p.trend.parSaves.map((t, i) => ({ y: t.label || String(i + 1), v: t.value, n: 1 }))}
-                xLabels={["−19", "now"]} />
+                xLabels={["−19", "now"]}
+              />
             )}
             {p.trend.threePutt.length > 1 && (
-              <Mini title="three-putt share" min={0} max={20} unit="%" ariaSuffix="over the last 20 cards"
+              <Mini
+                title="Three-putt rate"
+                min={0}
+                max={20}
+                unit="%"
+                ariaSuffix="over the last 20 cards"
                 pts={p.trend.threePutt.map((t) => ({ y: t.label, v: +t.value.toFixed(1), n: 1 }))}
                 xLabels={[p.trend.threePutt[0].label, "now"]}
-                refLine={bench5(p.ledger.find((o) => o.id === "putting")!) !== null ? { value: bench5(p.ledger.find((o) => o.id === "putting")!) as number, label: "5 index" } : undefined} />
+                refLine={
+                  bench5(p.ledger.find((o) => o.id === "putting")!) !== null
+                    ? { value: bench5(p.ledger.find((o) => o.id === "putting")!) as number, label: "5-index" }
+                    : undefined
+                }
+              />
             )}
           </div>
         </section>
       )}
 
-      {/* ── this week ─────────────────────────────────────────────────────── */}
-      <section className="mt-10" id="week">
-        <h2 className="font-serif text-[26px] leading-tight">This week</h2>
+      {/* ── 05: THIS WEEK'S SCORECARD ─────────────────────────────────────── */}
+      <section className="rule-broadsheet mt-12" id="week">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="kicker">05 / Weekly Scorecard</p>
+            <h2 className="section-title mt-1">
+              {week ? `Week of ${week.weekOf}` : "This week"}
+            </h2>
+          </div>
+          <span className="stamp text-ink-3">Next-round targets, judged by the scorecard</span>
+        </div>
+
         {week === null ? (
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            No goals committed. <code className="text-ink-2">pnpm goals:propose</code> drafts a week
-            from the ledger above; pasting it into <code className="text-ink-2">data/goals.json</code>{" "}
-            is the commit.
+          <p className="mt-4 text-[15px] text-ink-2">
+            No weekly targets committed yet. Manage weekly proposals from the{" "}
+            <Link href="/status" className="text-ink-0 underline underline-offset-2 hover:text-accent-ink">
+              Data Desk
+            </Link>
+            .
           </p>
         ) : (
-          <>
-            <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-              The week of {week.weekOf}, measured against the newest capture — a goal
-              stays open until the record outruns its week, then the record says
-              achieved or missed. Goals are about the next round, not the range.
-            </p>
-            <ul className="mt-4 space-y-px">
-              {week.goals.map((g) => (
-                <GoalRow key={g.goal.id} g={g} />
-              ))}
-            </ul>
-          </>
+          <ul className="mt-5 space-y-3">
+            {week.goals.map((g) => (
+              <GoalRow key={g.goal.id} g={g} />
+            ))}
+          </ul>
         )}
+
         {pastWeeks.length > 1 && (
-          <details className="mt-4">
-            <summary className="cursor-pointer stamp text-ink-2">The weeks before</summary>
-            <ul className="mt-3 space-y-1 font-mono text-[11px] leading-5">
+          <details className="colophon mt-5 border-t pt-3 rule">
+            <summary className="flex cursor-pointer items-center justify-between py-1 text-ink-2 hover:text-ink-0">
+              <span className="stamp">Prior weeks ({pastWeeks.length - 1})</span>
+              <span className="colophon-toggle stamp text-ink-3">Show</span>
+            </summary>
+            <ul className="mt-3 space-y-2 font-mono text-[11px] leading-5">
               {pastWeeks.slice(1).map((w) => (
-                <li key={w.weekOf} className="flex flex-wrap gap-x-3">
-                  <span className="w-24 shrink-0 text-ink-1">{w.weekOf}</span>
+                <li key={w.weekOf} className="flex flex-wrap gap-x-4">
+                  <span className="w-24 shrink-0 font-semibold text-ink-0">{w.weekOf}</span>
                   <span className="text-ink-2">
-                    {w.goals.map((g) => `${g.status}: ${g.goal.note ?? g.label}`).join(" · ")}
+                    {w.goals
+                      .map((g) => `${goalStatusBadge(g.status)}: ${goalTitle(g)} (${goalTarget(g)})`)
+                      .join(" · ")}
                   </span>
                 </li>
               ))}
@@ -216,27 +336,37 @@ export default function Plan() {
         )}
       </section>
 
-      {/* ── the range list, demoted ───────────────────────────────────────── */}
-      <section className="mt-10">
-        <details>
-          <summary className="cursor-pointer font-serif text-[22px] leading-tight text-ink-1">
-            For the bag page: {d.tasks.length} range tasks
+      {/* ── RANGE BAG-FILL CHECKLIST (COLLAPSIBLE) ───────────────────────── */}
+      {d.tasks.length > 0 && (
+        <details className="colophon no-print mt-12 border-t-2 pt-4 rule-hard">
+          <summary className="group flex cursor-pointer items-center justify-between gap-3 py-1">
+            <div>
+              <span className="stamp text-ink-3">Monitor Sessions</span>
+              <p className="mt-0.5 font-serif text-[26px] leading-tight text-ink-0">
+                Build out your yardage card ({d.tasks.length} clubs to measure)
+              </p>
+            </div>
+            <span className="colophon-toggle stamp text-ink-2 group-hover:text-accent-ink">
+              Open list
+            </span>
           </summary>
-          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
-            Ranked by what a bucket of balls would tell the bag page — unmeasured
-            clubs first. This list fills in the yardage chart; it does not set the
-            week. A club measured at a monitor is a number on <Link href="/bag" className="underline decoration-1 underline-offset-2">the bag</Link>,
-            not a stroke on the card.
+          <p className="mt-2 max-w-2xl text-[14px] leading-6 text-ink-2">
+            Ordered by the biggest gaps in your{" "}
+            <Link href="/bag" className="text-ink-0 underline underline-offset-2 hover:text-accent-ink">
+              bag chart
+            </Link>{" "}
+            — unmeasured clubs first. Best saved for a launch-monitor session.
           </p>
-          <ol className="mt-4 space-y-px">
+          <ol className="mt-4 space-y-2">
             {d.tasks.map((t, i) => (
               <TaskRow key={t.id} task={t} rank={i + 1} />
             ))}
           </ol>
         </details>
-      </section>
+      )}
 
-      <Provenance
+      {/* ── COLLAPSIBLE COLOPHON ──────────────────────────────────────────── */}
+      <Colophon
         sources={buildSources({
           shots: d.shots,
           sessions: d.sessions,
@@ -245,9 +375,10 @@ export default function Plan() {
         }).filter((s) => s.id !== "map")}
         note={
           <>
-            Benchmarks from <code className="text-ink-2">data/benchmarks.json</code> — every entry a
-            source URL, a population and the provider&rsquo;s definition; <code className="text-ink-2">pnpm data:validate</code>{" "}
-            refuses one without.
+            {p.coverage.pinSnapped} of {p.coverage.holes} watch holes end their last heard shot
+            on the pin itself (no putts on AutoShot) and are excluded from leave and short-of-hole
+            rates. Every external benchmark carries a source URL, population, and definition in{" "}
+            <code>data/benchmarks.json</code>.
           </>
         }
       />
@@ -255,36 +386,94 @@ export default function Plan() {
   );
 }
 
-/* ── one opportunity ──────────────────────────────────────────────────────── */
+/* ── one pocket rule card ─────────────────────────────────────────────────── */
+
+function RuleCard({ r, rank }: { r: Rule; rank: number }) {
+  const { lead, rest } = splitRule(r.text);
+  return (
+    <li className="card flex flex-col justify-between p-5">
+      <div>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="kicker">{String(rank).padStart(2, "0")}</span>
+          {r.yours && (
+            <span className="bg-paper-2 px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-ink-0">
+              Your rate: {fmt(r.yours.value, r.yours.unit)}
+              {r.yours.unit === "%" ? "" : ` ${r.yours.unit}`}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-2.5 text-[16px] font-semibold leading-snug text-ink-0">{lead}</h3>
+        {rest && <p className="mt-1.5 text-[14px] leading-5 text-ink-2">{rest}</p>}
+      </div>
+      {r.benchmark && (
+        <div className="mt-4 border-t pt-2.5 font-mono text-[10px] leading-4 text-ink-3 rule">
+          <a
+            href={r.benchmark.source}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-dotted underline-offset-2 hover:text-accent-ink"
+          >
+            {r.benchmark.sourceTitle}
+          </a>
+        </div>
+      )}
+    </li>
+  );
+}
+
+/* ── one priced opportunity card ──────────────────────────────────────────── */
 
 function measuredLine(m: Measured): string {
-  return `${fmt(m.value, m.unit)}${m.unit === "%" ? "" : ` ${m.unit}`} · n ${m.n} · ${m.source}`;
+  return `${fmt(m.value, m.unit)}${m.unit === "%" ? "" : ` ${m.unit}`} (n=${m.n})`;
 }
 
 function benchLine(b: Benchmark | null, band: string): string {
-  if (!b) return `${band}: no sourced number`;
-  return `${band}: ${fmt(b.value, b.unit)}${b.unit === "%" ? "" : ` ${b.unit}`}`;
+  if (!b) return `${band}-index: —`;
+  return `${band}-index ${fmt(b.value, b.unit)}${b.unit === "%" ? "" : ` ${b.unit}`}`;
 }
 
 function OpportunityCard({ o, rank, first }: { o: Opportunity; rank: number; first: boolean }) {
   return (
     <li
       id={o.id}
-      className="scroll-mt-16 border-l-2 bg-paper-1 px-3 py-4 sm:px-4 sm:py-5"
-      style={{ borderColor: first ? "var(--accent-ink)" : "var(--line)" }}
+      className="card scroll-mt-20 p-5 sm:p-6"
+      style={{
+        borderTopColor: first ? "var(--accent)" : "var(--ink-0)",
+        borderTopWidth: first ? 3 : 2,
+      }}
     >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className={`font-mono text-[11px] tabular-nums ${first ? "text-accent-ink" : "text-ink-3"}`}>
-          {String(rank).padStart(2, "0")}
-        </span>
-        <h3 className={`text-[18px] leading-snug ${first ? "text-accent-ink" : "text-ink-0"}`}>{o.label}</h3>
-        <span className="ml-auto shrink-0 font-mono text-[13px] tabular-nums text-ink-0">
-          {o.strokes === null ? "unpriced" : `${fmt(o.strokes)} strokes a round`}
-        </span>
+      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b pb-4 rule">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span
+            className={`font-mono text-[12px] font-semibold tabular-nums ${
+              first ? "text-accent-ink" : "text-ink-3"
+            }`}
+          >
+            {String(rank).padStart(2, "0")}
+          </span>
+          <h3 className="font-serif text-[30px] leading-[0.98] text-ink-0 sm:text-[34px]">
+            {o.label}
+          </h3>
+        </div>
+        <div className="text-right">
+          <span
+            className={`font-serif text-[28px] leading-none tabular-nums sm:text-[34px] ${
+              first ? "text-accent-ink" : "text-ink-0"
+            }`}
+          >
+            {o.strokes === null ? "Outcome" : `${fmt(o.strokes)}`}
+          </span>
+          {o.strokes !== null && (
+            <span className="ml-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-3">
+              strokes / rd
+            </span>
+          )}
+        </div>
       </div>
 
-      <div className="mt-3 grid gap-4 sm:grid-cols-[minmax(0,360px)_1fr] sm:pl-8">
-        <div>
+      {/* Scale + benchmark strip */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="w-full max-w-[380px]">
           <Bullet
             value={o.yours.value}
             bench13={o.bench13?.value ?? null}
@@ -292,127 +481,102 @@ function OpportunityCard({ o, rank, first }: { o: Opportunity; rank: number; fir
             unit={o.yours.unit}
             ariaLabel={`${o.label}: you ${fmt(o.yours.value, o.yours.unit)}; 13 band ${o.bench13 ? fmt(o.bench13.value, o.bench13.unit) : "unknown"}; 5 band ${o.bench5 ? fmt(o.bench5.value, o.bench5.unit) : "unknown"}`}
           />
-          <dl className="mt-1 space-y-1 font-mono text-[11px] leading-5">
-            <div className="flex gap-3">
-              <dt className="w-12 shrink-0 text-ink-3">you</dt>
-              <dd className="text-ink-0">{measuredLine(o.yours)}</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-12 shrink-0 text-ink-3">bands</dt>
-              <dd className="text-ink-2">
-                {benchLine(o.bench13, "13")} · {benchLine(o.bench5, "5")} ·{" "}
-                {o.direction === "up" ? "higher is better" : "lower is better"}
-              </dd>
-            </div>
-          </dl>
         </div>
-        <dl className="space-y-1.5 font-mono text-[11px] leading-5">
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-ink-3">price</dt>
-            <dd className="text-ink-2">{o.formula}</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-ink-3">on course</dt>
-            <dd className="text-ink-0">{o.move.course}</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-ink-3">practice</dt>
-            <dd className="text-ink-0">{o.move.practice}</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-ink-3">retired</dt>
-            <dd className="text-ink-2">{o.retiredWhen}</dd>
-          </div>
-        </dl>
+        <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] tabular-nums text-ink-2">
+          <span>
+            <strong className="text-ink-0">You:</strong> {measuredLine(o.yours)}
+          </span>
+          <span>{benchLine(o.bench13, "13")}</span>
+          <span>{benchLine(o.bench5, "5")}</span>
+        </div>
       </div>
 
-      <details className="mt-3 sm:pl-8">
-        <summary className="cursor-pointer stamp text-ink-3">definitions · sources · {o.confidence} confidence</summary>
-        <dl className="mt-2 space-y-1.5 font-mono text-[10px] leading-4 text-ink-3">
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0">you count</dt>
-            <dd>{o.yours.definition}</dd>
-          </div>
-          {[o.bench13, o.bench5].map((b, i) =>
-            b ? (
-              <div key={b.id} className="flex gap-3">
-                <dt className="w-16 shrink-0">{i === 0 ? "13 counts" : "5 counts"}</dt>
-                <dd>
-                  {b.definition} — {b.population} —{" "}
-                  <a href={b.source} className="underline decoration-1 underline-offset-2" rel="noreferrer">
-                    {b.sourceTitle}
-                  </a>
-                  {" · "}checked {b.checked}
-                </dd>
-              </div>
-            ) : null,
-          )}
-        </dl>
-      </details>
+      {/* Actionable side-by-side playbooks */}
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div
+          className="border-l-[3px] bg-paper-0/70 px-4 py-3.5"
+          style={{ borderColor: "var(--accent)" }}
+        >
+          <p className="stamp text-accent-ink">On the course</p>
+          <p className="mt-1.5 text-[14px] leading-6 text-ink-0">{o.move.course}</p>
+        </div>
+        <div
+          className="border-l-[3px] bg-paper-0/70 px-4 py-3.5"
+          style={{ borderColor: "var(--ink-0)" }}
+        >
+          <p className="stamp text-ink-2">At the range</p>
+          <p className="mt-1.5 text-[14px] leading-6 text-ink-1">{o.move.practice}</p>
+        </div>
+      </div>
+
+      {/* Retirement condition + collapsible receipts */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3 rule">
+        <p className="font-mono text-[11px] text-ink-2">
+          <span className="uppercase tracking-[0.12em] text-ink-3">Done when: </span>
+          {cap(o.retiredWhen)}
+        </p>
+        <details className="colophon">
+          <summary className="cursor-pointer">
+            <span className="colophon-toggle stamp text-ink-3 hover:text-accent-ink">
+              Sources &amp; math
+            </span>
+          </summary>
+          <dl className="mt-3 space-y-1.5 border-t pt-2.5 font-mono text-[11px] leading-5 text-ink-2 rule">
+            <div className="flex gap-3">
+              <dt className="w-20 shrink-0 text-ink-3">Confidence</dt>
+              <dd>{cap(o.confidence)}</dd>
+            </div>
+            <div className="flex gap-3">
+              <dt className="w-20 shrink-0 text-ink-3">Formula</dt>
+              <dd>{o.formula}</dd>
+            </div>
+            <div className="flex gap-3">
+              <dt className="w-20 shrink-0 text-ink-3">You count</dt>
+              <dd>{o.yours.definition}</dd>
+            </div>
+            {[o.bench13, o.bench5].map((b, i) =>
+              b ? (
+                <div key={b.id} className="flex gap-3">
+                  <dt className="w-20 shrink-0 text-ink-3">{i === 0 ? "13-index" : "5-index"}</dt>
+                  <dd>
+                    {b.definition} ({b.population}) —{" "}
+                    <a
+                      href={b.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-dotted underline-offset-2 hover:text-accent-ink"
+                    >
+                      {b.sourceTitle}
+                    </a>
+                  </dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
+        </details>
+      </div>
     </li>
   );
 }
 
-/* ── one on-course rule ───────────────────────────────────────────────────── */
-
-function RuleRow({ r, rank }: { r: Rule; rank: number }) {
-  return (
-    <li className="border-l-2 bg-paper-1 px-3 py-3 sm:px-4" style={{ borderColor: "var(--line)" }}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-mono text-[11px] tabular-nums text-ink-3">{String(rank).padStart(2, "0")}</span>
-        <p className="text-[15px] leading-snug text-ink-0">{r.text}</p>
-      </div>
-      <dl className="mt-1.5 space-y-1 font-mono text-[11px] leading-5 sm:pl-8">
-        {r.yours && (
-          <div className="flex gap-3">
-            <dt className="w-12 shrink-0 text-ink-3">you</dt>
-            <dd className="text-ink-1">
-              {fmt(r.yours.value, r.yours.unit)}{r.yours.unit === "%" ? "" : ` ${r.yours.unit}`} · n {r.yours.n} —{" "}
-              {r.yours.definition}
-            </dd>
-          </div>
-        )}
-        {r.benchmark && (
-          <div className="flex gap-3">
-            <dt className="w-12 shrink-0 text-ink-3">source</dt>
-            <dd className="text-ink-3">
-              {fmt(r.benchmark.value, r.benchmark.unit)}{r.benchmark.unit === "%" ? "" : ` ${r.benchmark.unit}`} —{" "}
-              {r.benchmark.definition} —{" "}
-              <a href={r.benchmark.source} className="underline decoration-1 underline-offset-2" rel="noreferrer">
-                {r.benchmark.sourceTitle}
-              </a>
-            </dd>
-          </div>
-        )}
-      </dl>
-    </li>
-  );
-}
-
-/* ── one range task, demoted ──────────────────────────────────────────────── */
+/* ── one range calibration task ───────────────────────────────────────────── */
 
 function TaskRow({ task, rank }: { task: Task; rank: number }) {
   return (
-    <li className="border-l-2 bg-paper-1 px-3 py-3 sm:px-4" style={{ borderColor: "var(--line)" }}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-mono text-[11px] tabular-nums text-ink-3">{String(rank).padStart(2, "0")}</span>
-        <h3 className="text-[15px] leading-snug text-ink-0">{task.title}</h3>
-        <span className="stamp ml-auto shrink-0 text-ink-3">{task.category}</span>
+    <li className="card px-4 py-3.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex items-baseline gap-2.5">
+          <span className="font-mono text-[11px] tabular-nums text-ink-3">
+            {String(rank).padStart(2, "0")}
+          </span>
+          <h3 className="text-[15px] font-medium text-ink-0">{task.title}</h3>
+        </div>
+        <span className="stamp text-ink-3">{task.category}</span>
       </div>
-      <dl className="mt-2 space-y-1 font-mono text-[11px] leading-5 sm:pl-8">
-        <div className="flex gap-3">
-          <dt className="w-10 shrink-0 text-ink-3">why</dt>
-          <dd className="text-ink-2">{task.evidence}</dd>
-        </div>
-        <div className="flex gap-3">
-          <dt className="w-10 shrink-0 text-ink-3">do</dt>
-          <dd className="text-ink-1">{task.action}</dd>
-        </div>
-        <div className="flex gap-3">
-          <dt className="w-10 shrink-0 text-ink-3">done</dt>
-          <dd className="text-ink-2">{task.doneWhen}</dd>
-        </div>
-      </dl>
+      <p className="mt-1.5 text-[13px] leading-5 text-ink-1">{task.action}</p>
+      <p className="mt-1 font-mono text-[11px] text-ink-3">
+        Why: {task.evidence} · Done when: {task.doneWhen}
+      </p>
     </li>
   );
 }
