@@ -200,6 +200,23 @@
       "basis": null,
       "candidates": [],
       "note": "no Grint round matches — a simulator round is Garmin-only by nature"
+    },
+    {
+      "scorecardId": "394277304",
+      "garminDate": "2026-12-10",
+      "garminCourseName": "Hualalai Golf Club ~ Ke'olu Course",
+      "roundId": "65663125",
+      "status": "confirmed",
+      "basis": "same facility, same date, same strokes",
+      "candidates": [
+        {
+          "roundId": "65663125",
+          "date": "2026-12-10",
+          "courseName": "Ke'olu | Hualalai Golf Club",
+          "strokes": 85
+        }
+      ],
+      "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
     }
   ]
 }
