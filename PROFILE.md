@@ -24,29 +24,29 @@ takes it off. Hit the shots and the sentence retires itself.
 
 | | |
 |---|---|
-| Rounds heard | **8** — of 16 — the rest are R50 simulator rounds with nothing to hear |
-| Shots heard | **378** — 53% of the 719 strokes on the cards |
-| Clubs with a course number | **7** — 10+ clear full swings each |
+| Rounds heard | **9** — of 17 — the rest are R50 simulator rounds with nothing to hear |
+| Shots heard | **422** — 53% of the 797 strokes on the cards |
+| Clubs with a course number | **9** — 10+ clear full swings each |
 
 ### From the scorecards — TheGrint
 
 | | |
 |---|---|
-| Handicap index | **13.7** — WHS, from 23.9 at the record's start |
-| Rounds | **176** — 2021-07-08 → 2026-12-10 |
-| Recent scoring | **87.4** — last 5 rounds; career 90.4 over 147 |
+| Handicap index | **13.0** — WHS, from 23.9 at the record's start |
+| Rounds | **177** — 2021-07-08 → 2026-12-17 |
+| Recent scoring | **83.2** — last 5 rounds; career 90.3 over 148 |
 
 ### From the map — every course played
 
 | | |
 |---|---|
-| Courses played | **90** — 174 rounds · 11 US states, 3 countries |
+| Courses played | **91** — 175 rounds · 12 US states, 3 countries |
 | Mean score | **88.4** — 79 layouts, 18 holes |
 | Favourite | **Bethpage State Park (Black)** — own ranking, no. 1 |
 
 ## This week
 
-The week of 2026-09-29, measured against the newest capture (2026-12-10) — record time, not wall time:
+The week of 2026-09-29, measured against the newest capture (2026-12-17) — record time, not wall time:
 a goal is open until the record outruns its week, then achieved or missed
 by what the record says. The engine proposes (`pnpm goals:propose`);
 data/goals.json is the human's commit.
@@ -55,40 +55,40 @@ data/goals.json is the human's commit.
 - **achieved** — greens in regulation in the week's first round: 6 greens → 5 greens (18 holes) — Greens from 100–175 (2.1 strokes a round): 5.1 a round now, a 13 index 5.3, a 5 index 7.6. Five greens in the next linked round. One more club — 45% of your classified misses stop short of the hole — and outside 140 yd the target is the middle of the green.
 - **missed** — doubles or worse in the week's first round: 4 holes → at most 2 holes (18 holes) — Doubles or worse: 6.2 a round over the five watch rounds, a 5 index 1.44. Two or fewer in the next linked round. Bogey is fine; the second dropped stroke is the one to refuse — sideways out of trouble, chip to the fat of the green, two-putt. All three goals need the round on the watch AND its Grint card captured; the 3 Hybrid range block is dropped, not carried — a club measured at a monitor is a number on the bag page, not a stroke.
 
-Past weeks: 2026-09-09 (0/2 achieved) · 2026-09-16 (1/2 achieved)
+Past weeks: 2026-09-09 (1/2 achieved) · 2026-09-16 (1/2 achieved)
 
 ## The plan
 
 Break 80. A 79 is a differential of 6.9 / 5.4 / 6.8 / 4.9 / 5.7 at the rated tees the watch has heard; the 5–7 index the
-benchmarks describe is ~6.5, and the record's index is 13.7 —
-7.2 strokes a round by the index, 6.7 priced in the ledger below
+benchmarks describe is ~6.5, and the record's index is 13 —
+6.5 strokes a round by the index, 5.4 priced in the ledger below
 (the areas overlap; the two are printed together, not summed).
 A 5 index breaks 80 in 40.7% of rounds.
 
 | Area | You | 13 band | 5 band | Strokes | Price |
 |---|---|---|---|---|---|
-| Chip on, one putt | 16.7% (n 48) | 35% | 47% | 3.9 | 12.8 missed greens a round × (47% − 16.7%) = 3.9 |
-| Greens from 100–175 | 5.3 greens/round (n 20) | 5.3 greens/round | 7.6 greens/round | 2 | (7.6 − 5.3 greens) × (1 − 16.7% saved) = 2 |
-| Lag speed | 8.4 % of holes (n 359) | 10% | 6% | 0.4 | (8.4% − 6%) × 18 holes = 0.4 |
-| Contact off the tee | 2.6 per round (n 108) | 3.3 per round | 2 per round | 0.4 | (2.6 − 2 a round) × (+1.62 on those holes − +0.99 on the rest) = 0.4 |
-| Doubles or worse | 5.4 per round (n 144) | 4.7 per round | 1.4 per round | — | the doubles carry 94 of 156 strokes over par on 144 holes — an outcome of the four areas above, not a fifth |
+| Chip on, one putt | 23.2% (n 56) | 35% | 47% | 3 | 12.7 missed greens a round × (47% − 23.2%) = 3 |
+| Greens from 100–175 | 5.4 greens/round (n 20) | 5.3 greens/round | 7.6 greens/round | 1.7 | (7.6 − 5.4 greens) × (1 − 23.2% saved) = 1.7 |
+| Contact off the tee | 2.6 per round (n 122) | 3.3 per round | 2 per round | 0.4 | (2.6 − 2 a round) × (+1.57 on those holes − +0.9 on the rest) = 0.4 |
+| Lag speed | 7.8 % of holes (n 359) | 10% | 6% | 0.3 | (7.8% − 6%) × 18 holes = 0.3 |
+| Doubles or worse | 4.9 per round (n 162) | 4.7 per round | 1.4 per round | — | the doubles carry 96 of 166 strokes over par on 162 holes — an outcome of the four areas above, not a fifth |
 
-- **Chip on, one putt** — on course: Putt from the fringe. From rough, pick the club that lands on the green and runs — the lob wedge reaches the green 64% of the time from inside 50 yd. Then the 4–8 footer gets a full routine. Practice: Two 25-minute sessions a week from rough, 15–35 yd, scored by leaves inside 6 ft (8 of 24 measurable so far), each ending with twenty putts from 4–8 ft. External cue: the landing spot, not the hands. Retired when up-and-downs at 35% over 20 linked rounds.
-- **Greens from 100–175** — on course: One more club. 44% of your classified misses from 50–200 yd stopped short of the hole; outside 140 yd the target is the middle of the green, never the pin. Practice: Random-order approaches 100–175 yd, one ball per target, club changes every swing, scored by "on the green" not by proximity. From 125–200 the record is 17 of 70. Retired when 6+ greens a round over 20 rounds.
-- **Lag speed** — on course: Outside 20 ft every putt is a speed putt: pick the 3-ft circle past the hole, never the line. The miss that three-putts is short. Practice: The 20/30/40 ft ladder, every first putt inside 3 ft, ten minutes at the end of each session — not a session of its own. Retired when three-putts under 6% of holes over 20 cards.
+- **Chip on, one putt** — on course: Putt from the fringe. From rough, pick the club that lands on the green and runs — the lob wedge reaches the green 68% of the time from inside 50 yd. Then the 4–8 footer gets a full routine. Practice: Two 25-minute sessions a week from rough, 15–35 yd, scored by leaves inside 6 ft (8 of 30 measurable so far), each ending with twenty putts from 4–8 ft. External cue: the landing spot, not the hands. Retired when up-and-downs at 35% over 20 linked rounds.
+- **Greens from 100–175** — on course: One more club. 45% of your classified misses from 50–200 yd stopped short of the hole; outside 140 yd the target is the middle of the green, never the pin. Practice: Random-order approaches 100–175 yd, one ball per target, club changes every swing, scored by "on the green" not by proximity. From 125–200 the record is 20 of 78. Retired when 6+ greens a round over 20 rounds.
 - **Contact off the tee** — on course: Driver only where there is 60 yd of playable width; otherwise the 3 Hybrid, which flew 175+ on 8 of 9 tee balls at Lincoln. Distance is not the problem — the driver goes 251 when struck. Practice: The first blocked 15 minutes of every range session is low-point work: a line an inch behind the ball, strike the ground in front of it, half swings before full. No driver until the irons brush the line ten times running. Retired when 2 troublesome tee balls a round or fewer over 10 watch rounds.
+- **Lag speed** — on course: Outside 20 ft every putt is a speed putt: pick the 3-ft circle past the hole, never the line. The miss that three-putts is short. Practice: The 20/30/40 ft ladder, every first putt inside 3 ft, ten minutes at the end of each session — not a session of its own. Retired when three-putts under 6% of holes over 20 cards.
 - **Doubles or worse** — on course: A double is a mishit tee ball, a short-sided miss, or a chunked chip, then a three-putt. Bogey is fine; the second dropped stroke is the one to refuse — take the medicine shot sideways, chip to the fat of the green, two-putt. Practice: None. This line moves when the four above move. Retired when 1.44 doubles a round or fewer over 10 linked rounds.
 
 On the course, for nothing:
 
-- Take one more club into the green. The amateur miss is short, and a long miss costs less than a bunker. You: 44 % of misses (n 91). Source: Shot Scope — 5 stats to track to improve your game.
-- Driver only with 60 yd of playable width from rough to rough. Otherwise the 3 Hybrid — it starts a hole as well as the driver does and mishits less. You: 2.6 per round (n 108). Source: Shot Scope — The Shot Scope Six: benchmarks for success.
-- Outside 140 yd the target is the middle of the green. Nobody hits many greens from 175; the miss that costs is the short-sided one. You: 24.3 % greens (n 70). Source: Wicked Smart Golf — DECADE golf review.
-- Miss on the fat side, away from sand. A bunker approach costs half a stroke more than a fairway lie. You: 6 % of approaches (n 150). Source: Shot Scope — Is there such a thing as a good miss?.
-- Putt from the fringe. The lob wedge is the wrong default from inside 25 yd. You: 64.5 % reached the green (n 76). Source: Arccos — Putting from off the green.
-- On par 5s advance the ball. Laying up to a number costs 0.6 a hole; the threshold that matters is getting the third shot inside 175. You: 1.0 over par per hole (n 28). Source: Shot Scope — Par 5s: go for it in two vs a lay-up.
+- Take one more club into the green. The amateur miss is short, and a long miss costs less than a bunker. You: 45 % of misses (n 100). Source: Shot Scope — 5 stats to track to improve your game.
+- Driver only with 60 yd of playable width from rough to rough. Otherwise the 3 Hybrid — it starts a hole as well as the driver does and mishits less. You: 2.6 per round (n 122). Source: Shot Scope — The Shot Scope Six: benchmarks for success.
+- Outside 140 yd the target is the middle of the green. Nobody hits many greens from 175; the miss that costs is the short-sided one. You: 25.6 % greens (n 78). Source: Wicked Smart Golf — DECADE golf review.
+- Miss on the fat side, away from sand. A bunker approach costs half a stroke more than a fairway lie. You: 6 % of approaches (n 168). Source: Shot Scope — Is there such a thing as a good miss?.
+- Putt from the fringe. The lob wedge is the wrong default from inside 25 yd. You: 67.9 % reached the green (n 84). Source: Arccos — Putting from off the green.
+- On par 5s advance the ball. Laying up to a number costs 0.6 a hole; the threshold that matters is getting the third shot inside 175. You: 0.9 over par per hole (n 32). Source: Shot Scope — Par 5s: go for it in two vs a lay-up.
 
-45 of 144 watch holes end their last heard shot on the pin itself (no putts on the watch); those shots are excluded from every leave and short-of-the-hole call.
+49 of 162 watch holes end their last heard shot on the pin itself (no putts on the watch); those shots are excluded from every leave and short-of-the-hole call.
 
 ## The leaks
 
@@ -97,19 +97,19 @@ price come first, ranked in strokes; the ones whose cost is unknown by
 construction follow, ranked by how much of the record says they exist.
 Each move is the open practice task that addresses it, joined on render.
 
-### 01. The approach game caps everything: 5.1 greens a round
+### 01. The approach game caps everything: 5.2 greens a round
 
-- **fact** — 5.1 GIR per round career, 5.3 over the last 20; ~13 missed greens per round; the watch has heard 74 approaches from inside 150 yd on the course over 8 rounds — 37 found the green
-- **cost** — the structural ceiling — at a 14.5% save rate, ~11 of those misses are bogey-or-worse before the putter or driver say anything
+- **fact** — 5.2 GIR per round career, 5.3 over the last 20; ~13 missed greens per round; the watch has heard 86 approaches from inside 150 yd on the course over 9 rounds — 44 found the green
+- **cost** — the structural ceiling — at a 14.6% save rate, ~11 of those misses are bogey-or-worse before the putter or driver say anything
 - **move** — the approach clubs are the practice list's whole top end — first up: The 3 Hybrid has never been measured
 - **retired when** — a capture averaging 9+ GIR over 20 rounds
 - *scorecards + watch*
 
 ### 02. The green gives back 2.6 strokes a round
 
-- **fact** — 35.6 putts per round; 373 three-putts over 2788 recorded holes; own best round used 29
-- **cost** — ~2.6 strokes/round in three-putts alone; the gap between mean and own-best putting is 6.6 strokes
-- **move** — already on the practice list: A three-putt every 7 holes
+- **fact** — 35.6 putts per round; 373 three-putts over 2806 recorded holes; own best round used 28
+- **cost** — ~2.6 strokes/round in three-putts alone; the gap between mean and own-best putting is 7.6 strokes
+- **move** — already on the practice list: A three-putt every 8 holes
 - **retired when** — three-putts under one hole in 10, sustained over a season
 - *scorecards*
 
@@ -121,9 +121,9 @@ Each move is the open practice task that addresses it, joined on render.
 - **retired when** — the driver drawn on the bag page, and one side owning two-thirds of the misses
 - *scorecards + range*
 
-### 04. 14 rounds in the last 18 months
+### 04. 15 rounds in the last 18 months
 
-- **fact** — 58 rounds in 2022 → 14 in the last 18 months
+- **fact** — 58 rounds in 2022 → 15 in the last 18 months
 - **cost** — not strokes — proof. Every encouraging recent number rests on a sample one trip could overturn
 - **move** — the cheapest fix on this list: play. 20 rounds makes every other line here trustworthy
 - **retired when** — a season with 20+ posted rounds
@@ -131,7 +131,7 @@ Each move is the open practice task that addresses it, joined on render.
 
 ### 05. The short game, located
 
-- **fact** — par saved on 14.5% of missed greens; the watch heard 91 short-game shots — 24% of 378 recorded shots — across 8 rounds
+- **fact** — par saved on 14.6% of missed greens; the watch heard 101 short-game shots — 24% of 422 recorded shots — across 9 rounds
 - **cost** — every unsaved miss is a stroke; the save rate prices the approach leak above, and the watch now says where the saves die
 - **move** — keep wearing the watch — the split now retires or confirms itself round by round
 - **retired when** — par saved on a third of missed greens, sustained over a season
@@ -144,33 +144,33 @@ sounds. Every comparison is internal — this club against that club, these
 courses against those — because a benchmark without a source is the one kind
 of claim this repo refuses to print.
 
-### 01. The range ledger and the scorecards still share no shots. The watch is the only seam between them, and it is 378 shots wide so far.
+### 01. The range ledger and the scorecards still share no shots. The watch is the only seam between them, and it is 422 shots wide so far.
 
-- **why** — 8 clubs measured over 217 trusted shots, every one hit off a mat in front of a monitor. 174 rounds played across 90 facilities, none with a shot in that ledger. The only measurements made on grass are the 378 AutoShot shots over 8 rounds on the diary.
+- **why** — 8 clubs measured over 217 trusted shots, every one hit off a mat in front of a monitor. 175 rounds played across 91 facilities, none with a shot in that ledger. The only measurements made on grass are the 422 AutoShot shots over 9 rounds on the diary.
 - **gone when** — A shot in both ledgers — an R50 round-mode import, or enough watch rounds to read every drawn club's course number against its range number.
 - *both · high confidence*
 
 ### 02. There is no measured tee game. Every club with numbers is a club you reach for after the shot that decided where you were standing.
 
-- **why** — 217 trusted shots across 8 sessions, and only 1 with a driver, wood, hybrid or long iron (Driver) — under the 15 a club needs to be drawn. The longest club measured is the 5 Iron, 195 yd, against 174 rounds played.
+- **why** — 217 trusted shots across 8 sessions, and only 1 with a driver, wood, hybrid or long iron (Driver) — under the 15 a club needs to be drawn. The longest club measured is the 5 Iron, 195 yd, against 175 rounds played.
 - **gone when** — Any tee club drawn on the bag page — 15+ usable shots with it.
 - *both · high confidence*
 
 ### 03. Over 18 holes the record averages 88.4, weighted by how often each course was played.
 
-- **why** — 79 layouts with comparable 18-hole averages across 174 rounds. Best average 76.7 at Rancho Park Golf Club, worst 102.0 at Las Vegas Paiute Golf Resort. 22 layouts held out as short or unscored rounds.
+- **why** — 79 layouts with comparable 18-hole averages across 175 rounds. Best average 76.7 at Rancho Park Golf Club, worst 102.0 at Las Vegas Paiute Golf Resort. 23 layouts held out as short or unscored rounds.
 - **gone when** — A new snapshot of the map's course history with a different mean.
 - *course · high confidence*
 
-### 04. The golf got better over the whole record and worse over the recent stretch: the career arc and the last dozen differentials point opposite ways.
+### 04. The golf is getting better, and the raw scores hide it: the handicap fell while the scorecards stood still, which is what improvement looks like when the courses get harder too.
 
-- **why** — Trending handicap 23.9 at the record's start, 13.7 now, across 160 differentials (mean of the first 20: 18.9; the last 20: 17.2). Meanwhile the raw 18-hole mean moved from 91.7 (2021, 26 rounds) to 89.6 (2026, 14). Over the last 12 chart points the trending handicap moved from 11.3 to 13.7 (mean differential 17.4).
-- **gone when** — A capture whose last 12 differentials leave the trending handicap no higher than they found it.
+- **why** — Trending handicap 23.9 at the record's start, 13.0 now, across 162 differentials (mean of the first 20: 18.9; the last 20: 16.9). Meanwhile the raw 18-hole mean moved from 91.7 (2021, 26 rounds) to 88.9 (2026, 15). Over the last 12 chart points the trending handicap moved from 12.9 to 13.0 (mean differential 16.6).
+- **gone when** — A capture whose trending handicap ends no lower than it starts.
 - *course · high confidence*
 
 ### 05. Putting is the biggest single line item in the score: 39% of all strokes happen on the green.
 
-- **why** — 144 eighteen-hole rounds carry putts: 35.6 per round against a 90.4 mean score. 373 holes took three or more putts, of 2788 recorded — one in 7.
+- **why** — 145 eighteen-hole rounds carry putts: 35.6 per round against a 90.3 mean score. 373 holes took three or more putts, of 2806 recorded — one in 8.
 - **gone when** — A capture with putts under 35% of strokes, or three-putts under one hole in 10.
 - *course · high confidence*
 
@@ -182,13 +182,13 @@ of claim this repo refuses to print.
 
 ### 07. The tee ball misses both ways in nearly equal measure — the course-side echo of the range's two-way miss, and the one pattern aiming off cannot fix.
 
-- **why** — 1645 driven holes carry a fairway result: 62% hit, 16% missed left, 17% missed right, 5% marked missed without a side. 438 holes carry codes outside Grint's own legend and are excluded.
+- **why** — 1659 driven holes carry a fairway result: 62% hit, 16% missed left, 17% missed right, 5% marked missed without a side. 442 holes carry codes outside Grint's own legend and are excluded.
 - **gone when** — A capture where one side owns two-thirds of the misses, or the hit rate moves by five points.
 - *course · high confidence*
 
 ### 08. This is a collector's record, not a member's: most courses were played once and never again.
 
-- **why** — 76 of 101 layouts played exactly once (75%). Most played: Rancho Park Golf Club at 10 rounds.
+- **why** — 77 of 102 layouts played exactly once (75%). Most played: Rancho Park Golf Club at 10 rounds.
 - **gone when** — A course history where under half the layouts are one-and-done.
 - *course · high confidence*
 
@@ -200,7 +200,7 @@ of claim this repo refuses to print.
 
 ### 10. 24 practice tasks are open, and the top one is aimed at the biggest blind spot above.
 
-- **why** — First on the list: The 3 Hybrid has never been measured — Callaway UW is in the bag at 19° and has not one shot on file across 8 sessions. Both gaps beside it are guesses about a club nobody has hit at a monitor. AutoShot has meanwhile heard 50 full swings with it on the course — median 217 yd point-to-point — a number to check the monitor against, not a substitute for it.
+- **why** — First on the list: The 3 Hybrid has never been measured — Callaway UW is in the bag at 19° and has not one shot on file across 8 sessions. Both gaps beside it are guesses about a club nobody has hit at a monitor. AutoShot has meanwhile heard 54 full swings with it on the course — median 217 yd point-to-point — a number to check the monitor against, not a substitute for it.
 - **gone when** — An empty practice list.
 - *range · high confidence*
 
@@ -240,43 +240,36 @@ of claim this repo refuses to print.
 - **gone when** — Both clubs measured, or one of them re-lofted. 3 Hybrid and 3 Iron carrying more than 8 yd apart settles it.
 - *range · medium confidence*
 
-### 17. The recent scorecards look like the career record; the recent differentials do not.
+### 17. 7 clubs have enough on-course shots to face their range numbers, and on grass they run 0.1 yd shorter than off the mat.
 
-- **why** — Last 18 months (since 2025-06-10, 14 distinct 18-hole rounds): 89.6 mean strokes against 90.4 over the career's 147; 34.7 putts a round against 35.6. The last 12 differentials average 17.4 and moved the trending handicap from 11.3 to 13.7.
-- **gone when** — A capture where the recent window and the career agree — the trending-handicap tail within 2 strokes flat, and the recent means within 2 strokes and 1.5 putts of career.
-- *course · medium confidence*
-
-### 18. 5 clubs have enough on-course shots to face their range numbers, and on grass they run 1.7 yd longer than off the mat.
-
-- **why** — 7 Iron 174 yd on course (17 shots) vs 159 yd range · 8 Iron 148 yd on course (16 shots) vs 157 yd range · 9 Iron 135 yd on course (18 shots) vs 138 yd range · Pitching Wedge 126 yd on course (19 shots) vs 122 yd range · Gap Wedge 101 yd on course (24 shots) vs 98 yd range
+- **why** — 7 Iron 169 yd on course (20 shots) vs 159 yd range · 6 Iron 166 yd on course (10 shots) vs 163 yd range · 8 Iron 148 yd on course (18 shots) vs 157 yd range · 9 Iron 134 yd on course (19 shots) vs 138 yd range · Pitching Wedge 130 yd on course (23 shots) vs 122 yd range · Gap Wedge 101 yd on course (25 shots) vs 98 yd range · Sand Wedge 81 yd on course (11 shots) vs 92 yd range
 - **gone when** — A capture where the mean course-vs-range gap crosses zero or shrinks under 3 yd.
 - *both · medium confidence*
 
-### 19. The ledger knows its lies now: 51% of the recorded non-tee shots start from the rough.
+### 18. The ledger knows its lies now: 50% of the recorded non-tee shots start from the rough.
 
-- **why** — 265 non-tee shots with a start lie, Garmin's own strings: Rough 134, Fairway 65, TeeBox 36, Bunker 15, Unknown 14, Green 1.
+- **why** — 295 non-tee shots with a start lie, Garmin's own strings: Rough 147, Fairway 72, TeeBox 40, Unknown 18, Bunker 17, Green 1.
 - **gone when** — A capture where the leading lie changes or its share moves by ten points.
 - *course · medium confidence*
 
-### 20. The record finally has on-course shots, and 24% of the recorded ones are short game — inside 50 yd or chips.
+### 19. The record finally has on-course shots, and 24% of the recorded ones are short game — inside 50 yd or chips.
 
-- **why** — 378 AutoShot shots over 8 rounds: 113 tee, 153 approach/layup/recovery, 91 short game, 1 putts, 20 unclassified. The scorecards count 719 strokes, so the watch heard 53% of them — without a putter sensor, putts and some chips never become shots.
+- **why** — 422 AutoShot shots over 9 rounds: 127 tee, 173 approach/layup/recovery, 101 short game, 1 putts, 20 unclassified. The scorecards count 797 strokes, so the watch heard 53% of them — without a putter sensor, putts and some chips never become shots.
 - **gone when** — A capture moving the short-game share by ten points, or putter-sensor data closing the coverage gap.
 - *course · medium confidence*
 
 ## The last 10 rounds
 
-The last 10 distinct 18-hole cards, 2026-08-15 → 2026-12-10, measured from the
+The last 10 distinct 18-hole cards, 2026-08-16 → 2026-12-17, measured from the
 newest card — never from today, so this file reads the same until the record
 changes. Quick-entry echoes of a card already on file are not counted twice.
-The watch heard 8 of the 10 through a confirmed link; pars come from the
+The watch heard 9 of the 10 through a confirmed link; pars come from the
 watch, so over par, double bogeys and the worst hole print only on those. A blank
 penalty cell is Grint's "not counted" — clean, or never entered — so every penalty
 figure is a floor.
 
 | Date | Course | Score | ± par | Putts | 1-putts | 3-putts | Fairways | Pen | Bunker | Dbl+ | Worst hole | Heard |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-08-15 | Bennett Valley Golf Course (White) | **89** | — | 38 | 2 | 4 | 10/12 | 1 | 1 | — | — | — |
 | 2026-08-16 | Brambles Golf (Middle) | **90** | — | 35 | 3 | 2 | 3/9 | 5 | 1 | — | — | — |
 | 2026-08-20 | TPC Harding Park Golf Course (White) | **91** | +19 | 33 | 5 | 2 | 7/11 | 1 | 0 | 6 | 7 on H4 (par 5) | 52 shots |
 | 2026-08-22 | Presidio Golf Course (White) | **98** | +26 | 37 | 1 | 2 | 6/11 | 3 | 9 | 8 | 8 on H2 (par 5) | 58 shots |
@@ -286,6 +279,7 @@ figure is a floor.
 | 2026-10-05 | Meadow Club Fairfax (Blue) | **88** | +17 | 36 | 1 | 1 | 12/14 | 4 | 3 | 4 | 7 on H3 (par 4) | 42 shots |
 | 2026-10-14 | Ocean \| Half Moon Bay Golf Links (White) | **88** | +16 | 35 | 3 | 2 | 10/15 | 3 | 3 | 5 | 7 on H6 (par 4) | 45 shots |
 | 2026-12-10 | Ke'olu \| Hualalai Golf Club (Regular) | **85** | +13 | 34 | 3 | 1 | 14/16 | 6 | 4 | 3 | 8 on H2 (par 5) | 43 shots |
+| 2026-12-17 | Phoenix \| Raven Golf Club (White) | **78** | +6 | 28 | 8 | 0 | 6/14 | 2 | 3 | 1 | 6 on H16 (par 4) | 44 shots |
 
 Fairways are hit over Grint's classified codes; Pen is penalty strokes (W, D, O) and
 Bunker is bunker shots (S, F) off the card's penalty row; Dbl+ is holes at double bogey
@@ -293,15 +287,15 @@ or worse against the watch's par.
 
 ### The read
 
-- 10 cards from 2026-08-15 to 2026-12-10: 89.8 a round, from 77 at Lincoln Park Golf Course to 99 at Lake | The Olympic Club; 5 of the 10 under 90, 1 under 80. The career runs 90.4.
-- Double bogey or worse 5.4 times a round on the 8 rounds the watch heard, carrying 60% of the strokes dropped over par — the score is made on the blow-up holes, not on the bogeys.
-- Fairways 65% (81 of 124 classified holes; career 62%): 13 missed left, 22 right, 8 unspecified — the miss leans right, so there is a side to aim away from.
-- 2.6 troublesome tee balls a round on the watch's 8 rounds — a mishit wood, a bunker, or a punch-out next — and those holes went +1.6 against +1.0 on the rest.
-- 5.2 greens a round on Grint's last 10 charted rounds. The watch saw 59 of 150 approaches from 50–200 yd finish on the green (39%); of the 91 misses it could place, 44% were short.
-- Up and down 8 of 48 (17%) when the last shot started inside 50 yd; chips that reach the green stop a median 7.2 yd from the hole, 8 of 24 inside 6 ft.
-- 35.1 putts a round (career 35.6): 1.9 three-putts a round, 11% of holes, against 2.6 one-putts.
-- 2.7 penalty strokes a card on the row — 27 drops, 0 penalty areas, 0 out of bounds — and 2.6 bunker shots a card; 0 of 10 cards blank throughout. Career: 2.4 and 1.9 a card. A blank cell is Grint's "not counted", so every one of these is a floor.
-- The chart's last 10 differentials average 17.6 (career 17.6) and moved the trending handicap from 12.9 to 13.7.
+- 10 cards from 2026-08-16 to 2026-12-17: 88.7 a round, from 77 at Lincoln Park Golf Course to 99 at Lake | The Olympic Club; 5 of the 10 under 90, 2 under 80. The career runs 90.3.
+- Double bogey or worse 4.9 times a round on the 9 rounds the watch heard, carrying 58% of the strokes dropped over par — the score is made on the blow-up holes, not on the bogeys.
+- Fairways 61% (77 of 126 classified holes; career 62%): 14 missed left, 25 right, 10 unspecified — the miss leans right, so there is a side to aim away from.
+- 2.6 troublesome tee balls a round on the watch's 9 rounds — a mishit wood, a bunker, or a punch-out next — and those holes went +1.6 against +0.9 on the rest.
+- 5.2 greens a round on Grint's last 10 charted rounds. The watch saw 68 of 168 approaches from 50–200 yd finish on the green (40%); of the 100 misses it could place, 45% were short.
+- Up and down 13 of 56 (23%) when the last shot started inside 50 yd; chips that reach the green stop a median 7.8 yd from the hole, 8 of 30 inside 6 ft.
+- 34.1 putts a round (career 35.6): 1.5 three-putts a round, 8% of holes, against 3.2 one-putts.
+- 2.8 penalty strokes a card on the row — 28 drops, 0 penalty areas, 0 out of bounds — and 2.8 bunker shots a card; 0 of 10 cards blank throughout. Career: 2.4 and 1.9 a card. A blank cell is Grint's "not counted", so every one of these is a floor.
+- The chart's last 10 differentials average 16.0 (career 17.5) and moved the trending handicap from 13.3 to 13.0.
 
 ### Last 10 against the record
 
@@ -310,60 +304,60 @@ Grint's chart rows are sliced by position and never joined to the cards; their l
 | | Last 10 | Career | What was counted |
 |---|---|---|---|
 | **Scoring** | | | |
-| Strokes | **89.8 (10 rounds)** | 90.4 (147 rounds) | mean over distinct 18-hole cards; a quick-entry echo of a card on file is not counted twice |
+| Strokes | **88.7 (10 rounds)** | 90.3 (148 rounds) | mean over distinct 18-hole cards; a quick-entry echo of a card on file is not counted twice |
 | Best / worst | **77 / 99** | 77 / 102 |  |
-| Cards under 90 / under 80 | **5 / 1 of 10** | 59 / 2 of 147 |  |
-| Over par | **+18.6 (8 rounds the watch heard)** | +18.6 (8 rounds) | card strokes against the watch's pars, on confirmed links only |
-| Double bogey or worse | **5.4 a round (8 rounds heard)** | 5.4 a round (8 rounds) | holes two or more over the watch's par |
-| Over-par strokes those holes carry | **60%** | 60% | of every stroke dropped over par on an over-par hole |
-| Par 3 / 4 / 5, over par | **+0.9 / +1.1 / +1.0 (144 holes)** | +0.9 / +1.1 / +1.0 (144 holes) | mean strokes over par by hole par, same join |
+| Cards under 90 / under 80 | **5 / 2 of 10** | 60 / 3 of 148 |  |
+| Over par | **+17.2 (9 rounds the watch heard)** | +17.2 (9 rounds) | card strokes against the watch's pars, on confirmed links only |
+| Double bogey or worse | **4.9 a round (9 rounds heard)** | 4.9 a round (9 rounds) | holes two or more over the watch's par |
+| Over-par strokes those holes carry | **58%** | 58% | of every stroke dropped over par on an over-par hole |
+| Par 3 / 4 / 5, over par | **+0.8 / +1.1 / +0.9 (162 holes)** | +0.8 / +1.1 / +0.9 (162 holes) | mean strokes over par by hole par, same join |
 | **Off the tee** | | | |
-| Fairways hit | **65% (81 of 124 holes)** | 62% (981 of 1587 holes) | Grint's own codes — hit, left, right, missed; a code outside its legend is carried as unclassified, never read as a miss |
-| Misses left / right / unspecified | **13 / 22 / 8** | 259 / 269 / 78 | leans right |
-| Fairways hit, Grint's chart | **47.1% (last 10 charted)** | 50.6% (114 charted) | Grint's own per-round figure, sliced by position — its denominator is Grint's, not the codes' |
-| Troublesome tee balls | **2.6 a round (21 of 108 par-4/5 tee shots, 8 rounds)** | 2.6 a round (21 of 108, 8 rounds) | a driver, wood or hybrid under 170 yd, a tee ball into a bunker, or a recovery shot next |
-| What one costs | **+1.6 on those holes vs +1.0 on the rest** | +1.6 vs +1.0 | mean strokes over par |
+| Fairways hit | **61% (77 of 126 holes)** | 62% (987 of 1601 holes) | Grint's own codes — hit, left, right, missed; a code outside its legend is carried as unclassified, never read as a miss |
+| Misses left / right / unspecified | **14 / 25 / 10** | 261 / 273 / 80 | leans right |
+| Fairways hit, Grint's chart | **45.7% (last 10 charted)** | 50.5% (115 charted) | Grint's own per-round figure, sliced by position — its denominator is Grint's, not the codes' |
+| Troublesome tee balls | **2.6 a round (23 of 122 par-4/5 tee shots, 9 rounds)** | 2.6 a round (23 of 122, 9 rounds) | a driver, wood or hybrid under 170 yd, a tee ball into a bunker, or a recovery shot next |
+| What one costs | **+1.6 on those holes vs +0.9 on the rest** | +1.6 vs +0.9 | mean strokes over par |
 | **Into the green** | | | |
-| Greens in regulation | **5.2 a round (last 10 charted)** | 5.1 a round (154 charted) | Grint's own chart, sliced by position and never joined to the cards |
-| Par-3 greens hit | **37.0% (last 10 charted)** | 39.5% (154 charted) | Grint's chart, same slice |
-| Approaches 50–200 yd on the green | **39% (150 approaches)** | 39% (150 approaches) | the watch: a shot started 50–200 yd from the pin, a par-3 tee shot included, that ended on the green |
-| Misses short / long / lateral | **40 / 25 / 26** | 40 / 25 / 26 | 0 unclassifiable (the shot's end is the pin itself); 9 into a bunker |
-| From 125–200 yd | **24% on (70)** | 24% on (70) |  |
+| Greens in regulation | **5.2 a round (last 10 charted)** | 5.2 a round (155 charted) | Grint's own chart, sliced by position and never joined to the cards |
+| Par-3 greens hit | **32.0% (last 10 charted)** | 39.4% (155 charted) | Grint's chart, same slice |
+| Approaches 50–200 yd on the green | **40% (168 approaches)** | 40% (168 approaches) | the watch: a shot started 50–200 yd from the pin, a par-3 tee shot included, that ended on the green |
+| Misses short / long / lateral | **45 / 26 / 29** | 45 / 26 / 29 | 0 unclassifiable (the shot's end is the pin itself); 10 into a bunker |
+| From 125–200 yd | **26% on (78)** | 26% on (78) |  |
 | **Around the green** | | | |
-| Up and down | **8 of 48 (17%)** | 8 of 48 (17%) | the last heard shot started inside 50 yd off the green and reached it; made = one putt or none on the card |
-| Chips reaching the green | **64% (76 chips)** | 64% (76 chips) | every shot started inside 50 yd from off the green |
-| Chip leave | **median 7.2 yd · 8 of 24 inside 6 ft** | median 7.2 yd · 8 of 24 inside 6 ft | 25 leaves unmeasurable (ended on the pin) |
+| Up and down | **13 of 56 (23%)** | 13 of 56 (23%) | the last heard shot started inside 50 yd off the green and reached it; made = one putt or none on the card |
+| Chips reaching the green | **68% (84 chips)** | 68% (84 chips) | every shot started inside 50 yd from off the green |
+| Chip leave | **median 7.8 yd · 8 of 30 inside 6 ft** | median 7.8 yd · 8 of 30 inside 6 ft | 27 leaves unmeasurable (ended on the pin) |
 | **On the green** | | | |
-| Putts | **35.1 a round (10 rounds)** | 35.6 a round (144 rounds) | the card's total |
-| One-putts | **2.6 a round (10 cards)** | 2.7 a round (144 cards) | holes with exactly one putt on the card |
-| Three-putts | **1.9 a round · 11% of 179 holes** | 2.4 a round · 13% of 2582 holes | holes with three or more putts |
+| Putts | **34.1 a round (10 rounds)** | 35.6 a round (145 rounds) | the card's total |
+| One-putts | **3.2 a round (10 cards)** | 2.7 a round (145 cards) | holes with exactly one putt on the card |
+| Three-putts | **1.5 a round · 8% of 179 holes** | 2.4 a round · 13% of 2600 holes | holes with three or more putts |
 | **Penalties** | | | |
-| Penalty strokes | **2.7 a card (10 cards)** | 2.4 a card (147 cards) | W, D and O on the penalty row; a blank cell counts as clean, so a floor |
-| By type: drop / penalty area / OB | **27 / 0 / 0** | 318 / 7 / 29 |  |
-| Bunker shots | **2.6 a card · 24 greenside, 2 fairway** | 1.9 a card · 211 greenside, 72 fairway | S and F on the row — a lie, not a penalty stroke; same floor |
-| Cards with a blank row | **0 of 10** | 19 of 147 | clean, or never filled in — the record cannot tell which |
+| Penalty strokes | **2.8 a card (10 cards)** | 2.4 a card (148 cards) | W, D and O on the penalty row; a blank cell counts as clean, so a floor |
+| By type: drop / penalty area / OB | **28 / 0 / 0** | 320 / 7 / 29 |  |
+| Bunker shots | **2.8 a card · 24 greenside, 4 fairway** | 1.9 a card · 212 greenside, 74 fairway | S and F on the row — a lie, not a penalty stroke; same floor |
+| Cards with a blank row | **0 of 10** | 19 of 148 | clean, or never filled in — the record cannot tell which |
 | **Handicap** | | | |
-| Differential | **17.6 (last 10 charted)** | 17.6 (160 charted) | Grint's handicap chart, sliced by position |
-| Trending handicap | **12.9 → 13.7** | 23.9 → 13.7 | where the chart's trending line stood at the slice's first and last point |
+| Differential | **16.0 (last 10 charted)** | 17.5 (162 charted) | Grint's handicap chart, sliced by position |
+| Trending handicap | **13.3 → 13.0** | 23.9 → 13.0 | where the chart's trending line stood at the slice's first and last point |
 
 ## On the course
 
-What AutoShot heard over 8 rounds (as of 2026-12-10;
+What AutoShot heard over 9 rounds (as of 2026-12-17;
 the record's other 8 rounds are simulator rounds with nothing to hear).
 Findings from this data switch on at 5 shot-bearing rounds —
-until then this is the record, not a claim. The watch caught 378 of the
-719 strokes the scorecards count (53%); putts and some
+until then this is the record, not a claim. The watch caught 422 of the
+797 strokes the scorecards count (53%); putts and some
 chips never become shots, so every share below is a share of recorded shots.
 
 | | Shots | Of recorded |
 |---|---|---|
-| Tee | 113 | 30% |
-| Approach | 153 | 40% |
-| Short game | 91 | 24% |
+| Tee | 127 | 30% |
+| Approach | 173 | 41% |
+| Short game | 101 | 24% |
 | Putts | 1 | 0% |
 | Unclassified | 20 | 5% |
 
-Lies (non-tee, Garmin's own strings): Rough 134 · Fairway 65 · TeeBox 36 · Bunker 15 · Unknown 14 · Green 1.
+Lies (non-tee, Garmin's own strings): Rough 147 · Fairway 72 · TeeBox 40 · Unknown 18 · Bunker 17 · Green 1.
 
 Clubs the course has measured — clear full swings only (no chips, no punch-outs)
 at 10+ shots; course yards are point-to-point, where the ball
@@ -371,46 +365,48 @@ came to rest, so nearer a range total than a carry:
 
 | Club | On course | On the range |
 |---|---|---|
-| Driver | **254 yd** (73 swings) | unmeasured — this is the club's first number |
-| 3 Hybrid | **217 yd** (50 swings) | unmeasured — this is the club's first number |
-| 7 Iron | **174 yd** (17 swings) | 159 yd |
-| 8 Iron | **148 yd** (16 swings) | 157 yd |
-| 9 Iron | **135 yd** (18 swings) | 138 yd |
-| Pitching Wedge | **126 yd** (19 swings) | 122 yd |
-| Gap Wedge | **101 yd** (24 swings) | 98 yd |
+| Driver | **254 yd** (83 swings) | unmeasured — this is the club's first number |
+| 3 Hybrid | **217 yd** (54 swings) | unmeasured — this is the club's first number |
+| 7 Iron | **169 yd** (20 swings) | 159 yd |
+| 6 Iron | **166 yd** (10 swings) | 163 yd |
+| 8 Iron | **148 yd** (18 swings) | 157 yd |
+| 9 Iron | **134 yd** (19 swings) | 138 yd |
+| Pitching Wedge | **130 yd** (23 swings) | 122 yd |
+| Gap Wedge | **101 yd** (25 swings) | 98 yd |
+| Sand Wedge | **81 yd** (11 swings) | 92 yd |
 
 ## The roast
 
 The same findings, unsoftened. Each one restates its own evidence and nothing
 more — a roast that needs a fact you do not have is just an insult.
 
-> 174 rounds and 217 measured shots that have still never met — the watch is carrying the entire introduction.
+> 175 rounds and 217 measured shots that have still never met — the watch is carrying the entire introduction.
 >
-> — 8 clubs measured over 217 trusted shots, every one hit off a mat in front of a monitor. 174 rounds played across 90 facilities, none with a shot in that ledger. The only measurements made on grass are the 378 AutoShot shots over 8 rounds on the diary.
+> — 8 clubs measured over 217 trusted shots, every one hit off a mat in front of a monitor. 175 rounds played across 91 facilities, none with a shot in that ledger. The only measurements made on grass are the 422 AutoShot shots over 9 rounds on the diary.
 
-> 174 rounds played, 1 measured swing with anything that starts a hole. This is a very thorough study of the second shot.
+> 175 rounds played, 1 measured swing with anything that starts a hole. This is a very thorough study of the second shot.
 >
-> — 217 trusted shots across 8 sessions, and only 1 with a driver, wood, hybrid or long iron (Driver) — under the 15 a club needs to be drawn. The longest club measured is the 5 Iron, 195 yd, against 174 rounds played.
+> — 217 trusted shots across 8 sessions, and only 1 with a driver, wood, hybrid or long iron (Driver) — under the 15 a club needs to be drawn. The longest club measured is the 5 Iron, 195 yd, against 175 rounds played.
 
-> The career took 10 strokes off the handicap; the last 12 differentials gave 2.4 back.
+> Five years took 11 strokes off the handicap and 2.8 off the scorecard. You did not learn to score, you learned to lose by the same amount at harder courses.
 >
-> — Trending handicap 23.9 at the record's start, 13.7 now, across 160 differentials (mean of the first 20: 18.9; the last 20: 17.2). Meanwhile the raw 18-hole mean moved from 91.7 (2021, 26 rounds) to 89.6 (2026, 14). Over the last 12 chart points the trending handicap moved from 11.3 to 13.7 (mean differential 17.4).
+> — Trending handicap 23.9 at the record's start, 13.0 now, across 162 differentials (mean of the first 20: 18.9; the last 20: 16.9). Meanwhile the raw 18-hole mean moved from 91.7 (2021, 26 rounds) to 88.9 (2026, 15). Over the last 12 chart points the trending handicap moved from 12.9 to 13.0 (mean differential 16.6).
 
-> 35.6 putts a round, and a three-putt every 7 holes. The greens are charging a second green fee.
+> 35.6 putts a round, and a three-putt every 8 holes. The greens are charging a second green fee.
 >
-> — 144 eighteen-hole rounds carry putts: 35.6 per round against a 90.4 mean score. 373 holes took three or more putts, of 2788 recorded — one in 7.
+> — 145 eighteen-hole rounds carry putts: 35.6 per round against a 90.3 mean score. 373 holes took three or more putts, of 2806 recorded — one in 8.
 
 > 3 pairs of clubs land within 8 yd of each other — 5 clubs doing the work of 3 — and none of them covers the 31 yd hole between the 5 Iron and the 6 Iron.
 >
 > — Worst gap 31.1 yd between 5 Iron and 6 Iron · 3 overlapping pairs under 8 yd apart.
 
-> 268 fairways missed left, 275 missed right. At least the misses are fair.
+> 270 fairways missed left, 279 missed right. At least the misses are fair.
 >
-> — 1645 driven holes carry a fairway result: 62% hit, 16% missed left, 17% missed right, 5% marked missed without a side. 438 holes carry codes outside Grint's own legend and are excluded.
+> — 1659 driven holes carry a fairway result: 62% hit, 16% missed left, 17% missed right, 5% marked missed without a side. 442 holes carry codes outside Grint's own legend and are excluded.
 
 > 75% of the courses in this record got exactly one chance to make an impression, which is also how many chances they got to be learned.
 >
-> — 76 of 101 layouts played exactly once (75%). Most played: Rancho Park Golf Club at 10 rounds.
+> — 77 of 102 layouts played exactly once (75%). Most played: Rancho Park Golf Club at 10 rounds.
 
 > The 5 Iron goes right and the Pitching Wedge goes left, so aiming off fixes exactly half your bag and breaks the other half.
 >
@@ -427,10 +423,6 @@ more — a roast that needs a fact you do not have is just an insult.
 > Your Pitching Wedge has a 17 yd opinion about what day of the week it is. A yardage book cannot help with that.
 >
 > — 4 drawn clubs drift more than 10 yd between sessions. Worst: Pitching Wedge, 16.8 yd between its session medians over 3 sessions.
-
-> Same scores, worse handicap: the recent courses were easier, and the scorecards didn't notice.
->
-> — Last 18 months (since 2025-06-10, 14 distinct 18-hole rounds): 89.6 mean strokes against 90.4 over the career's 147; 34.7 putts a round against 35.6. The last 12 differentials average 17.4 and moved the trending handicap from 11.3 to 13.7.
 
 ## What the record cannot say
 
@@ -463,10 +455,10 @@ The rounds carry a course, a tee name and a differential, but still no par or ya
 
 ## Read from
 
-- **Scorecards** — 176 dated scorecards, 2021-07-08 to 2026-12-10, from the Grint export bundle, captured 2026-12-11
-- **Courses** — 174 rounds over 101 layouts, from The Grint, captured 2026-08-01
+- **Scorecards** — 177 dated scorecards, 2021-07-08 to 2026-12-17, from the Grint export bundle, captured 2026-12-18
+- **Courses** — 175 rounds over 102 layouts, from The Grint, captured 2026-08-01
 - **Range** — 301 shots over 8 Garmin R50 sessions, 2026-07-02 to 2026-08-14
-- **Shots on course** — 378 AutoShot shots over 8 of 16 rounds (the rest are R50 simulator rounds, which carry no shots), from the Garmin export bundle, captured 2026-12-11
+- **Shots on course** — 422 AutoShot shots over 9 of 17 rounds (the rest are R50 simulator rounds, which carry no shots), from the Garmin export bundle, captured 2026-12-18
 
 Regenerate with `pnpm profile`. The course half comes from
 `public/data/courses.json`, the map pipeline's artifact — `pnpm data:build`.

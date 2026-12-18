@@ -1697,6 +1697,26 @@
         "rounds_only"
       ],
       "origin": "rounds"
+    },
+    {
+      "slug": "raven-golf-club--phoenix",
+      "facilitySlug": "raven-golf-club",
+      "grintLayoutName": "Phoenix",
+      "grintFacilityName": "Raven Golf Club",
+      "grintCourseId": "13182",
+      "personalRank": null,
+      "timesPlayed": 1,
+      "avgScore": null,
+      "ratings": {
+        "overall": null,
+        "fun": null,
+        "condition": null
+      },
+      "played": true,
+      "flags": [
+        "rounds_only"
+      ],
+      "origin": "rounds"
     }
   ]
 }

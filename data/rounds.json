@@ -1,10 +1,10 @@
 {
   "source": "thegrint",
   "adapter": "parse-grint-export.mjs",
-  "capturedAt": "2026-12-11T04:00:39.890Z",
-  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json",
+  "capturedAt": "2026-12-18T16:35:20.035Z",
+  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json",
   "userId": "1221374",
-  "handicapIndex": 13.7,
+  "handicapIndex": 13,
   "rounds": [
     {
       "roundId": "13764594",
@@ -17241,6 +17241,104 @@
         ]
       },
       "flags": []
+    },
+    {
+      "roundId": "65775013",
+      "entry": "full",
+      "url": "https://thegrint.com/score/edit_score/65775013?handicap_company_id=3",
+      "date": "2026-12-17",
+      "courseGrintId": "13182",
+      "courseName": "Phoenix | Raven Golf Club",
+      "teeName": "White",
+      "courseHandicap": "12.0",
+      "holesRecorded": 18,
+      "totals": {
+        "strokes": 78,
+        "putts": 28
+      },
+      "perHole": {
+        "strokes": [
+          "3",
+          "3",
+          "5",
+          "4",
+          "4",
+          "5",
+          "3",
+          "5",
+          "3",
+          "5",
+          "4",
+          "6",
+          "4",
+          "3",
+          "4",
+          "6",
+          "6",
+          "5"
+        ],
+        "putts": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "2",
+          "2",
+          "1",
+          "2",
+          "2",
+          "1",
+          "2"
+        ],
+        "fairways": [
+          "3",
+          "4",
+          "2",
+          "3",
+          "3",
+          "8",
+          "3",
+          "2",
+          "3",
+          "2",
+          "7",
+          "2",
+          "1",
+          "6",
+          "8",
+          "1",
+          "4",
+          "3"
+        ],
+        "shotCodes": [
+          "",
+          "S",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "D",
+          "",
+          "F",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "F",
+          "D",
+          ""
+        ]
+      },
+      "flags": []
     }
   ],
   "differentials": [
@@ -18235,7 +18333,7 @@
       "seq": 142,
       "courseName": "Ke'olu | Hualalai Golf Club",
       "differential": 11.7,
-      "countsTowardHdcp": true,
+      "countsTowardHdcp": false,
       "trendingHdcp": 9.7
     },
     {
@@ -18270,7 +18368,7 @@
       "seq": 147,
       "courseName": "Eagle Vines Golf Club",
       "differential": 16.7,
-      "countsTowardHdcp": true,
+      "countsTowardHdcp": false,
       "trendingHdcp": 11.4
     },
     {
@@ -18363,6 +18461,20 @@
       "differential": 16.4,
       "countsTowardHdcp": true,
       "trendingHdcp": 13.7
+    },
+    {
+      "seq": 161,
+      "courseName": "Ke'olu | Hualalai Golf Club",
+      "differential": 13.8,
+      "countsTowardHdcp": true,
+      "trendingHdcp": 13.3
+    },
+    {
+      "seq": 162,
+      "courseName": "Phoenix | Raven Golf Club",
+      "differential": 9.1,
+      "countsTowardHdcp": true,
+      "trendingHdcp": 13
     }
   ],
   "series": {
@@ -18981,6 +19093,10 @@
       },
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
+        "value": 7
+      },
+      {
+        "courseName": "Phoenix | Raven Golf Club",
         "value": 7
       }
     ],
@@ -19604,6 +19720,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 38
+      },
+      {
+        "courseName": "Phoenix | Raven Golf Club",
+        "value": 29
       }
     ],
     "fairwayHitPct": [
@@ -20062,6 +20182,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 78.6
+      },
+      {
+        "courseName": "Phoenix | Raven Golf Club",
+        "value": 35.7
       }
     ],
     "par3HitPct": [
@@ -20680,6 +20804,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 75
+      },
+      {
+        "courseName": "Phoenix | Raven Golf Club",
+        "value": 25
       }
     ],
     "puttDist": [
@@ -21913,6 +22041,14 @@
         "putts1": 3,
         "putts2": 28,
         "putts3": 3,
+        "putts4Plus": 0
+      },
+      {
+        "courseName": "Phoenix | Raven Golf Club",
+        "putts0": 0,
+        "putts1": 8,
+        "putts2": 20,
+        "putts3": 0,
         "putts4Plus": 0
       }
     ]

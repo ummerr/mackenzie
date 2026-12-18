@@ -2,10 +2,10 @@
   "generatedFrom": "layouts.json + geocache.json + course-polygons.geojson + facts.json + california-100.json",
   "capturedAt": "2026-08-01",
   "stats": {
-    "facilities": 90,
-    "layouts": 102,
+    "facilities": 91,
+    "layouts": 103,
     "ranked": 94,
-    "played": 101,
+    "played": 102,
     "meanScore": 89.8,
     "countries": [
       "US",
@@ -15,6 +15,7 @@
     "usStates": [
       "AZ",
       "CA",
+      "FL",
       "GA",
       "HI",
       "IL",
@@ -11100,8 +11101,60 @@
         "architect": null
       },
       "facts": null,
-      "publishedRankings": [],
-      "california100": [],
+      "publishedRankings": [
+        {
+          "list": "California Public 100 (compiled)",
+          "year": 2026,
+          "rank": 38,
+          "source": null,
+          "verified": true,
+          "scope": "CA",
+          "via": "california-100",
+          "course": "Half Moon Bay — Ocean"
+        },
+        {
+          "list": "California Public 100 (compiled)",
+          "year": 2026,
+          "rank": 45,
+          "source": null,
+          "verified": true,
+          "scope": "CA",
+          "via": "california-100",
+          "course": "Half Moon Bay — Old Course"
+        }
+      ],
+      "california100": [
+        {
+          "rank": 38,
+          "slug": "half-moon-bay-ocean",
+          "name": "Half Moon Bay — Ocean",
+          "layoutSlug": "half-moon-bay-golf-links--ocean",
+          "value": "B",
+          "fee": {
+            "low": 202,
+            "high": 237,
+            "note": "Chronogolf/Lightspeed: Wed 10/14 7:20–11:50am $202; Sat 10/17 8:10–9:10am $237, 10:10–11:50 $227; Public rate, cart incl."
+          },
+          "slope": 132,
+          "tags": [],
+          "verified": true
+        },
+        {
+          "rank": 45,
+          "slug": "half-moon-bay-old",
+          "name": "Half Moon Bay — Old Course",
+          "layoutSlug": "half-moon-bay-golf-links--old-course",
+          "value": null,
+          "fee": {
+            "low": 202,
+            "high": 237,
+            "note": "Chronogolf/Lightspeed: Wed 10/14 7:20–10:50am $202; Sat 10/17 no am times; Sun 10/18 8:50–9:50am $237, 10:00 $227; Public rate, cart incl."
+          },
+          "slope": 135,
+          "tags": [],
+          "verified": true
+        }
+      ],
       "layouts": [
         {
           "slug": "half-moon-bay-golf-links--ocean",
@@ -11109,6 +11162,110 @@
           "grintLayoutName": "Ocean",
           "grintFacilityName": "Half Moon Bay Golf Links",
           "grintCourseId": "563",
+          "personalRank": null,
+          "timesPlayed": 1,
+          "avgScore": null,
+          "ratings": {
+            "overall": null,
+            "fun": null,
+            "condition": null
+          },
+          "played": true,
+          "flags": [
+            "rounds_only"
+          ],
+          "origin": "rounds",
+          "vectors": {
+            "personalRank": null,
+            "rating": null,
+            "fun": null,
+            "condition": null,
+            "replayRate": 0.31622776601683794,
+            "funMinusCondition": null,
+            "scoringDelta": null,
+            "externalRanking": null,
+            "hasArchitect": null
+          },
+          "scores": {
+            "grint": {
+              "score": null,
+              "coverage": 0
+            },
+            "scoring": {
+              "score": null,
+              "coverage": 0
+            },
+            "enjoyment": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "revealed": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "conditioning": {
+              "score": null,
+              "coverage": 0
+            },
+            "underrated": {
+              "score": null,
+              "coverage": 0
+            },
+            "architecture": {
+              "score": null,
+              "coverage": 0
+            }
+          }
+        }
+      ],
+      "scores": {
+        "grint": null,
+        "scoring": null,
+        "enjoyment": 0.3162,
+        "revealed": 0.3162,
+        "conditioning": null,
+        "underrated": null,
+        "architecture": null
+      }
+    },
+    {
+      "slug": "raven-golf-club",
+      "name": "Raven Golf Club",
+      "grintName": "Raven Golf Club",
+      "locality": "Miramar Beach",
+      "region": "FL",
+      "country": "US",
+      "placeFrom": "nominatim",
+      "origin": "rounds",
+      "aliases": [],
+      "lat": 30.3922142,
+      "lon": -86.3145253,
+      "precision": "course_feature",
+      "osmId": "relation/7342952",
+      "areaAcres": 26.4,
+      "hasPolygon": true,
+      "bestRank": null,
+      "totalPlays": 1,
+      "layoutCount": 1,
+      "played": true,
+      "osmTags": {
+        "holes": null,
+        "par": null,
+        "access": null,
+        "website": "https://www.sandestinraven.com/",
+        "operator": "Sandestin Golf and Beach Resort",
+        "architect": null
+      },
+      "facts": null,
+      "publishedRankings": [],
+      "california100": [],
+      "layouts": [
+        {
+          "slug": "raven-golf-club--phoenix",
+          "facilitySlug": "raven-golf-club",
+          "grintLayoutName": "Phoenix",
+          "grintFacilityName": "Raven Golf Club",
+          "grintCourseId": "13182",
           "personalRank": null,
           "timesPlayed": 1,
           "avgScore": null,

@@ -217,6 +217,23 @@
         }
       ],
       "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
+    },
+    {
+      "scorecardId": "394846001",
+      "garminDate": "2026-12-17",
+      "garminCourseName": "Raven Golf Club",
+      "roundId": "65775013",
+      "status": "confirmed",
+      "basis": "same facility, same date, same strokes",
+      "candidates": [
+        {
+          "roundId": "65775013",
+          "date": "2026-12-17",
+          "courseName": "Phoenix | Raven Golf Club",
+          "strokes": 78
+        }
+      ],
+      "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
     }
   ]
 }

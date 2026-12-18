@@ -1012,6 +1012,18 @@
       ],
       "aliases": [],
       "origin": "rounds"
+    },
+    {
+      "slug": "raven-golf-club",
+      "grintName": "Raven Golf Club",
+      "locality": null,
+      "region": null,
+      "country": null,
+      "layoutSlugs": [
+        "raven-golf-club--phoenix"
+      ],
+      "aliases": [],
+      "origin": "rounds"
     }
   ]
 }

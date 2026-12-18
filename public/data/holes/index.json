@@ -727,5 +727,14 @@
     "water": 7,
     "plan": true,
     "bytes": 53795
+  },
+  "raven-golf-club": {
+    "features": 215,
+    "greens": 28,
+    "holes": 18,
+    "bunkers": 64,
+    "water": 8,
+    "plan": true,
+    "bytes": 116728
   }
 }

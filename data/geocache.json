@@ -826,5 +826,19 @@
     },
     "source": "nominatim",
     "query": "Half Moon Bay Golf Links"
+  },
+  "raven-golf-club": {
+    "lat": 30.3922142,
+    "lon": -86.3145253,
+    "precision": "course_feature",
+    "display": "Raven Golf Club, 1199, Troon Drive, Miramar Beach, Walton County, Florida, 32550, United States",
+    "osmId": "relation/7342952",
+    "address": {
+      "locality": "Miramar Beach",
+      "region": "FL",
+      "country": "US"
+    },
+    "source": "nominatim",
+    "query": "Raven Golf Club"
   }
 }
