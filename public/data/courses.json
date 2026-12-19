@@ -2,10 +2,10 @@
   "generatedFrom": "layouts.json + geocache.json + course-polygons.geojson + facts.json + california-100.json",
   "capturedAt": "2026-08-01",
   "stats": {
-    "facilities": 91,
-    "layouts": 103,
+    "facilities": 92,
+    "layouts": 105,
     "ranked": 94,
-    "played": 102,
+    "played": 104,
     "meanScore": 89.8,
     "countries": [
       "US",
@@ -11266,6 +11266,171 @@
           "grintLayoutName": "Phoenix",
           "grintFacilityName": "Raven Golf Club",
           "grintCourseId": "13182",
+          "personalRank": null,
+          "timesPlayed": 1,
+          "avgScore": null,
+          "ratings": {
+            "overall": null,
+            "fun": null,
+            "condition": null
+          },
+          "played": true,
+          "flags": [
+            "rounds_only"
+          ],
+          "origin": "rounds",
+          "vectors": {
+            "personalRank": null,
+            "rating": null,
+            "fun": null,
+            "condition": null,
+            "replayRate": 0.31622776601683794,
+            "funMinusCondition": null,
+            "scoringDelta": null,
+            "externalRanking": null,
+            "hasArchitect": null
+          },
+          "scores": {
+            "grint": {
+              "score": null,
+              "coverage": 0
+            },
+            "scoring": {
+              "score": null,
+              "coverage": 0
+            },
+            "enjoyment": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "revealed": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "conditioning": {
+              "score": null,
+              "coverage": 0
+            },
+            "underrated": {
+              "score": null,
+              "coverage": 0
+            },
+            "architecture": {
+              "score": null,
+              "coverage": 0
+            }
+          }
+        }
+      ],
+      "scores": {
+        "grint": null,
+        "scoring": null,
+        "enjoyment": 0.3162,
+        "revealed": 0.3162,
+        "conditioning": null,
+        "underrated": null,
+        "architecture": null
+      }
+    },
+    {
+      "slug": "troon-north-golf-course",
+      "name": "Troon North Golf Course",
+      "grintName": "Troon North Golf Course",
+      "locality": "Scottsdale",
+      "region": "AZ",
+      "country": "US",
+      "placeFrom": "nominatim",
+      "origin": "rounds",
+      "aliases": [],
+      "lat": 33.7465568,
+      "lon": -111.8633506,
+      "precision": "course_feature",
+      "osmId": "relation/1389558",
+      "areaAcres": 10.7,
+      "hasPolygon": true,
+      "bestRank": null,
+      "totalPlays": 2,
+      "layoutCount": 2,
+      "played": true,
+      "osmTags": {
+        "holes": null,
+        "par": null,
+        "access": null,
+        "website": "https://www.troonnorthgolf.com/",
+        "operator": null,
+        "architect": null
+      },
+      "facts": null,
+      "publishedRankings": [],
+      "california100": [],
+      "layouts": [
+        {
+          "slug": "troon-north-golf-course--pinnacle-course",
+          "facilitySlug": "troon-north-golf-course",
+          "grintLayoutName": "Pinnacle Course",
+          "grintFacilityName": "Troon North Golf Course",
+          "grintCourseId": "8810",
+          "personalRank": null,
+          "timesPlayed": 1,
+          "avgScore": null,
+          "ratings": {
+            "overall": null,
+            "fun": null,
+            "condition": null
+          },
+          "played": true,
+          "flags": [
+            "rounds_only"
+          ],
+          "origin": "rounds",
+          "vectors": {
+            "personalRank": null,
+            "rating": null,
+            "fun": null,
+            "condition": null,
+            "replayRate": 0.31622776601683794,
+            "funMinusCondition": null,
+            "scoringDelta": null,
+            "externalRanking": null,
+            "hasArchitect": null
+          },
+          "scores": {
+            "grint": {
+              "score": null,
+              "coverage": 0
+            },
+            "scoring": {
+              "score": null,
+              "coverage": 0
+            },
+            "enjoyment": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "revealed": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "conditioning": {
+              "score": null,
+              "coverage": 0
+            },
+            "underrated": {
+              "score": null,
+              "coverage": 0
+            },
+            "architecture": {
+              "score": null,
+              "coverage": 0
+            }
+          }
+        },
+        {
+          "slug": "troon-north-golf-course--monument-course",
+          "facilitySlug": "troon-north-golf-course",
+          "grintLayoutName": "Monument Course",
+          "grintFacilityName": "Troon North Golf Course",
+          "grintCourseId": "8809",
           "personalRank": null,
           "timesPlayed": 1,
           "avgScore": null,

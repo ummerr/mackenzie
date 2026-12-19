@@ -736,5 +736,14 @@
     "water": 8,
     "plan": true,
     "bytes": 116728
+  },
+  "troon-north-golf-course": {
+    "features": 360,
+    "greens": 37,
+    "holes": 30,
+    "bunkers": 119,
+    "water": 4,
+    "plan": true,
+    "bytes": 196440
   }
 }

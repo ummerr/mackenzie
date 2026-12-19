@@ -840,5 +840,19 @@
     },
     "source": "nominatim",
     "query": "Raven Golf Club"
+  },
+  "troon-north-golf-course": {
+    "lat": 33.7465568,
+    "lon": -111.8633506,
+    "precision": "course_feature",
+    "display": "Troon North Golf Club, 10320, East Dynamite Boulevard, Scottsdale, Maricopa County, Arizona, 85262, United States",
+    "osmId": "relation/1389558",
+    "address": {
+      "locality": "Scottsdale",
+      "region": "AZ",
+      "country": "US"
+    },
+    "source": "nominatim",
+    "query": "Troon North Golf Course"
   }
 }

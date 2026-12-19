@@ -1717,6 +1717,46 @@
         "rounds_only"
       ],
       "origin": "rounds"
+    },
+    {
+      "slug": "troon-north-golf-course--pinnacle-course",
+      "facilitySlug": "troon-north-golf-course",
+      "grintLayoutName": "Pinnacle Course",
+      "grintFacilityName": "Troon North Golf Course",
+      "grintCourseId": "8810",
+      "personalRank": null,
+      "timesPlayed": 1,
+      "avgScore": null,
+      "ratings": {
+        "overall": null,
+        "fun": null,
+        "condition": null
+      },
+      "played": true,
+      "flags": [
+        "rounds_only"
+      ],
+      "origin": "rounds"
+    },
+    {
+      "slug": "troon-north-golf-course--monument-course",
+      "facilitySlug": "troon-north-golf-course",
+      "grintLayoutName": "Monument Course",
+      "grintFacilityName": "Troon North Golf Course",
+      "grintCourseId": "8809",
+      "personalRank": null,
+      "timesPlayed": 1,
+      "avgScore": null,
+      "ratings": {
+        "overall": null,
+        "fun": null,
+        "condition": null
+      },
+      "played": true,
+      "flags": [
+        "rounds_only"
+      ],
+      "origin": "rounds"
     }
   ]
 }

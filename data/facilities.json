@@ -1024,6 +1024,19 @@
       ],
       "aliases": [],
       "origin": "rounds"
+    },
+    {
+      "slug": "troon-north-golf-course",
+      "grintName": "Troon North Golf Course",
+      "locality": null,
+      "region": null,
+      "country": null,
+      "layoutSlugs": [
+        "troon-north-golf-course--pinnacle-course",
+        "troon-north-golf-course--monument-course"
+      ],
+      "aliases": [],
+      "origin": "rounds"
     }
   ]
 }
