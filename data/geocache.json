@@ -854,5 +854,19 @@
     },
     "source": "nominatim",
     "query": "Troon North Golf Course"
+  },
+  "papago-golf-course": {
+    "lat": 33.4577917,
+    "lon": -111.960281,
+    "precision": "course_feature",
+    "display": "Papago Golf Club, 5595, East Karsten Way, Camelback East, Phoenix, Maricopa County, Arizona, 85008, United States",
+    "osmId": "way/51990955",
+    "address": {
+      "locality": "Phoenix",
+      "region": "AZ",
+      "country": "US"
+    },
+    "source": "nominatim",
+    "query": "Papago Golf Course"
   }
 }

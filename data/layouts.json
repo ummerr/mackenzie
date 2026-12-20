@@ -1757,6 +1757,26 @@
         "rounds_only"
       ],
       "origin": "rounds"
+    },
+    {
+      "slug": "papago-golf-course",
+      "facilitySlug": "papago-golf-course",
+      "grintLayoutName": null,
+      "grintFacilityName": "Papago Golf Course",
+      "grintCourseId": "332",
+      "personalRank": null,
+      "timesPlayed": 1,
+      "avgScore": null,
+      "ratings": {
+        "overall": null,
+        "fun": null,
+        "condition": null
+      },
+      "played": true,
+      "flags": [
+        "rounds_only"
+      ],
+      "origin": "rounds"
     }
   ]
 }

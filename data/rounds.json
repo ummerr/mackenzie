@@ -1,8 +1,8 @@
 {
   "source": "thegrint",
   "adapter": "parse-grint-export.mjs",
-  "capturedAt": "2026-12-19T15:40:12.436Z",
-  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json",
+  "capturedAt": "2026-12-20T15:55:29.517Z",
+  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json + raw/grint-export-2026-12-20-1555.json",
   "userId": "1221374",
   "handicapIndex": 13.9,
   "rounds": [
@@ -17535,6 +17535,104 @@
         ]
       },
       "flags": []
+    },
+    {
+      "roundId": "65811412",
+      "entry": "full",
+      "url": "https://thegrint.com/score/edit_score/65811412?handicap_company_id=3",
+      "date": "2026-12-19",
+      "courseGrintId": "332",
+      "courseName": "Papago Golf Course",
+      "teeName": "White",
+      "courseHandicap": "11.0",
+      "holesRecorded": 18,
+      "totals": {
+        "strokes": 92,
+        "putts": 38
+      },
+      "perHole": {
+        "strokes": [
+          "8",
+          "5",
+          "6",
+          "4",
+          "5",
+          "4",
+          "5",
+          "3",
+          "6",
+          "5",
+          "6",
+          "6",
+          "4",
+          "4",
+          "7",
+          "5",
+          "4",
+          "5"
+        ],
+        "putts": [
+          "2",
+          "3",
+          "2",
+          "2",
+          "3",
+          "2",
+          "2",
+          "1",
+          "3",
+          "1",
+          "2",
+          "2",
+          "2",
+          "3",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "fairways": [
+          "2",
+          "2",
+          "3",
+          "2",
+          "3",
+          "2",
+          "1",
+          "4",
+          "1",
+          "2",
+          "4",
+          "1",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3"
+        ],
+        "shotCodes": [
+          "SD",
+          "",
+          "SS",
+          "",
+          "F",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "D",
+          "D",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "flags": []
     }
   ],
   "differentials": [
@@ -18685,6 +18783,13 @@
       "differential": 18.6,
       "countsTowardHdcp": false,
       "trendingHdcp": 13.9
+    },
+    {
+      "seq": 165,
+      "courseName": "Papago Golf Course",
+      "differential": 19.7,
+      "countsTowardHdcp": false,
+      "trendingHdcp": 13.9
     }
   ],
   "series": {
@@ -19316,6 +19421,10 @@
       {
         "courseName": "Monument Course | Troon North Golf Course",
         "value": 5
+      },
+      {
+        "courseName": "Papago Golf Course",
+        "value": 6
       }
     ],
     "parSavesPct": [
@@ -19950,6 +20059,10 @@
       {
         "courseName": "Monument Course | Troon North Golf Course",
         "value": 50
+      },
+      {
+        "courseName": "Papago Golf Course",
+        "value": 29
       }
     ],
     "fairwayHitPct": [
@@ -20419,6 +20532,10 @@
       },
       {
         "courseName": "Monument Course | Troon North Golf Course",
+        "value": 50
+      },
+      {
+        "courseName": "Papago Golf Course",
         "value": 50
       }
     ],
@@ -21049,6 +21166,10 @@
       },
       {
         "courseName": "Monument Course | Troon North Golf Course",
+        "value": 25
+      },
+      {
+        "courseName": "Papago Golf Course",
         "value": 25
       }
     ],
@@ -22307,6 +22428,14 @@
         "putts1": 5,
         "putts2": 22,
         "putts3": 6,
+        "putts4Plus": 0
+      },
+      {
+        "courseName": "Papago Golf Course",
+        "putts0": 0,
+        "putts1": 2,
+        "putts2": 24,
+        "putts3": 12,
         "putts4Plus": 0
       }
     ]

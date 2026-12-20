@@ -2,10 +2,10 @@
   "generatedFrom": "layouts.json + geocache.json + course-polygons.geojson + facts.json + california-100.json",
   "capturedAt": "2026-08-01",
   "stats": {
-    "facilities": 92,
-    "layouts": 105,
+    "facilities": 93,
+    "layouts": 106,
     "ranked": 94,
-    "played": 104,
+    "played": 105,
     "meanScore": 89.8,
     "countries": [
       "US",
@@ -11431,6 +11431,110 @@
           "grintLayoutName": "Monument Course",
           "grintFacilityName": "Troon North Golf Course",
           "grintCourseId": "8809",
+          "personalRank": null,
+          "timesPlayed": 1,
+          "avgScore": null,
+          "ratings": {
+            "overall": null,
+            "fun": null,
+            "condition": null
+          },
+          "played": true,
+          "flags": [
+            "rounds_only"
+          ],
+          "origin": "rounds",
+          "vectors": {
+            "personalRank": null,
+            "rating": null,
+            "fun": null,
+            "condition": null,
+            "replayRate": 0.31622776601683794,
+            "funMinusCondition": null,
+            "scoringDelta": null,
+            "externalRanking": null,
+            "hasArchitect": null
+          },
+          "scores": {
+            "grint": {
+              "score": null,
+              "coverage": 0
+            },
+            "scoring": {
+              "score": null,
+              "coverage": 0
+            },
+            "enjoyment": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "revealed": {
+              "score": 0.3162,
+              "coverage": 0.5
+            },
+            "conditioning": {
+              "score": null,
+              "coverage": 0
+            },
+            "underrated": {
+              "score": null,
+              "coverage": 0
+            },
+            "architecture": {
+              "score": null,
+              "coverage": 0
+            }
+          }
+        }
+      ],
+      "scores": {
+        "grint": null,
+        "scoring": null,
+        "enjoyment": 0.3162,
+        "revealed": 0.3162,
+        "conditioning": null,
+        "underrated": null,
+        "architecture": null
+      }
+    },
+    {
+      "slug": "papago-golf-course",
+      "name": "Papago Golf Course",
+      "grintName": "Papago Golf Course",
+      "locality": "Phoenix",
+      "region": "AZ",
+      "country": "US",
+      "placeFrom": "nominatim",
+      "origin": "rounds",
+      "aliases": [],
+      "lat": 33.4577917,
+      "lon": -111.960281,
+      "precision": "course_feature",
+      "osmId": "way/51990955",
+      "areaAcres": 213.3,
+      "hasPolygon": true,
+      "bestRank": null,
+      "totalPlays": 1,
+      "layoutCount": 1,
+      "played": true,
+      "osmTags": {
+        "holes": null,
+        "par": null,
+        "access": null,
+        "website": "https://www.papagogolfclub.com/",
+        "operator": null,
+        "architect": null
+      },
+      "facts": null,
+      "publishedRankings": [],
+      "california100": [],
+      "layouts": [
+        {
+          "slug": "papago-golf-course",
+          "facilitySlug": "papago-golf-course",
+          "grintLayoutName": null,
+          "grintFacilityName": "Papago Golf Course",
+          "grintCourseId": "332",
           "personalRank": null,
           "timesPlayed": 1,
           "avgScore": null,

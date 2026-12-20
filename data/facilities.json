@@ -1037,6 +1037,18 @@
       ],
       "aliases": [],
       "origin": "rounds"
+    },
+    {
+      "slug": "papago-golf-course",
+      "grintName": "Papago Golf Course",
+      "locality": null,
+      "region": null,
+      "country": null,
+      "layoutSlugs": [
+        "papago-golf-course"
+      ],
+      "aliases": [],
+      "origin": "rounds"
     }
   ]
 }

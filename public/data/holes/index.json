@@ -745,5 +745,14 @@
     "water": 4,
     "plan": true,
     "bytes": 196440
+  },
+  "papago-golf-course": {
+    "features": 187,
+    "greens": 21,
+    "holes": 18,
+    "bunkers": 60,
+    "water": 2,
+    "plan": true,
+    "bytes": 62710
   }
 }
