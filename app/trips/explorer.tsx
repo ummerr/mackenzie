@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  estimateTravel,
+  personalizedTripScore,
+  type TravelBucket,
+  type TravelEstimate,
+} from "@/lib/trip-ranking";
+import {
   TRIP_SEASONS,
   US_REGIONS,
   US_REGION_LABEL,
@@ -11,6 +17,7 @@ import {
   type UsRegion,
 } from "@/lib/us-trips";
 import { ShareTrip } from "../california/share";
+import { useHomeLocation } from "../use-home-location";
 import { NorthAmericaMap } from "./north-america-map";
 
 export interface ExplorerState {
@@ -33,13 +40,22 @@ export interface ExplorerTrip {
   country: TripCountry;
   region: UsRegion;
   tier: "flagship" | "regional";
-  featuredRank: number;
+  rank: number;
+  score: number;
+  scoreTier: string;
+  components: {
+    pedigree: number;
+    value: number;
+    logistics: number;
+    season: number;
+  };
   title: string;
   tagline: string;
   story: string;
   nights: number;
   airportCode: string;
   airportDrive: string;
+  airportDriveMin: number;
   seasons: TripSeason[];
   feeLow: number | null;
   feeHigh: number | null;
@@ -64,22 +80,20 @@ export interface ExplorerTrip {
   searchText: string;
 }
 
+interface EnrichedTrip extends ExplorerTrip {
+  travel: TravelEstimate | null;
+  personalScore: number;
+  personalRank: number;
+}
+
 type BudgetFilter = "all" | "value" | "mid" | "splurge";
-type SortMode = "featured" | "alpha" | "budget-asc" | "budget-desc" | "played";
+type SortMode = "for-you" | "rank" | "nearest" | "budget-asc" | "budget-desc" | "played" | "alpha";
 
 const BUDGET_LABEL: Record<BudgetFilter, string> = {
   all: "Any budget",
   value: "Under $350",
   mid: "$350–$650",
   splurge: "$650+",
-};
-
-const SORT_LABEL: Record<SortMode, string> = {
-  featured: "Sort: Bucket List",
-  alpha: "Sort: A–Z State / Province",
-  "budget-asc": "Sort: Lowest Green Fees",
-  "budget-desc": "Sort: Highest Green Fees",
-  played: "Sort: Played First",
 };
 
 export function TripsExplorer({
@@ -91,12 +105,14 @@ export function TripsExplorer({
   trips: ExplorerTrip[];
   initialState?: string | null;
 }) {
+  const { home } = useHomeLocation();
   const [selectedState, setSelectedState] = useState<string | null>(initialState);
   const [country, setCountry] = useState<TripCountry | "all">("all");
   const [region, setRegion] = useState<UsRegion | "all">("all");
   const [season, setSeason] = useState<TripSeason | "all">("all");
   const [budget, setBudget] = useState<BudgetFilter>("all");
-  const [sortBy, setSortBy] = useState<SortMode>("featured");
+  const [travelBucket, setTravelBucket] = useState<TravelBucket | "all">("all");
+  const [sortBy, setSortBy] = useState<SortMode>("for-you");
   const [onlyPlayed, setOnlyPlayed] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -107,22 +123,60 @@ export function TripsExplorer({
     [states],
   );
 
-  const bucketList = useMemo(
-    () =>
-      [...trips]
-        .filter((t) => t.featuredRank <= 12)
-        .sort((a, b) => a.featuredRank - b.featuredRank),
-    [trips],
-  );
+  // Enrich every trip with live travel estimate & personalized #1..#101 rank when home is set
+  const enriched = useMemo<EnrichedTrip[]>(() => {
+    const withTravel = trips.map((t) => {
+      const travel =
+        home && t.lat !== null && t.lon !== null
+          ? estimateTravel(home, { lat: t.lat, lon: t.lon }, t.airportDriveMin)
+          : null;
+      const personalScore = travel ? personalizedTripScore(t.score, travel) : t.score;
+      return { ...t, travel, personalScore, personalRank: t.rank };
+    });
+    if (home) {
+      const byPersonal = [...withTravel].sort(
+        (a, b) => b.personalScore - a.personalScore || a.rank - b.rank,
+      );
+      const rankMap = new Map(byPersonal.map((t, idx) => [t.slug, idx + 1]));
+      return withTravel.map((t) => ({ ...t, personalRank: rankMap.get(t.slug) ?? t.rank }));
+    }
+    return withTravel;
+  }, [trips, home]);
+
+  const travelCounts = useMemo(() => {
+    let drivable = 0;
+    let quickFlight = 0;
+    let longHaul = 0;
+    for (const t of enriched) {
+      if (t.travel?.bucket === "drivable") drivable++;
+      else if (t.travel?.bucket === "quick-flight") quickFlight++;
+      else if (t.travel?.bucket === "long-haul") longHaul++;
+    }
+    return { drivable, quickFlight, longHaul };
+  }, [enriched]);
+
+  const topStrip = useMemo(() => {
+    const copy = [...enriched];
+    if (home) {
+      copy.sort((a, b) => a.personalRank - b.personalRank);
+    } else {
+      copy.sort((a, b) => a.rank - b.rank);
+    }
+    return copy.slice(0, 12);
+  }, [enriched, home]);
+
+  const effectiveSort: SortMode =
+    !home && (sortBy === "for-you" || sortBy === "nearest") ? "rank" : sortBy;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = trips.filter((t) => {
+    const list = enriched.filter((t) => {
       if (selectedState && t.state !== selectedState) return false;
       if (country !== "all" && t.country !== country) return false;
       if (region !== "all" && t.region !== region) return false;
       if (season !== "all" && !t.seasons.includes(season)) return false;
       if (onlyPlayed && t.played === 0) return false;
+      if (home && travelBucket !== "all" && t.travel?.bucket !== travelBucket) return false;
       if (budget !== "all") {
         const ref = t.feeLow ?? t.feeHigh;
         if (ref === null) return false;
@@ -136,34 +190,50 @@ export function TripsExplorer({
 
     const sorted = [...list];
     sorted.sort((a, b) => {
-      if (sortBy === "featured") {
-        return (
-          a.featuredRank - b.featuredRank ||
-          a.stateName.localeCompare(b.stateName) ||
-          a.title.localeCompare(b.title)
-        );
+      if (effectiveSort === "for-you") {
+        return a.personalRank - b.personalRank || a.rank - b.rank;
       }
-      if (sortBy === "budget-asc") {
+      if (effectiveSort === "rank") {
+        return a.rank - b.rank;
+      }
+      if (effectiveSort === "nearest") {
+        const ma = a.travel?.miles ?? Number.POSITIVE_INFINITY;
+        const mb = b.travel?.miles ?? Number.POSITIVE_INFINITY;
+        return ma - mb || a.rank - b.rank;
+      }
+      if (effectiveSort === "budget-asc") {
         const fa = a.feeLow ?? a.feeHigh ?? Number.POSITIVE_INFINITY;
         const fb = b.feeLow ?? b.feeHigh ?? Number.POSITIVE_INFINITY;
-        return fa - fb || a.featuredRank - b.featuredRank;
+        return fa - fb || a.rank - b.rank;
       }
-      if (sortBy === "budget-desc") {
+      if (effectiveSort === "budget-desc") {
         const fa = a.feeHigh ?? a.feeLow ?? -1;
         const fb = b.feeHigh ?? b.feeLow ?? -1;
-        return fb - fa || a.featuredRank - b.featuredRank;
+        return fb - fa || a.rank - b.rank;
       }
-      if (sortBy === "played") {
-        return b.played - a.played || a.featuredRank - b.featuredRank;
+      if (effectiveSort === "played") {
+        return b.played - a.played || a.rank - b.rank;
       }
       return (
         a.stateName.localeCompare(b.stateName) ||
-        (a.tier === "flagship" ? 0 : 1) - (b.tier === "flagship" ? 0 : 1) ||
+        a.rank - b.rank ||
         a.title.localeCompare(b.title)
       );
     });
     return sorted;
-  }, [trips, selectedState, country, region, season, budget, sortBy, onlyPlayed, query]);
+  }, [
+    enriched,
+    selectedState,
+    country,
+    region,
+    season,
+    budget,
+    travelBucket,
+    effectiveSort,
+    onlyPlayed,
+    query,
+    home,
+  ]);
 
   const hasFilters =
     selectedState !== null ||
@@ -171,6 +241,7 @@ export function TripsExplorer({
     region !== "all" ||
     season !== "all" ||
     budget !== "all" ||
+    travelBucket !== "all" ||
     onlyPlayed ||
     query.trim().length > 0;
 
@@ -180,6 +251,7 @@ export function TripsExplorer({
     setRegion("all");
     setSeason("all");
     setBudget("all");
+    setTravelBucket("all");
     setOnlyPlayed(false);
     setQuery("");
   }
@@ -196,20 +268,30 @@ export function TripsExplorer({
 
   return (
     <div className="mt-10">
-      {/* ── 01: BUCKET-LIST HORIZONTAL PHOTO STRIP ───────────────────────── */}
-      {bucketList.length > 0 && (
+      {/* ── 01: TOP 12 STRIP (DYNAMICALLY TAILORED WHEN LOCATION IS SET) ─── */}
+      {topStrip.length > 0 && (
         <section className="rule-broadsheet">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <p className="kicker">01 / Bucket-List Pilgrimages</p>
-              <h2 className="section-title mt-1">Twelve weekends to build a year around</h2>
+              <p className="kicker">
+                {home ? `01 / Tailored From ${home.label}` : "01 / Top 12 Power Rankings"}
+              </p>
+              <h2 className="section-title mt-1">
+                {home
+                  ? `Best weekend trips from ${home.label}`
+                  : "Twelve highest-ranked weekends in North America"}
+              </h2>
             </div>
-            <span className="stamp text-ink-3">Scroll horizontally · click any weekend →</span>
+            <span className="stamp text-ink-3">
+              {home
+                ? "72% trip score · 28% weekend reachability"
+                : "Ranked on pedigree, value, logistics & season"}
+            </span>
           </div>
           <div className="pan-x mt-5 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0">
             <ol className="flex gap-3.5">
-              {bucketList.map((t) => (
-                <li key={t.slug} className="w-[272px] shrink-0 sm:w-[296px]">
+              {topStrip.map((t) => (
+                <li key={t.slug} className="w-[276px] shrink-0 sm:w-[300px]">
                   <Link
                     href={`/trips/${t.slug}`}
                     className="group block overflow-hidden border bg-paper-1 transition-colors rule hover:border-ink-0"
@@ -231,18 +313,23 @@ export function TripsExplorer({
                         className="absolute inset-0"
                         style={{
                           background:
-                            "linear-gradient(to top, rgba(14,17,14,0.88) 0%, rgba(14,17,14,0.18) 58%, rgba(14,17,14,0.32) 100%)",
+                            "linear-gradient(to top, rgba(14,17,14,0.9) 0%, rgba(14,17,14,0.18) 58%, rgba(14,17,14,0.38) 100%)",
                         }}
                       />
-                      <span className="stamp absolute left-2.5 top-2 bg-[rgba(14,17,14,0.75)] px-2 py-0.5 text-[#f6f2e8]">
-                        {t.stateName} · {t.nights}N · {t.airportCode}
+                      <span className="stamp absolute left-2.5 top-2 bg-accent px-2 py-0.5 text-white">
+                        {home ? `For You #${t.personalRank}` : `#${t.rank}`} ·{" "}
+                        {(home ? t.personalScore : t.score).toFixed(1)}
+                      </span>
+                      <span className="stamp absolute right-2.5 top-2 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#f6f2e8]">
+                        {t.travel ? t.travel.label : `${t.nights}N · ${t.airportCode}`}
                       </span>
                       <span className="stamp absolute bottom-2 left-2.5 text-[#f6f2e8]">
-                        {t.feeLabel === "—" ? `${t.courseCount} rounds` : `${t.feeLabel}/player`}
+                        {t.stateName} ·{" "}
+                        {t.feeLabel === "—" ? `${t.courseCount} rds` : `${t.feeLabel}/player`}
                       </span>
-                      {t.played > 0 && (
-                        <span className="stamp absolute bottom-2 right-2.5 bg-accent px-1.5 py-0.5 text-white">
-                          {t.played}/{t.courseCount} played
+                      {home && (
+                        <span className="stamp absolute bottom-2 right-2.5 text-[#e5dfd0]">
+                          Overall #{t.rank}
                         </span>
                       )}
                     </div>
@@ -284,6 +371,7 @@ export function TripsExplorer({
           trips={trips}
           selectedState={selectedState}
           onSelectState={pickState}
+          home={home}
         />
 
         {activeStateObj && (
@@ -305,21 +393,31 @@ export function TripsExplorer({
         )}
       </section>
 
-      {/* ── 03: FILTER BAR + RICH SHAREABLE TRIP CARDS ───────────────────── */}
+      {/* ── 03: FILTER BAR + RANKED TRIP CARDS ───────────────────────────── */}
       <section className="rule-broadsheet mt-12" id="all-trips">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="kicker">03 / Ready-To-Send Itineraries</p>
+            <p className="kicker">
+              03 / Complete Rankings (#1–#{trips.length})
+            </p>
             <h2 className="section-title mt-1">
               {activeStateObj
                 ? `${activeStateObj.name} golf trips`
-                : region !== "all"
-                  ? US_REGION_LABEL[region]
-                  : country === "CA"
-                    ? "Canada · All 10 provinces"
-                    : country === "US"
-                      ? "United States · All 50 states"
-                      : "All US & Canada trips"}
+                : home && travelBucket === "drivable"
+                  ? `Drivable weekends from ${home.label}`
+                  : home && travelBucket === "quick-flight"
+                    ? `Quick flights from ${home.label}`
+                    : home && travelBucket === "long-haul"
+                      ? `Bucket-list flights from ${home.label}`
+                      : region !== "all"
+                        ? US_REGION_LABEL[region]
+                        : country === "CA"
+                          ? "Canada · All 10 provinces"
+                          : country === "US"
+                            ? "United States · All 50 states"
+                            : home
+                              ? `All ${trips.length} trips, ranked for ${home.label}`
+                              : `All ${trips.length} trips, ranked #1–#${trips.length}`}
             </h2>
           </div>
           <p className="stamp text-ink-3">
@@ -372,16 +470,18 @@ export function TripsExplorer({
               ))}
             </select>
             <select
-              value={sortBy}
+              value={effectiveSort}
               onChange={(e) => setSortBy(e.target.value as SortMode)}
               aria-label="Sort trips"
               className="border bg-paper-0 px-2.5 py-1.5 font-mono text-[11px] text-ink-0 rule"
             >
-              {(Object.keys(SORT_LABEL) as SortMode[]).map((k) => (
-                <option key={k} value={k}>
-                  {SORT_LABEL[k]}
-                </option>
-              ))}
+              {home && <option value="for-you">Sort: Best For You ({home.label})</option>}
+              <option value="rank">Sort: Overall Rank (#1–#{trips.length})</option>
+              {home && <option value="nearest">Sort: Nearest to {home.label}</option>}
+              <option value="budget-asc">Sort: Lowest Green Fees</option>
+              <option value="budget-desc">Sort: Highest Green Fees</option>
+              <option value="played">Sort: Played First</option>
+              <option value="alpha">Sort: A–Z State / Province</option>
             </select>
             <button
               type="button"
@@ -404,6 +504,35 @@ export function TripsExplorer({
               </button>
             )}
           </div>
+
+          {home && (
+            <div className="flex flex-wrap items-center gap-1.5 border-t pt-2.5 rule">
+              <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink">
+                From {home.label}:
+              </span>
+              {(
+                [
+                  ["all", `All (${trips.length})`],
+                  ["drivable", `Drivable (${travelCounts.drivable})`],
+                  ["quick-flight", `Quick Flight (${travelCounts.quickFlight})`],
+                  ["long-haul", `Long-Haul (${travelCounts.longHaul})`],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setTravelBucket(key)}
+                  className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                    travelBucket === key
+                      ? "border-accent bg-accent text-white"
+                      : "rule bg-paper-0 text-ink-2 hover:text-ink-0"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
@@ -539,17 +668,22 @@ export function TripsExplorer({
                           "linear-gradient(to top, rgba(14,17,14,0.92) 0%, rgba(14,17,14,0.24) 55%, rgba(14,17,14,0.38) 100%)",
                       }}
                     />
-                    <span className="stamp absolute left-3 top-2.5 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#f6f2e8]">
-                      {t.state} · {t.stateName}
-                      {t.country === "CA" ? " · Canada" : ""}
-                      {t.tier === "flagship" ? " · Flagship" : ""}
+                    <span className="stamp absolute left-3 top-2.5 bg-accent px-2 py-0.5 text-white">
+                      {home && effectiveSort === "for-you"
+                        ? `For You #${t.personalRank} · #${t.rank} Overall`
+                        : `#${t.rank} · ${t.score.toFixed(1)} (${t.scoreTier})`}
                     </span>
-                    <span className="stamp absolute right-3 top-2.5 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#e5dfd0]">
-                      {t.nights}N · {t.airportCode} ·{" "}
-                      {t.feeLabel === "—" ? `${t.courseCount} rds` : t.feeLabel}
+                    <span className="stamp absolute right-3 top-2.5 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#f6f2e8]">
+                      {t.travel
+                        ? `${t.travel.label} · ${t.feeLabel === "—" ? `${t.courseCount} rds` : t.feeLabel}`
+                        : `${t.nights}N · ${t.airportCode} · ${t.feeLabel === "—" ? `${t.courseCount} rds` : t.feeLabel}`}
                     </span>
                     <div className="absolute inset-x-0 bottom-0 p-4 text-[#f7f4ec]">
-                      <h3 className="font-serif text-[30px] leading-[0.96] group-hover:text-[#ffd3bf]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#e5dfd0]">
+                        {t.stateName}
+                        {t.country === "CA" ? " · Canada" : ""} · {t.nights}N · Fly {t.airportCode}
+                      </p>
+                      <h3 className="mt-0.5 font-serif text-[30px] leading-[0.96] group-hover:text-[#ffd3bf]">
                         {t.title}
                       </h3>
                       <p className="mt-1 line-clamp-1 font-mono text-[11px] text-[#e5dfd0]">
@@ -559,6 +693,17 @@ export function TripsExplorer({
                   </div>
                 </Link>
                 <div className="flex flex-1 flex-col p-4">
+                  <div className="mb-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-ink-3">
+                    <span>Pedigree {t.components.pedigree.toFixed(1)}</span>
+                    <span>Value {t.components.value.toFixed(1)}</span>
+                    <span>Logistics {t.components.logistics.toFixed(1)}</span>
+                    <span>Season {t.components.season.toFixed(1)}</span>
+                    {t.travel && (
+                      <span className="ml-auto font-medium text-accent-ink">
+                        {t.travel.miles.toLocaleString("en-US")} mi · {t.travel.label}
+                      </span>
+                    )}
+                  </div>
                   <p className="line-clamp-2 text-[14px] leading-6 text-ink-1">{t.story}</p>
                   <ol className="mt-3.5 space-y-1 border-t pt-3 rule">
                     {t.courses.map((c, idx) => (

@@ -21,6 +21,7 @@ import {
 } from "@/lib/load";
 import { buildSources } from "@/lib/sources";
 import { Colophon } from "../colophon";
+import { LocationBar } from "../location-bar";
 import { SectionBar } from "../section-bar";
 import { ShareButton } from "../share-button";
 import { StatTiles, type StatTile } from "../stat-tiles";
@@ -62,9 +63,14 @@ function checkHref(source: string | null, file: California100File): string | nul
   return file.sources[source]?.url ?? null;
 }
 
-function tableRows(list: California100, file: California100File): TableRow[] {
+function tableRows(
+  list: California100,
+  file: California100File,
+  geo: ReturnType<typeof loadCalifornia100Geo>,
+): TableRow[] {
   return list.rows.map((r) => {
     const e = r.entry;
+    const pt = geo?.points[e.slug];
     const checks: RowCheck[] = CHECK_GROUPS.map((g) => ({
       group: g,
       word: CHECK_GROUP_WORD[g],
@@ -105,6 +111,8 @@ function tableRows(list: California100, file: California100File): TableRow[] {
       ycp: e.rankings.golfYCP,
       drive: e.drive.label,
       driveMinutes: e.drive.minutes,
+      lat: pt?.lat ?? null,
+      lon: pt?.lon ?? null,
       amarRank: e.amar.rank,
       amarTier: e.amar.tier,
       amarScore: e.amar.score,
@@ -270,8 +278,10 @@ function Body({
           </span>
         </div>
 
+        <LocationBar context="california" />
+
         <CaliforniaList
-          rows={tableRows(list, file)}
+          rows={tableRows(list, file, geo)}
           byArea={list.byArea}
           access={file.access}
           areas={file.areas}

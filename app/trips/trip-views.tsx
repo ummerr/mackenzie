@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { feeLine, photoCredit, teeLine, tripFeeLine, type Photo } from "@/lib/california100";
+import { parseDriveMinutes, type TripScoreBreakdown } from "@/lib/trip-ranking";
 import {
   US_REGION_LABEL,
   type UnifiedCourseRow,
@@ -7,6 +8,7 @@ import {
   type UnifiedTripView,
 } from "@/lib/us-trips";
 import { ShareTrip } from "../california/share";
+import { TripTravelBadge } from "./travel-badge";
 import { UnifiedFromAbove, UnifiedTripMap } from "./trip-map";
 
 export const usTripPath = (slug: string) => `/trips/${slug}`;
@@ -154,10 +156,14 @@ function milesLine(stops: UnifiedTripStop[], i: number, isCa: boolean): string {
 
 export function UsTripFull({
   t,
+  score = null,
+  totalTrips = 101,
   moreInState,
   nearbyTrips,
 }: {
   t: UnifiedTripView;
+  score?: TripScoreBreakdown | null;
+  totalTrips?: number;
   moreInState: UnifiedTripView[];
   nearbyTrips: UnifiedTripView[];
 }) {
@@ -165,10 +171,19 @@ export function UsTripFull({
   const isCa = t.source === "california-100";
   const dirs = unifiedDirectionsUrl(stops);
   const pitch = buildUnifiedPitch(t, dirs);
+  const firstStop = stops.find((s) => s.kind === "course") ?? stops[0] ?? null;
 
   const title = (
     <>
       <p className="stamp">
+        {score && (
+          <>
+            <span className="bg-accent px-1.5 py-0.5 text-white">
+              Ranked #{score.rank} of {totalTrips} · {score.total.toFixed(1)} ({score.tier})
+            </span>{" "}
+            ·{" "}
+          </>
+        )}
         <Link href="/trips" className="hover:text-accent-ink">
           US &amp; Canada Golf Trips
         </Link>{" "}
@@ -206,6 +221,28 @@ export function UsTripFull({
       ) : (
         <div className="text-ink-0 [&_.stamp]:text-ink-3 [&_p.font-mono]:text-ink-2">{title}</div>
       )}
+
+      {score && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border bg-paper-1 px-4 py-2.5 font-mono text-[11px] rule">
+          <span className="text-ink-0">
+            <strong>Power Rank #{score.rank}</strong> of {totalTrips} · Score{" "}
+            <strong>{score.total.toFixed(1)}</strong> ({score.tier})
+          </span>
+          <span className="flex flex-wrap gap-x-4 gap-y-1 text-ink-2">
+            <span>Pedigree {score.components.pedigree.toFixed(1)}/10</span>
+            <span>Value {score.components.value.toFixed(1)}/10</span>
+            <span>Logistics {score.components.logistics.toFixed(1)}/10</span>
+            <span>Season {score.components.season.toFixed(1)}/10</span>
+          </span>
+        </div>
+      )}
+
+      <TripTravelBadge
+        lat={firstStop?.point.lat ?? null}
+        lon={firstStop?.point.lon ?? null}
+        airportDriveMin={parseDriveMinutes(trip.airport.drive)}
+        overallScore={score?.total ?? 80}
+      />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <ShareTrip

@@ -225,3 +225,40 @@ describe("joinAllUsTrips", () => {
     }
   });
 });
+
+describe("trip power ranking & location tailoring", async () => {
+  const { estimateTravel, personalizedTripScore, rankAllTrips } = await import(
+    "../lib/trip-ranking"
+  );
+
+  it("ranks all 101 trips #1..#101 with unique contiguous ranks", () => {
+    const { all } = loadAllTrips();
+    const map = rankAllTrips(all.trips);
+    expect(map.size).toBe(101);
+    const ranks = [...map.values()].map((x) => x.rank).sort((a, b) => a - b);
+    expect(ranks[0]).toBe(1);
+    expect(ranks[ranks.length - 1]).toBe(101);
+    expect(new Set(ranks).size).toBe(101);
+    const bandon = map.get("bandon-dunes-pilgrimage")!;
+    expect(bandon.rank).toBeLessThanOrEqual(5);
+    expect(bandon.total).toBeGreaterThan(85);
+  });
+
+  it("distinguishes drivable weekends from flights and personalizes rankings by home city", () => {
+    const seattle = { lat: 47.6062, lon: -122.3321 };
+    const chambers = { lat: 47.2007, lon: -122.5715 };
+    const pinehurst = { lat: 35.1895, lon: -79.4694 };
+
+    const drive = estimateTravel(seattle, chambers, 45);
+    expect(drive.mode).toBe("drive");
+    expect(drive.bucket).toBe("drivable");
+    expect(drive.label).toContain("drive");
+
+    const flight = estimateTravel(seattle, pinehurst, 75);
+    expect(flight.mode).toBe("flight");
+    expect(flight.bucket).toBe("long-haul");
+    expect(flight.label).toContain("flight");
+
+    expect(personalizedTripScore(85, drive)).toBeGreaterThan(personalizedTripScore(85, flight));
+  });
+});

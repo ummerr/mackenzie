@@ -8,6 +8,8 @@ import {
   type CheckGroup,
   type RecordState,
 } from "@/lib/california100";
+import { estimateTravel } from "@/lib/trip-ranking";
+import { useHomeLocation } from "../use-home-location";
 
 /* The table, and the client state it needs: which columns show, which column
  * orders the rows, which rows the filters keep, which rows are opened. The
@@ -63,6 +65,8 @@ export interface TableRow {
   ycp: number | null;
   drive: string;
   driveMinutes: number;
+  lat: number | null;
+  lon: number | null;
   amarRank: number;
   amarTier: string;
   amarScore: number;
@@ -741,9 +745,23 @@ export function CaliforniaList({
   const sortCol = COLUMNS.find((c) => c.key === sort.key) ?? COLUMNS[0];
   const activePreset = PRESETS.find((p) => p.key === preset) ?? null;
 
+  const { home } = useHomeLocation();
+  const tailoredRows = useMemo(() => {
+    if (!home) return rows;
+    return rows.map((r) => {
+      if (r.lat === null || r.lon === null) return r;
+      const t = estimateTravel(home, { lat: r.lat, lon: r.lon });
+      return {
+        ...r,
+        drive: t.label,
+        driveMinutes: t.minutes,
+      };
+    });
+  }, [rows, home]);
+
   const visible = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    const kept = rows.filter(
+    const kept = tailoredRows.filter(
       (r) =>
         (!activePreset || activePreset.match(r)) &&
         (state === "all" || (state === "unplayed" ? r.state !== "played" : r.state === state)) &&
@@ -755,7 +773,7 @@ export function CaliforniaList({
     );
     const key = sortCol.sort;
     return key ? [...kept].sort((a, b) => compare(a, b, key, sort.dir)) : kept;
-  }, [rows, activePreset, q, state, area, acc, tag, house, sortCol, sort.dir]);
+  }, [tailoredRows, activePreset, q, state, area, acc, tag, house, sortCol, sort.dir]);
 
   const selectPreset = (p: PresetDef) => {
     if (preset === p.key) {

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { feeLine, tripFeeLine } from "@/lib/california100";
 import { loadHistory } from "@/lib/load";
+import { parseDriveMinutes, rankAllTrips } from "@/lib/trip-ranking";
+import { LocationBar } from "../location-bar";
 import { SectionBar } from "../section-bar";
 import { ShareButton } from "../share-button";
 import { StatTiles, type StatTile } from "../stat-tiles";
@@ -9,46 +11,15 @@ import { TripsExplorer, type ExplorerState, type ExplorerTrip } from "./explorer
 import { buildUnifiedPitch, unifiedDirectionsUrl, unifiedPhotoSrc } from "./trip-views";
 
 export const metadata: Metadata = {
-  title: "US & Canada Golf Trips — Mackenzie",
+  title: "US & Canada Golf Trips — Ranked #1–#101 — Mackenzie",
   description:
-    "Ready-to-book weekend golf trips across all 50 US states and 10 Canadian provinces: public-access courses, airports, lodging, atlas maps, green fees, and day-by-day plans.",
+    "Every weekend golf trip across all 50 US states and 10 Canadian provinces ranked #1–#101, with personalized travel times and rankings from your home city.",
   openGraph: {
-    title: "US & Canada Golf Trips — Mackenzie",
+    title: "US & Canada Golf Trips — Ranked #1–#101 — Mackenzie",
     description:
-      "Ready-to-book public-access golf weekends across all 50 US states and 10 Canadian provinces — courses, airports, maps, and group-chat pitches.",
+      "101 ready-to-book public golf weekends across all 50 US states and 10 Canadian provinces, ranked and tailored to your location.",
   },
 };
-
-/** Hand-ranked North American bucket-list order so the hub opens with true
- *  pilgrimages rather than alphabetical Alabama -> Alaska -> Alberta. */
-const FEATURED_ORDER: readonly string[] = [
-  "bandon-dunes-pilgrimage",
-  "pebble-once",
-  "pinehurst-sandhills-flagship",
-  "ns-cabot-cape-breton",
-  "kohler-erin-hills",
-  "kiawah-charleston-coast-flagship",
-  "ab-banff-kananaskis-rockies",
-  "streamsong-central-florida-flagship",
-  "scottsdale-desert-classics",
-  "sand-valley-central-wisconsin",
-  "long-island-public-legends",
-  "northern-michigan-dunes",
-  "mackenzie-weekend",
-  "maui-kapalua-wailea",
-  "puget-sound-chambers-bay",
-  "st-george-red-rock",
-  "hilton-head-lowcountry",
-  "bc-whistler-sea-to-sky",
-  "southern-pines-ross-classics",
-  "chattanooga-cumberland-plateau",
-  "ozarks-big-cedar-lodge",
-  "french-lick-southern-indiana",
-  "sea-island-golden-isles-flagship",
-  "on-muskoka-canadian-shield",
-];
-
-const FEATURED_RANK = new Map(FEATURED_ORDER.map((slug, idx) => [slug, idx + 1]));
 
 export default async function UsTripsPage({
   searchParams,
@@ -58,6 +29,7 @@ export default async function UsTripsPage({
   const sp = await searchParams;
   const { all } = loadAllTrips();
   const history = loadHistory();
+  const rankings = rankAllTrips(all.trips);
   const caCount = all.byState.get("CA")?.length ?? 0;
   const canadaCount = all.trips.filter((t) => t.stateMeta.country === "CA").length;
   const totalJurisdictions = all.statesCovered + all.provincesCovered;
@@ -74,8 +46,8 @@ export default async function UsTripsPage({
       kind: "num",
     },
     {
-      label: "Weekend Trips",
-      value: String(all.trips.length),
+      label: "Ranked Trips",
+      value: `#1–#${all.trips.length}`,
       note: `${all.trips.length - canadaCount} US · ${canadaCount} Canada · ${all.totalNights} nights`,
       kind: "num",
     },
@@ -110,6 +82,7 @@ export default async function UsTripsPage({
     const firstCourseStop = t.stops.find((s) => s.kind === "course") ?? t.stops[0] ?? null;
     const directions = unifiedDirectionsUrl(t.stops);
     const pitch = buildUnifiedPitch(t, directions);
+    const score = rankings.get(t.trip.slug)!;
     return {
       slug: t.trip.slug,
       state: t.trip.state,
@@ -117,13 +90,17 @@ export default async function UsTripsPage({
       country: t.stateMeta.country,
       region: t.stateMeta.region,
       tier: t.trip.tier,
-      featuredRank: FEATURED_RANK.get(t.trip.slug) ?? (t.trip.tier === "flagship" ? 100 : 200),
+      rank: score.rank,
+      score: score.total,
+      scoreTier: score.tier,
+      components: score.components,
       title: t.trip.title,
       tagline: t.trip.tagline,
       story: t.trip.story,
       nights: t.trip.nights,
       airportCode: t.trip.airport.code,
       airportDrive: t.trip.airport.drive,
+      airportDriveMin: parseDriveMinutes(t.trip.airport.drive),
       seasons: t.trip.seasons,
       feeLow: t.fee.low,
       feeHigh: t.fee.high,
@@ -177,21 +154,23 @@ export default async function UsTripsPage({
         right={
           <ShareButton
             path="/trips"
-            title="US & Canada Golf Trips — Mackenzie"
-            text={`${all.trips.length} ready-to-book public golf weekends across all 50 US states and 10 Canadian provinces — courses, airports, maps, and itineraries.`}
+            title="US & Canada Golf Trips — Ranked #1–#101 — Mackenzie"
+            text={`${all.trips.length} ready-to-book public golf weekends across all 50 US states and 10 Canadian provinces — ranked #1 to #${all.trips.length}.`}
             label="Share Trip Guide"
           />
         }
       />
 
       <section>
-        <p className="kicker">Send To The Group Chat · Coast To Coast</p>
+        <p className="kicker">Ranked #1–#{all.trips.length} · Coast To Coast</p>
         <h1 className="display-poster mt-2 text-ink-0">North American Golf Trips.</h1>
         <p className="deck mt-4 max-w-2xl">
-          Every US state and every Canadian province, one ready-to-book weekend at a time — two or
-          three verified public-access standouts anchored around one airport and one home base, with
-          National Geographic atlas maps, estimated green fees (USD), and a day-by-day plan.
+          Every US state and every Canadian province, ranked head-to-head on course pedigree, value,
+          logistics, and seasonality. Add your home city below to tailor the rankings, drive vs.
+          flight times, and weekend lists to your door.
         </p>
+
+        <LocationBar context="trips" />
 
         <div className="slab-ink mt-6 p-1">
           <div className="bg-[var(--slab-bg)] px-5 py-3.5">
@@ -199,7 +178,7 @@ export default async function UsTripsPage({
               <span>Continental Coverage</span>
               <span className="slab-ink-accent">
                 {all.statesCovered}/50 US states · {all.provincesCovered}/10 Canadian provinces ·{" "}
-                {all.trips.length} itineraries
+                {all.trips.length} ranked itineraries
               </span>
             </div>
             <div className="mt-2 h-2 w-full bg-[var(--slab-bg-2)]">

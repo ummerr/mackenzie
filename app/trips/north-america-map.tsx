@@ -107,10 +107,12 @@ export function NorthAmericaMap({
   trips,
   selectedState,
   onSelectState,
+  home = null,
 }: {
   trips: ExplorerTrip[];
   selectedState: string | null;
   onSelectState: (code: string | null) => void;
+  home?: { label: string; lat: number; lon: number } | null;
 }) {
   const [viewKey, setViewKey] = useState<MapViewKey>("continent");
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -125,6 +127,13 @@ export function NorthAmericaMap({
       }),
     [preset],
   );
+
+  const homePx = useMemo(() => {
+    if (!home) return null;
+    const p = mosaic.project({ lat: home.lat, lon: home.lon });
+    if (p.x < -10 || p.x > WIDTH + 10 || p.y < -10 || p.y > HEIGHT + 10) return null;
+    return p;
+  }, [home, mosaic]);
 
   const pins = useMemo(() => {
     const out: {
@@ -254,6 +263,26 @@ export function NorthAmericaMap({
                 </g>
               );
             })}
+            {homePx && home && (
+              <g transform={`translate(${homePx.x.toFixed(1)},${homePx.y.toFixed(1)})`}>
+                <circle r={13} fill="#2563eb" fillOpacity={0.22} />
+                <circle r={8} fill="#f7f4ec" />
+                <circle r={6} fill="#2563eb" />
+                <text
+                  y={-12}
+                  textAnchor="middle"
+                  fill="#161a15"
+                  stroke="#f7f4ec"
+                  strokeWidth={3}
+                  paintOrder="stroke"
+                  fontFamily="Geist Mono, ui-monospace, monospace"
+                  fontSize={10}
+                  fontWeight={700}
+                >
+                  YOU
+                </text>
+              </g>
+            )}
           </g>
         </svg>
 

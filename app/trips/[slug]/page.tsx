@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { tripFeeLine } from "@/lib/california100";
 import { loadHistory } from "@/lib/load";
+import { rankAllTrips } from "@/lib/trip-ranking";
 import { SectionBar } from "../../section-bar";
 import { loadAllTrips } from "../bits";
 import { UsTripFull } from "../trip-views";
@@ -43,6 +44,9 @@ export default async function UsTripDetailPage({
   const t = all.bySlug.get(slug);
   if (!t) notFound();
 
+  const rankings = rankAllTrips(all.trips);
+  const score = rankings.get(t.trip.slug) ?? null;
+
   const moreInState = (all.byState.get(t.trip.state) ?? []).filter(
     (other) => other.trip.slug !== t.trip.slug,
   );
@@ -67,7 +71,13 @@ export default async function UsTripDetailPage({
           },
         ]}
       />
-      <UsTripFull t={t} moreInState={moreInState} nearbyTrips={nearbyTrips} />
+      <UsTripFull
+        t={t}
+        score={score}
+        totalTrips={all.trips.length}
+        moreInState={moreInState}
+        nearbyTrips={nearbyTrips}
+      />
     </div>
   );
 }
