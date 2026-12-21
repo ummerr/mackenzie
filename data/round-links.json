@@ -234,6 +234,26 @@
         }
       ],
       "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
+    },
+    {
+      "scorecardId": "395109601",
+      "garminDate": "2026-12-18",
+      "garminCourseName": "Troon North Golf Club ~ Pinnacle",
+      "roundId": null,
+      "status": "proposed",
+      "basis": null,
+      "candidates": [],
+      "note": "no Grint round matches — a Garmin-only round is legitimate"
+    },
+    {
+      "scorecardId": "395109602",
+      "garminDate": "2026-12-18",
+      "garminCourseName": "Troon North Golf Club ~ Monument",
+      "roundId": null,
+      "status": "proposed",
+      "basis": null,
+      "candidates": [],
+      "note": "no Grint round matches — a Garmin-only round is legitimate"
     }
   ]
 }
