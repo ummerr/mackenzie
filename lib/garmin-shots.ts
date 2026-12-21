@@ -320,6 +320,17 @@ export function courseClubDistances(
   rounds: GarminRound[],
   minShots: number = GARMIN_THRESHOLDS.minShotsPerClub,
 ): { club: string; shots: number; medianYd: number }[] {
+  return courseClubSpreads(rounds, minShots).map(({ club, shots, medianYd }) => ({ club, shots, medianYd }));
+}
+
+/** `courseClubDistances` with the middle half beside the median — the same
+ *  swings by the same rule, so the front page's ladder and the bag page's
+ *  comparison can never disagree about a club. Quartiles are linearly
+ *  interpolated. */
+export function courseClubSpreads(
+  rounds: GarminRound[],
+  minShots: number = GARMIN_THRESHOLDS.minShotsPerClub,
+): { club: string; shots: number; medianYd: number; p25Yd: number; p75Yd: number }[] {
   const byClub = new Map<string, number[]>();
   for (const s of allShots(rounds)) {
     if (s.club === null || s.yards === null) continue;
@@ -332,9 +343,22 @@ export function courseClubDistances(
     const mid = Math.floor(sorted.length / 2);
     return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
   };
+  const quantile = (xs: number[], p: number): number => {
+    const sorted = [...xs].sort((a, b) => a - b);
+    const i = (sorted.length - 1) * p;
+    const lo = Math.floor(i);
+    const hi = Math.min(lo + 1, sorted.length - 1);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (i - lo);
+  };
   return [...byClub.entries()]
     .filter(([, xs]) => xs.length >= minShots)
-    .map(([club, xs]) => ({ club, shots: xs.length, medianYd: median(xs) }))
+    .map(([club, xs]) => ({
+      club,
+      shots: xs.length,
+      medianYd: median(xs),
+      p25Yd: quantile(xs, 0.25),
+      p75Yd: quantile(xs, 0.75),
+    }))
     .sort((a, b) => b.medianYd - a.medianYd);
 }
 

@@ -6,7 +6,8 @@ import {
   tripPhotos,
   tripStops,
 } from "@/lib/california100";
-import { short } from "@/lib/clubs";
+import { BAG_ORDER, short } from "@/lib/clubs";
+import { courseClubSpreads, shotRounds } from "@/lib/garmin-shots";
 import {
   loadCalifornia100,
   loadCalifornia100Geo,
@@ -50,9 +51,23 @@ export default function Home() {
   const week = d.goals.latest;
 
   const drawn = d.profiles.filter((p) => !p.suppressed && p.medianDistanceYd !== null);
-  const chipColors = new Map(
-    [...drawn].reverse().map((p, i) => [p.club, clubColor(i, drawn.length)]),
+  /* The ladder: where each club's full swings stopped on the course, by the
+   * watch — it refreshes with every captured round, and it knows the clubs
+   * the monitor never measured (driver, hybrid, long irons). The range carry
+   * rides beneath as the second number. A club the watch has under ten
+   * swings for falls back to its range number, labelled. */
+  const watchRounds = d.garminShots ? shotRounds(d.garminShots) : [];
+  const onCourse = new Map(courseClubSpreads(watchRounds).map((c) => [c.club, c]));
+  const rangeBy = new Map(drawn.map((p) => [p.club, p]));
+  const ladder = BAG_ORDER.filter((c) => onCourse.has(c) || rangeBy.has(c)).map((club) => ({
+    club,
+    course: onCourse.get(club) ?? null,
+    range: rangeBy.get(club) ?? null,
+  }));
+  const ladderColors = new Map(
+    [...ladder].reverse().map((l, i) => [l.club, clubColor(i, ladder.length)]),
   );
+  const watchThrough = watchRounds.map((r) => r.date).sort().pop() ?? null;
   const carrySpan =
     drawn.length >= 2
       ? `${Math.round(drawn[drawn.length - 1].medianDistanceYd!)}–${Math.round(drawn[0].medianDistanceYd!)}`
@@ -383,33 +398,43 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-px border bg-paper-2 rule sm:grid-cols-4">
-            {drawn.map((p) => {
-              const med = Math.round(p.medianDistanceYd!);
+          <p className="mt-2 max-w-2xl font-mono text-[11px] leading-5 text-ink-3">
+            {onCourse.size > 0
+              ? `On the course, by the watch: where full swings stopped · ${watchRounds.length} rounds through ${watchThrough} · range carry beneath`
+              : "Range carry, at the monitor"}
+          </p>
+
+          <div className="mt-4 grid grid-cols-2 gap-px border bg-paper-2 rule sm:grid-cols-4">
+            {ladder.map(({ club, course, range }) => {
+              const rangeMed = range ? Math.round(range.medianDistanceYd!) : null;
+              const big = course ? Math.round(course.medianYd) : rangeMed!;
               return (
                 <Link
-                  key={p.club}
-                  href={`/bag?yd=${med}`}
+                  key={club}
+                  href={`/bag?yd=${big}`}
                   className="group bg-paper-1 p-3.5 transition-colors hover:bg-paper-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[12px] font-semibold text-ink-0">
-                      {short(p.club)}
+                      {short(club)}
                     </span>
                     <span
                       aria-hidden
                       className="inline-block h-2.5 w-2.5"
-                      style={{ background: chipColors.get(p.club) ?? "var(--ink-3)" }}
+                      style={{ background: ladderColors.get(club) ?? "var(--ink-3)" }}
                     />
                   </div>
                   <div className="mt-2 font-serif text-[34px] leading-none tabular-nums text-ink-0 group-hover:text-accent-ink">
-                    {med}
+                    {big}
                     <span className="ml-0.5 font-mono text-[11px] text-ink-3">yd</span>
                   </div>
-                  <div className="mt-1.5 font-mono text-[10px] tabular-nums text-ink-3">
-                    {p.distanceP25Yd !== null && p.distanceP75Yd !== null
-                      ? `${Math.round(p.distanceP25Yd)}–${Math.round(p.distanceP75Yd)} yd`
-                      : `${p.active} shots`}
+                  <div className="mt-1.5 font-mono text-[10px] tabular-nums text-ink-2">
+                    {course
+                      ? `${Math.round(course.p25Yd)}–${Math.round(course.p75Yd)} · ${course.shots} swings`
+                      : "range carry · under 10 on course"}
+                  </div>
+                  <div className="mt-0.5 font-mono text-[10px] tabular-nums text-ink-3">
+                    {course ? (rangeMed !== null ? `range ${rangeMed} carry` : "no range number") : " "}
                   </div>
                 </Link>
               );
@@ -427,7 +452,7 @@ export default function Home() {
                     ? `Inverted gapping (${Math.abs(worstGap.gapYd ?? 0).toFixed(1)} yd shorter)`
                     : `${Math.abs(worstGap.gapYd ?? 0).toFixed(1)} yd carry gap`}
                 </strong>{" "}
-                between {worstGap.longer} and {worstGap.shorter}.
+                between {worstGap.longer} and {worstGap.shorter}, at the monitor.
               </div>
               <Link href="/bag" className="stamp text-accent-ink hover:underline">
                 Inspect gaps →

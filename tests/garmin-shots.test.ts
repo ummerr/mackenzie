@@ -3,6 +3,7 @@ import {
   asOfGarmin,
   buildGarminShots,
   courseClubDistances,
+  courseClubSpreads,
   fairwayOutcomes,
   GARMIN_THRESHOLDS,
   lieSplit,
@@ -198,6 +199,17 @@ describe("lieSplit", () => {
       { lie: "Rough", shots: 1 },
       { lie: "Unknown", shots: 1 },
     ]);
+  });
+});
+
+describe("courseClubSpreads", () => {
+  it("adds the middle half to the same swings courseClubDistances medians", () => {
+    const seven = Array.from({ length: 11 }, (_, i) => shot({ club: "7 Iron", yards: 130 + i * 2 }));
+    const rounds = [round({}, [...seven, shot({ club: "7 Iron", shotType: "RECOVERY", yards: 60 })])];
+    expect(courseClubSpreads(rounds)).toEqual([
+      { club: "7 Iron", shots: 11, medianYd: 140, p25Yd: 135, p75Yd: 145 },
+    ]);
+    expect(courseClubDistances(rounds)).toEqual([{ club: "7 Iron", shots: 11, medianYd: 140 }]);
   });
 });
 
