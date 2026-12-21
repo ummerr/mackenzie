@@ -32,8 +32,9 @@ export default function TripsPage() {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <SectionBar
         tabs={[
+          { href: "/trips", label: "US & Canada" },
+          { href: "/california/trips", label: `California (${list.trips.length})`, active: true },
           { href: "/california", label: "CA Public 100" },
-          { href: "/california/trips", label: `Weekend Trips (${list.trips.length})`, active: true },
           {
             href: "/courses",
             label: `Played Map${history ? ` (${history.facilities})` : ""}`,

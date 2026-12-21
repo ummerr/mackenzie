@@ -1,0 +1,1861 @@
+{
+  "_README": [
+    "Open-licensed Wikimedia Commons hero photographs for the 49-state national golf trips.",
+    "Every file lives in public/trips/photos/ at ~1100px width with full author, license,",
+    "and Commons page attribution. Only CC0, Public Domain, CC BY, and CC BY-SA are allowed."
+  ],
+  "licenses": {
+    "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "Public domain": null,
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "photos": [
+    {
+      "file": "ab-banff-kananaskis-rockies.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-banff-kananaskis-rockies"
+      },
+      "role": "hero",
+      "caption": "Stewart Creek Golf & Country Club, Alberta",
+      "width": 1100,
+      "height": 729,
+      "source": {
+        "title": "File:Canada - Alberta, Banff Golf Course - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Canada_-_Alberta,_Banff_Golf_Course_-_panoramio.jpg",
+        "author": "randreu",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ab-jasper-edmonton.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-jasper-edmonton"
+      },
+      "role": "hero",
+      "caption": "Jasper Alberta landscape · Alberta",
+      "width": 1100,
+      "height": 734,
+      "source": {
+        "title": "File:Sunrise at Maligne lake 2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Maligne_lake_2.jpg",
+        "author": "Sergey Pesterev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2017-09-26",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "anchorage-midnight-sun.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "anchorage-midnight-sun"
+      },
+      "role": "hero",
+      "caption": "Chugach Mountains Anchorage Alaska · Alaska",
+      "width": 1100,
+      "height": 732,
+      "source": {
+        "title": "File:Chugach mountains over Anchorage rooftops.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chugach_mountains_over_Anchorage_rooftops.jpg",
+        "author": "Wonderlane",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2013-01-20",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ann-arbor-mackenzie-heartland.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ann-arbor-mackenzie-heartland"
+      },
+      "role": "hero",
+      "caption": "University of Michigan Golf Course, Michigan",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:University of Michigan August 2013 256 (Golf Course).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:University_of_Michigan_August_2013_256_(Golf_Course).jpg",
+        "author": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2013-08-16",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "asheville-blue-ridge-mountains.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "asheville-blue-ridge-mountains"
+      },
+      "role": "hero",
+      "caption": "Blue Ridge Parkway Asheville · North Carolina",
+      "width": 1100,
+      "height": 738,
+      "source": {
+        "title": "File:Blue Ridge Parkway - schematic.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_Parkway_-_schematic.jpg",
+        "author": "Lia M. Dikigoropoulou",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "atlantic-city-jersey-shore.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "atlantic-city-jersey-shore"
+      },
+      "role": "hero",
+      "caption": "Absecon Lighthouse Atlantic City · New Jersey",
+      "width": 1100,
+      "height": 699,
+      "source": {
+        "title": "File:Atlantic City - Absecon Light - 20170528052109.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Atlantic_City_-_Absecon_Light_-_20170528052109.jpg",
+        "author": "RandyMower",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "austin-hill-country.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "austin-hill-country"
+      },
+      "role": "hero",
+      "caption": "Texas Hill Country Austin · Texas",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Courtyard Spring Wildflower Center Austin Texas 2024.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Courtyard_Spring_Wildflower_Center_Austin_Texas_2024.jpg",
+        "author": "Larry D. Moore",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "badlands-prairie-links.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "badlands-prairie-links"
+      },
+      "role": "hero",
+      "caption": "Medora, North Dakota",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:J Clark Salyer National Wildlife Refuge North Dakota (53248768050).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:J_Clark_Salyer_National_Wildlife_Refuge_North_Dakota_(53248768050).jpg",
+        "author": "USFWS Mountain Prairie",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bandon-dunes-pilgrimage.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bandon-dunes-pilgrimage"
+      },
+      "role": "hero",
+      "caption": "Bandon, Oregon",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Bandon Dunes Resort-2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-2.jpg",
+        "author": "Visitor7",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2013-08-11",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bc-kootenay-rockies.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-kootenay-rockies"
+      },
+      "role": "hero",
+      "caption": "Columbia Valley British Columbia · British Columbia",
+      "width": 1100,
+      "height": 619,
+      "source": {
+        "title": "File:Valley of the Ten Peaks'.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Valley_of_the_Ten_Peaks%27.jpg",
+        "author": "Khoshhat",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2021-07-10",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bc-okanagan-kelowna.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-okanagan-kelowna"
+      },
+      "role": "hero",
+      "caption": "Okanagan Lake Kelowna",
+      "width": 1100,
+      "height": 824,
+      "source": {
+        "title": "File:Kelowna Vineyard overlooking Okanagan Lake.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kelowna_Vineyard_overlooking_Okanagan_Lake.jpg",
+        "author": "Kelowna09",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bc-whistler-sea-to-sky.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-whistler-sea-to-sky"
+      },
+      "role": "hero",
+      "caption": "Green Lake Whistler British · British Columbia",
+      "width": 1100,
+      "height": 680,
+      "source": {
+        "title": "File:Green Lake, Whistler.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Green_Lake,_Whistler.jpg",
+        "author": "Matthiasmullie",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2016-05-30",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bend-high-desert.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bend-high-desert"
+      },
+      "role": "hero",
+      "caption": "Three Sisters mountains Bend · Oregon",
+      "width": 1100,
+      "height": 628,
+      "source": {
+        "title": "File:Mt. Bachelor, Oregon, early morning - Flickr - Bonnie Moreland (free images).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mt._Bachelor,_Oregon,_early_morning_-_Flickr_-_Bonnie_Moreland_(free_images).jpg",
+        "author": "Bonnie Moreland from Oregon, United States",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "berkshires-pioneer-valley.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "berkshires-pioneer-valley"
+      },
+      "role": "hero",
+      "caption": "Williamstown, Massachusetts",
+      "width": 1100,
+      "height": 738,
+      "source": {
+        "title": "File:Moon scenics over monument mountain.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Moon_scenics_over_monument_mountain.jpg",
+        "author": "Stolz Gary M, U.S. Fish and Wildlife Service",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "big-island-kohala-coast.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "big-island-kohala-coast"
+      },
+      "role": "hero",
+      "caption": "Kamuela, Hawaii",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Kohala Mountains, State Route 19, near Kawaihae, Hawaii.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kohala_Mountains,_State_Route_19,_near_Kawaihae,_Hawaii.jpg",
+        "author": "Ken Lund from Las Vegas, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2010-04-15",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "black-hills-rapid-city.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "black-hills-rapid-city"
+      },
+      "role": "hero",
+      "caption": "Rapid City, South Dakota",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Rapid Creek (South Dakota).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Rapid_Creek_(South_Dakota).JPG",
+        "author": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2017-05-01",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "blue-ridge-virginia-highlands.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "blue-ridge-virginia-highlands"
+      },
+      "role": "hero",
+      "caption": "Shenandoah Valley Virginia · Virginia",
+      "width": 1100,
+      "height": 736,
+      "source": {
+        "title": "File:Shenandoah Valley.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Shenandoah_Valley.jpg",
+        "author": "Karen Nutini",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2004-11-01",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bourbon-country-ky.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bourbon-country-ky"
+      },
+      "role": "hero",
+      "caption": "Kentucky Horse Park",
+      "width": 1100,
+      "height": 784,
+      "source": {
+        "title": "File:Kentucky Horse Park - Black Arabian.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kentucky_Horse_Park_-_Black_Arabian.jpg",
+        "author": "Jean",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "central-iowa-des-moines.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-iowa-des-moines"
+      },
+      "role": "hero",
+      "caption": "Des Moines River Iowa · Iowa",
+      "width": 1100,
+      "height": 687,
+      "source": {
+        "title": "File:Des Moines River looking downstream from the St Francisville Bridge between Iowa and Missouri, 2020-10-26 (3830).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Des_Moines_River_looking_downstream_from_the_St_Francisville_Bridge_between_Iowa_and_Missouri,_2020-10-26_(3830).jpg",
+        "author": "Tim Kiser",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "central-ohio-public-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-ohio-public-classics"
+      },
+      "role": "hero",
+      "caption": "Hocking Hills Ohio · Ohio",
+      "width": 1100,
+      "height": 680,
+      "source": {
+        "title": "File:Rock house, Hocking Hills, Ohio (15747705803).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Rock_house,_Hocking_Hills,_Ohio_(15747705803).jpg",
+        "author": "See1,Do1,Teach1",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2015-01-25",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "central-washington-gamble-sands.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-washington-gamble-sands"
+      },
+      "role": "hero",
+      "caption": "Columbia River Gorge Washington · Washington",
+      "width": 1100,
+      "height": 521,
+      "source": {
+        "title": "File:Columbia River Gorge from the Vista House.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_from_the_Vista_House.jpg",
+        "author": "A Stray Echo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2019-08-06",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "chattanooga-cumberland-plateau.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "chattanooga-cumberland-plateau"
+      },
+      "role": "hero",
+      "caption": "Tennessee River Gorge Chattanooga · Tennessee",
+      "width": 1100,
+      "height": 863,
+      "source": {
+        "title": "File:Tennessee River Gorge Trust.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tennessee_River_Gorge_Trust.jpg",
+        "author": "Dclemens1971",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2026-03-21",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "chicagoland-public-gems.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "chicagoland-public-gems"
+      },
+      "role": "hero",
+      "caption": "Chicago Lakefront skyline Lake · Illinois",
+      "width": 1100,
+      "height": 538,
+      "source": {
+        "title": "File:Chicago Lakefront 2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chicago_Lakefront_2.jpg",
+        "author": "Daniel Schwen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2008-08-15",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "coeur-dalene-north-idaho.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "coeur-dalene-north-idaho"
+      },
+      "role": "hero",
+      "caption": "Coeur d'Alene, Idaho",
+      "width": 1100,
+      "height": 645,
+      "source": {
+        "title": "File:Coeur d'Alene National Forest 99-6304 (5880734739).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Coeur_d%27Alene_National_Forest_99-6304_(5880734739).jpg",
+        "author": "Forest Service Northern Region from Missoula, MT, USA",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2011-06-28",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "colorado-front-range.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "colorado-front-range"
+      },
+      "role": "hero",
+      "caption": "Garden of the Gods · Colorado",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:2025-01-01 Garden of the Gods - Coyotes, Deer - 009.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2025-01-01_Garden_of_the_Gods_-_Coyotes,_Deer_-_009.jpg",
+        "author": "mark byzewski",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "delaware-beaches.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "delaware-beaches"
+      },
+      "role": "hero",
+      "caption": "Cape Henlopen State Park",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Cape Henlopen State Park driftwood.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Cape_Henlopen_State_Park_driftwood.JPG",
+        "author": "Kit Conn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "flathead-valley-glacier.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "flathead-valley-glacier"
+      },
+      "role": "hero",
+      "caption": "Glacier National Park Montana",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Hoary Marmot in Glacier National Park.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hoary_Marmot_in_Glacier_National_Park.jpg",
+        "author": "Trougnouf",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "flint-hills-kansas-city.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "flint-hills-kansas-city"
+      },
+      "role": "hero",
+      "caption": "Manhattan Kansas landscape · Kansas",
+      "width": 1100,
+      "height": 762,
+      "source": {
+        "title": "File:Spring Shower (Western Kansas Landscape) MET DT328615.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Spring_Shower_(Western_Kansas_Landscape)_MET_DT328615.jpg",
+        "author": "John Steuart Curry",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "french-lick-southern-indiana.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "french-lick-southern-indiana"
+      },
+      "role": "hero",
+      "caption": "West Baden Springs Hotel · Indiana",
+      "width": 1100,
+      "height": 619,
+      "source": {
+        "title": "File:West Baden Springs Hotel at dawn.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:West_Baden_Springs_Hotel_at_dawn.jpg",
+        "author": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "greenbrier-mountain-state.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "greenbrier-mountain-state"
+      },
+      "role": "hero",
+      "caption": "White Sulphur Springs, West Virginia",
+      "width": 1100,
+      "height": 817,
+      "source": {
+        "title": "File:THE GREENBRIER - WHITE SULPHUR SPRINGS, WV copy.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:THE_GREENBRIER_-_WHITE_SULPHUR_SPRINGS,_WV_copy.jpg",
+        "author": "HARRY W. McCORMACK (TEABERRYEAGLE)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2006-03-17",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "hilton-head-lowcountry.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "hilton-head-lowcountry"
+      },
+      "role": "hero",
+      "caption": "Harbour Town Lighthouse Hilton · South Carolina",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Hilton Head Harbor (3926567515).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hilton_Head_Harbor_(3926567515).jpg",
+        "author": "fw_gadget",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2009-08-08",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "hot-springs-ozarks.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "hot-springs-ozarks"
+      },
+      "role": "hero",
+      "caption": "El Dorado, Arkansas",
+      "width": 1100,
+      "height": 619,
+      "source": {
+        "title": "File:Ozark Bathhouse Hot Springs NP 2023.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ozark_Bathhouse_Hot_Springs_NP_2023.jpg",
+        "author": "Larry D. Moore",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "iron-range-northwoods.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "iron-range-northwoods"
+      },
+      "role": "hero",
+      "caption": "Superior National Forest Minnesota · Minnesota",
+      "width": 1100,
+      "height": 728,
+      "source": {
+        "title": "File:Autumn Lake - Superior National Forest, Minnesota (37402317652).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Autumn_Lake_-_Superior_National_Forest,_Minnesota_(37402317652).jpg",
+        "author": "Tony Webster from Minneapolis, Minnesota, United States",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2017-09-29",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "jackson-hole-tetons.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "jackson-hole-tetons"
+      },
+      "role": "hero",
+      "caption": "Jackson, Wyoming",
+      "width": 1100,
+      "height": 619,
+      "source": {
+        "title": "File:Landscape of Jackson Hole, October 2010.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Jackson_Hole,_October_2010.jpg",
+        "author": "Larry Johnson",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2010-10-04",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "jacksonville-ponte-vedra.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "jacksonville-ponte-vedra"
+      },
+      "role": "hero",
+      "caption": "Florida state park landscape · Florida",
+      "width": 1100,
+      "height": 731,
+      "source": {
+        "title": "File:Gaspirilla National Park-4840.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gaspirilla_National_Park-4840.jpg",
+        "author": "Mr. Johnson, often nefarious",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2011-05-05",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "kiawah-charleston-coast-flagship.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "kiawah-charleston-coast-flagship"
+      },
+      "role": "hero",
+      "caption": "Charleston, South Carolina",
+      "width": 1100,
+      "height": 839,
+      "source": {
+        "title": "File:Scenic view through Spanish moss covered trees in a wetland area of coastal south carolina.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Scenic_view_through_Spanish_moss_covered_trees_in_a_wetland_area_of_coastal_south_carolina.jpg",
+        "author": "Gentry George, U.S. Fish and Wildlife Service",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "kohler-erin-hills.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "kohler-erin-hills"
+      },
+      "role": "hero",
+      "caption": "Haven, Wisconsin",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:WhistlingStraits11Fairway.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:WhistlingStraits11Fairway.JPG",
+        "author": "User:KevinTR",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "lake-oconee-atlanta-public.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lake-oconee-atlanta-public"
+      },
+      "role": "hero",
+      "caption": "Georgia state park landscape · Georgia",
+      "width": 1100,
+      "height": 747,
+      "source": {
+        "title": "File:Old Georgia State Capitol.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Old_Georgia_State_Capitol.jpg",
+        "author": "L. D. Andrew, photographer",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1937-01-03",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "lake-tahoe-south-shore.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lake-tahoe-south-shore"
+      },
+      "role": "hero",
+      "caption": "Emerald Bay Lake Tahoe · Nevada",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Emerald Bay, Lake Tahoe, California. 2015.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Emerald_Bay,_Lake_Tahoe,_California._2015.jpg",
+        "author": "Eric Philbin",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2015-07-04",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "lancaster-eastern-pa.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lancaster-eastern-pa"
+      },
+      "role": "hero",
+      "caption": "Susquehanna River Valley Pennsylvania",
+      "width": 1100,
+      "height": 809,
+      "source": {
+        "title": "File:West Branch Susquehanna River, east from Hyner View.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:West_Branch_Susquehanna_River,_east_from_Hyner_View.JPG",
+        "author": "Ruhrfisch",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "las-vegas-desert-drama.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "las-vegas-desert-drama"
+      },
+      "role": "hero",
+      "caption": "Las Vegas Paiute Golf Resort (Wolf), Nevada",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Wolf Course, Las Vegas Paiute Golf Resort, Las Vegas, Nevada (2575158219).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Wolf_Course,_Las_Vegas_Paiute_Golf_Resort,_Las_Vegas,_Nevada_(2575158219).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2008-06-12",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "laurel-highlands-western-pa.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "laurel-highlands-western-pa"
+      },
+      "role": "hero",
+      "caption": "Farmington, Pennsylvania",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Mystic Rock First Tee (14306979848).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mystic_Rock_First_Tee_(14306979848).jpg",
+        "author": "daveynin from United States",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2014-06-19",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "long-island-public-legends.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "long-island-public-legends"
+      },
+      "role": "hero",
+      "caption": "Bethpage State Park — Black Course, New York",
+      "width": 1100,
+      "height": 740,
+      "source": {
+        "title": "File:Bethpage-golf1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bethpage-golf1.jpg",
+        "author": "Americasroof",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "maine-mountains-lakes.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "maine-mountains-lakes"
+      },
+      "role": "hero",
+      "caption": "Belgrade Lakes, Maine",
+      "width": 1100,
+      "height": 711,
+      "source": {
+        "title": "File:Rangeley Lake and Bald Mountain, Rangely, Maine (77028).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Rangeley_Lake_and_Bald_Mountain,_Rangely,_Maine_(77028).jpg",
+        "author": "Tichnor Brothers, Publisher",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "maui-kapalua-wailea.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "maui-kapalua-wailea"
+      },
+      "role": "hero",
+      "caption": "Kapalua Bay Maui · Hawaii",
+      "width": 1100,
+      "height": 807,
+      "source": {
+        "title": "File:Kapalua Bucht auf Maui.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kapalua_Bucht_auf_Maui.jpg",
+        "author": "Hakilon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2013-04-17",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "mb-riding-mountain-winnipeg.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "mb-riding-mountain-winnipeg"
+      },
+      "role": "hero",
+      "caption": "Clear Lake Manitoba",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Clear Lake Riding Mountain National Park Manitoba Canada (3).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Clear_Lake_Riding_Mountain_National_Park_Manitoba_Canada_(3).JPG",
+        "author": "Shahnoor Habib Munmun",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "mississippi-gulf-coast.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "mississippi-gulf-coast"
+      },
+      "role": "hero",
+      "caption": "Biloxi Lighthouse Mississippi",
+      "width": 1100,
+      "height": 854,
+      "source": {
+        "title": "File:Detroit Photographic Company (0473) - Biloxi MS Lighthouse.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Detroit_Photographic_Company_(0473)_-_Biloxi_MS_Lighthouse.jpg",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "myrtle-beach-pawleys-island-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "myrtle-beach-pawleys-island-classics"
+      },
+      "role": "hero",
+      "caption": "Brookgreen Gardens South Carolina · South Carolina",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Statue in Brookgreen Gardens at Night 5.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Statue_in_Brookgreen_Gardens_at_Night_5.jpg",
+        "author": "DiscoA340",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2022-12-31",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "nb-st-andrews-fundy.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nb-st-andrews-fundy"
+      },
+      "role": "hero",
+      "caption": "Bay of Fundy New · New Brunswick",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Bay of Fundy, New Brunswick, Canada (8169791550).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy,_New_Brunswick,_Canada_(8169791550).jpg",
+        "author": "cjuneau",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2012-10-07",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "nebraska-sandhills-public.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nebraska-sandhills-public"
+      },
+      "role": "hero",
+      "caption": "Nebraska state park landscape · Nebraska",
+      "width": 1100,
+      "height": 738,
+      "source": {
+        "title": "File:Indian Cave State Park.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Indian_Cave_State_Park.jpg",
+        "author": "DickClarkMises",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2011-04-02",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "new-orleans-bayou-oaks.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "new-orleans-bayou-oaks"
+      },
+      "role": "hero",
+      "caption": "Louisiana state park landscape · Louisiana",
+      "width": 1100,
+      "height": 550,
+      "source": {
+        "title": "File:Lake Fausse Pointe State Park with bald cypress (Taxodium distichum), Saint Martin Parish, Louisiana, USA (18 June 2010).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Fausse_Pointe_State_Park_with_bald_cypress_(Taxodium_distichum),_Saint_Martin_Parish,_Louisiana,_USA_(18_June_2010).jpg",
+        "author": "William L. Farr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2010-06-18",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "newport-narragansett-bay.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "newport-narragansett-bay"
+      },
+      "role": "hero",
+      "caption": "Newport Cliff Walk Rhode · Rhode Island",
+      "width": 1100,
+      "height": 734,
+      "source": {
+        "title": "File:Sunset - Cliff Walk, Newport, Rhode Island, USA - 15 Agosto 2015.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_-_Cliff_Walk,_Newport,_Rhode_Island,_USA_-_15_Agosto_2015.jpg",
+        "author": "Giorgio Galeotti",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2015-08-15",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "nl-humber-valley-newfoundland.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nl-humber-valley-newfoundland"
+      },
+      "role": "hero",
+      "caption": "Gros Morne National Park · Newfoundland and Labrador",
+      "width": 1100,
+      "height": 550,
+      "source": {
+        "title": "File:Gros Morne and Old Crow - Gros Morne National Park, Newfoundland 2019-08-20 (02).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gros_Morne_and_Old_Crow_-_Gros_Morne_National_Park,_Newfoundland_2019-08-20_(02).jpg",
+        "author": "Ryan Hodnett",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2019-08-20",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "northern-michigan-dunes.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "northern-michigan-dunes"
+      },
+      "role": "hero",
+      "caption": "Arcadia, Michigan",
+      "width": 1100,
+      "height": 790,
+      "source": {
+        "title": "File:ArcadiaBluffs1011.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:ArcadiaBluffs1011.jpg",
+        "author": "Benscripps",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2005-10-15",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "northwest-illinois-mississippi-river.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "northwest-illinois-mississippi-river"
+      },
+      "role": "hero",
+      "caption": "Silvis, Illinois",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Mississippi River Lock and Dam number 15.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mississippi_River_Lock_and_Dam_number_15.jpg",
+        "author": "US Army Corps of Engineers, Carol Arney",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1990-09-01",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ns-cabot-cape-breton.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ns-cabot-cape-breton"
+      },
+      "role": "hero",
+      "caption": "Inverness Nova Scotia landscape · Nova Scotia",
+      "width": 1100,
+      "height": 730,
+      "source": {
+        "title": "File:IMGP4743 (5713429831).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:IMGP4743_(5713429831).jpg",
+        "author": "Inverness County C@P Network Society from Mabou, Nova Scotia, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ns-halifax-northumberland.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ns-halifax-northumberland"
+      },
+      "role": "hero",
+      "caption": "Northumberland Strait Nova Scotia · Nova Scotia",
+      "width": 1100,
+      "height": 729,
+      "source": {
+        "title": "File:Northumberland Ferry.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Northumberland_Ferry.jpg",
+        "author": "Samsmachado",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2015-08-19",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ocean-city-chesapeake.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ocean-city-chesapeake"
+      },
+      "role": "hero",
+      "caption": "Bulle Rock Golf Course · Maryland",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:2008 LPGA Championship - Natalie Gulbis (13).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2008_LPGA_Championship_-_Natalie_Gulbis_(13).jpg",
+        "author": "Keith Allison",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2008-06-02",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "on-caledon-niagara.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-caledon-niagara"
+      },
+      "role": "hero",
+      "caption": "Caledon Hills Ontario · Ontario",
+      "width": 1100,
+      "height": 736,
+      "source": {
+        "title": "File:Caledon morning (5068000860).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Caledon_morning_(5068000860).jpg",
+        "author": "Ken Mist from Brampton, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2010-10-10",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "on-georgian-bay-cobble-beach.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-georgian-bay-cobble-beach"
+      },
+      "role": "hero",
+      "caption": "Georgian Bay · Ontario",
+      "width": 1100,
+      "height": 692,
+      "source": {
+        "title": "File:Georgian Bay Twp.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Georgian_Bay_Twp.JPG",
+        "author": "P199",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "on-muskoka-canadian-shield.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-muskoka-canadian-shield"
+      },
+      "role": "hero",
+      "caption": "Muskoka Lakes Ontario",
+      "width": 1100,
+      "height": 754,
+      "source": {
+        "title": "File:3 Mile Lake.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:3_Mile_Lake.jpg",
+        "author": "Bbadgett",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "orlando-winter-park-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "orlando-winter-park-classics"
+      },
+      "role": "hero",
+      "caption": "Florida golf course palm",
+      "width": 1100,
+      "height": 622,
+      "source": {
+        "title": "File:Hole 5 Okeeheelee Park disc golf course - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hole_5_Okeeheelee_Park_disc_golf_course_-_panoramio.jpg",
+        "author": "28215",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ozarks-big-cedar-lodge.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ozarks-big-cedar-lodge"
+      },
+      "role": "hero",
+      "caption": "Missouri state park landscape · Missouri",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Gfp-missouri-cuivre-river-state-park-lake-landscape.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gfp-missouri-cuivre-river-state-park-lake-landscape.jpg",
+        "author": "Yinan Chen",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2013-05-15",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "pe-prince-edward-island.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "pe-prince-edward-island"
+      },
+      "role": "hero",
+      "caption": "Prince Edward Island National · Prince Edward Island",
+      "width": 1100,
+      "height": 736,
+      "source": {
+        "title": "File:Red Cliffs, Prince Edward Island National Park (3639717975).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_Cliffs,_Prince_Edward_Island_National_Park_(3639717975).jpg",
+        "author": "CP Hoffman from Washington, DC, United States",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2009-05-28",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "petoskey-bay-harbor.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "petoskey-bay-harbor"
+      },
+      "role": "hero",
+      "caption": "Bay Harbor Michigan · Michigan",
+      "width": 1100,
+      "height": 713,
+      "source": {
+        "title": "File:TS State of Michigan on Grand Traverse Bay.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:TS_State_of_Michigan_on_Grand_Traverse_Bay.jpg",
+        "author": "JudyDruskovich",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2014-08-21",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "phoenix-value-tour-stops.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "phoenix-value-tour-stops"
+      },
+      "role": "hero",
+      "caption": "Papago Park Phoenix Arizona · Arizona",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Papago Park, Phoenix, Arizona, USA - 2024 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Papago_Park,_Phoenix,_Arizona,_USA_-_2024_1.jpg",
+        "author": "dconvertini",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "pinehurst-sandhills-flagship.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "pinehurst-sandhills-flagship"
+      },
+      "role": "hero",
+      "caption": "Longleaf pine forest",
+      "width": 1100,
+      "height": 619,
+      "source": {
+        "title": "File:Longleaf Pine on Palustris Experimental Forest in Kisatchie National Forest, Louisiana, October 2023 - 02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Longleaf_Pine_on_Palustris_Experimental_Forest_in_Kisatchie_National_Forest,_Louisiana,_October_2023_-_02.jpg",
+        "author": "Forest Service Photography",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "plymouth-cape-cod.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "plymouth-cape-cod"
+      },
+      "role": "hero",
+      "caption": "Cape Cod National Seashore · Massachusetts",
+      "width": 1100,
+      "height": 742,
+      "source": {
+        "title": "File:Cape cod national seashore wellfleet Massachusetts.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cape_cod_national_seashore_wellfleet_Massachusetts.jpg",
+        "author": "Tiner Ralph, U.S. Fish and Wildlife Service",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "portland-public-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "portland-public-classics"
+      },
+      "role": "hero",
+      "caption": "North Plains, Oregon",
+      "width": 1100,
+      "height": 508,
+      "source": {
+        "title": "File:Pumpkin Ridge Ghost Creek - Oregon.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_Ridge_Ghost_Creek_-_Oregon.jpg",
+        "author": "M.O. Stevens",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2016-01-10",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "puget-sound-chambers-bay.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "puget-sound-chambers-bay"
+      },
+      "role": "hero",
+      "caption": "University Place, Washington",
+      "width": 1100,
+      "height": 731,
+      "source": {
+        "title": "File:Sunset Over Puget Sound- Chambers Bay, Tacoma.WA (EXPLORED) - Flickr - Jitabebe.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_Over_Puget_Sound-_Chambers_Bay,_Tacoma.WA_(EXPLORED)_-_Flickr_-_Jitabebe.jpg",
+        "author": "Rachel Samanyi from Seattle.WA, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "qc-charlevoix-quebec-city.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "qc-charlevoix-quebec-city"
+      },
+      "role": "hero",
+      "caption": "Fairmont Le Manoir Richelieu · Quebec",
+      "width": 1100,
+      "height": 697,
+      "source": {
+        "title": "File:Fairmont Le Manoir Richelieu -3.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Le_Manoir_Richelieu_-3.jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2006-06-04",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "qc-mont-tremblant-laurentians.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "qc-mont-tremblant-laurentians"
+      },
+      "role": "hero",
+      "caption": "Mont Tremblant Quebec",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Mont-Tremblant, Quebec 01123.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mont-Tremblant,_Quebec_01123.jpg",
+        "author": "Wikimedia Commons contributor",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "rocky-mountain-altitude-vail.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "rocky-mountain-altitude-vail"
+      },
+      "role": "hero",
+      "caption": "Gore Range Colorado · Colorado",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Fremont Pass (Colorado).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fremont_Pass_(Colorado).jpg",
+        "author": "David Herrera from Albuquerque, NM, Bernalillo",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2009-05-11",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "rtj-birmingham-prattville.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "rtj-birmingham-prattville"
+      },
+      "role": "hero",
+      "caption": "Birmingham Alabama skyline",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Birmingham, Alabama Skyline.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Birmingham,_Alabama_Skyline.jpg",
+        "author": "Eric in SF",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "san-antonio-hill-country.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "san-antonio-hill-country"
+      },
+      "role": "hero",
+      "caption": "Texas Hill Country San · Texas",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Marriott san antonio resort.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Marriott_san_antonio_resort.jpg",
+        "author": "Larry D. Moore",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sand-valley-central-wisconsin.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sand-valley-central-wisconsin"
+      },
+      "role": "hero",
+      "caption": "Wisconsin River Dells landscape · Wisconsin",
+      "width": 1100,
+      "height": 685,
+      "source": {
+        "title": "File:Wisconsin River Dells Natural Art.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Wisconsin_River_Dells_Natural_Art.jpg",
+        "author": "Barbara Steiner Photography",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2021-08-27",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "santa-fe-albuquerque-high-desert.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "santa-fe-albuquerque-high-desert"
+      },
+      "role": "hero",
+      "caption": "Santa Fe New Mexico mountains",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:Santa Fe Street Sangre de Cristo.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Santa_Fe_Street_Sangre_de_Cristo.JPG",
+        "author": "Asaavedra32",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "scottsdale-desert-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "scottsdale-desert-classics"
+      },
+      "role": "hero",
+      "caption": "We-Ko-Pa Golf Club (Saguaro), Arizona",
+      "width": 1100,
+      "height": 500,
+      "source": {
+        "title": "File:We-Ko-Pa Golf Club (Saguaro) no 15.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:We-Ko-Pa_Golf_Club_(Saguaro)_no_15.jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2015-04-06",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sea-island-golden-isles-flagship.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sea-island-golden-isles-flagship"
+      },
+      "role": "hero",
+      "caption": "Jekyll Island Driftwood Beach · Georgia",
+      "width": 1100,
+      "height": 734,
+      "source": {
+        "title": "File:21-06-001-beach.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:21-06-001-beach.jpg",
+        "author": "Dsdugan",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2021-05-14",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sedona-red-rocks.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sedona-red-rocks"
+      },
+      "role": "hero",
+      "caption": "Sedona Red Rocks Arizona · Arizona",
+      "width": 1100,
+      "height": 731,
+      "source": {
+        "title": "File:Sedona Red Rocks from I-17.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sedona_Red_Rocks_from_I-17.jpg",
+        "author": "Brady Smith; Coconino National Forest",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sk-saskatoon-prairie-boreal.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sk-saskatoon-prairie-boreal"
+      },
+      "role": "hero",
+      "caption": "Saskatoon river Saskatchewan",
+      "width": 1100,
+      "height": 822,
+      "source": {
+        "title": "File:South Saskatchewan River in Saskatoon -d.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:South_Saskatchewan_River_in_Saskatoon_-d.jpg",
+        "author": "Etsy Ketsy from Seattle, Washington",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "southeastern-connecticut.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "southeastern-connecticut"
+      },
+      "role": "hero",
+      "caption": "Long Island Sound Connecticut · Connecticut",
+      "width": 1100,
+      "height": 804,
+      "source": {
+        "title": "File:Sector Long Island Sound holds change of command ceremony 130628-G-AE983-194.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sector_Long_Island_Sound_holds_change_of_command_ceremony_130628-G-AE983-194.jpg",
+        "author": "Petty Officer 3rd Class Ali Flockerzi, U.S. Coast Guard",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "southern-pines-ross-classics.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "southern-pines-ross-classics"
+      },
+      "role": "hero",
+      "caption": "Mid Pines Inn & Golf Club, North Carolina",
+      "width": 1100,
+      "height": 703,
+      "source": {
+        "title": "File:T-27. Golfing in the land of the long leaf pine. (5756035554).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:T-27._Golfing_in_the_land_of_the_long_leaf_pine._(5756035554).jpg",
+        "author": "Boston Public Library",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2011-02-11",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "st-george-red-rock.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "st-george-red-rock"
+      },
+      "role": "hero",
+      "caption": "Hurricane, Utah",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:St. George, Utah (9179233751).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:St._George,_Utah_(9179233751).jpg",
+        "author": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "streamsong-central-florida-flagship.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "streamsong-central-florida-flagship"
+      },
+      "role": "hero",
+      "caption": "Streamsong Resort Florida · Florida",
+      "width": 1100,
+      "height": 660,
+      "source": {
+        "title": "File:Streamsong Resort Guest Room.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Streamsong_Resort_Guest_Room.jpg",
+        "author": "VisitCentralFL",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2013-12-21",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "tulsa-grand-lake.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "tulsa-grand-lake"
+      },
+      "role": "hero",
+      "caption": "Grand Lake O' the · Oklahoma",
+      "width": 1100,
+      "height": 825,
+      "source": {
+        "title": "File:Grand Lake in Oklahoma.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Grand_Lake_in_Oklahoma.jpg",
+        "author": "JDMcGreg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2012-08-01",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "upstate-central-ny.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "upstate-central-ny"
+      },
+      "role": "hero",
+      "caption": "Verona, New York",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:View of the other Adirondack High Peaks and the Keene Valley the Summit of Cascade mountain, New York (panoramio (1)).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_the_other_Adirondack_High_Peaks_and_the_Keene_Valley_the_Summit_of_Cascade_mountain,_New_York_(panoramio_(1)).jpg",
+        "author": "Good Free Photos",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "vermont-green-mountains.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "vermont-green-mountains"
+      },
+      "role": "hero",
+      "caption": "Green Mountains Vermont · Vermont",
+      "width": 1100,
+      "height": 731,
+      "source": {
+        "title": "File:Adams Brook (near East Dover, Green Mountains, Vermont, USA) 5 (49439054152).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Adams_Brook_(near_East_Dover,_Green_Mountains,_Vermont,_USA)_5_(49439054152).jpg",
+        "author": "James St. John",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2006-09-08",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "wasatch-park-city-mountain.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "wasatch-park-city-mountain"
+      },
+      "role": "hero",
+      "caption": "Midway, Utah",
+      "width": 1100,
+      "height": 733,
+      "source": {
+        "title": "File:First hole on the course (53613724762).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:First_hole_on_the_course_(53613724762).jpg",
+        "author": "BLMUtah",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "white-mountains-lakes.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "white-mountains-lakes"
+      },
+      "role": "hero",
+      "caption": "Bretton Woods, New Hampshire",
+      "width": 1100,
+      "height": 699,
+      "source": {
+        "title": "File:Lake of the clouds and Mt. Washington, White Mountains, N.H (62489).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_of_the_clouds_and_Mt._Washington,_White_Mountains,_N.H_(62489).jpg",
+        "author": "Tichnor Brothers, Publisher",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "williamsburg-tidewater.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "williamsburg-tidewater"
+      },
+      "role": "hero",
+      "caption": "Colonial Williamsburg Virginia · Virginia",
+      "width": 1100,
+      "height": 703,
+      "source": {
+        "title": "File:Colonial Williamsburg Tour Group 2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Colonial_Williamsburg_Tour_Group_2.jpg",
+        "author": "Smash the Iron Cage",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2015-03-28",
+        "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "wisconsin-classics-value.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "wisconsin-classics-value"
+      },
+      "role": "hero",
+      "caption": "Lake Mendota Madison Wisconsin · Wisconsin",
+      "width": 1100,
+      "height": 729,
+      "source": {
+        "title": "File:Boats anchored on Lake Mendota in Madison, Wisconsin (6351772294).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Boats_anchored_on_Lake_Mendota_in_Madison,_Wisconsin_(6351772294).jpg",
+        "author": "Richard Hurd from Green Bay, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2011-10-03",
+        "fetched": "2026-12-21"
+      }
+    }
+  ]
+}

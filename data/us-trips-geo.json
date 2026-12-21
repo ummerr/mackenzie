@@ -1,0 +1,3582 @@
+{
+  "_README": [
+    "One point per course in data/us-trips.json (by course slug) and per trip airport (by IATA",
+    "code), from scripts/geocode-us-trips.mjs. precision says what the point is: course_feature",
+    "(an OSM golf course), named_place (matched by name), city_centroid (town fallback),",
+    "aerodrome, or manual (hand-entered; never overwritten)."
+  ],
+  "points": {
+    "ab-fairmont-banff-springs": {
+      "lat": 51.174174,
+      "lon": -115.537753,
+      "precision": "course_feature",
+      "display": "Banff Springs Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fairmont Banff Springs Golf Course, Banff, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "ab-fairmont-jasper-park-lodge": {
+      "lat": 52.885797,
+      "lon": -118.053309,
+      "precision": "course_feature",
+      "display": "Fairmont Jasper Park Lodge Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fairmont Jasper Park Lodge Golf Club, Jasper, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "ab-kananaskis-mt-kidd": {
+      "lat": 50.902963,
+      "lon": -115.143648,
+      "precision": "course_feature",
+      "display": "Kananaskis Country Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kananaskis Country Golf Course Mt. Kidd, Kananaskis, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "ab-northern-bear": {
+      "lat": 53.377102,
+      "lon": -113.145383,
+      "precision": "course_feature",
+      "display": "Northern Bear Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Northern Bear Golf Course, Sherwood Park, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "ab-stewart-creek": {
+      "lat": 51.045963,
+      "lon": -115.313797,
+      "precision": "course_feature",
+      "display": "Stewart Creek Golf & Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Stewart Creek Golf & Country Club, Canmore, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "ab-wolf-creek-old": {
+      "lat": 52.676274,
+      "lon": -113.582097,
+      "precision": "course_feature",
+      "display": "Wolf Creek Golf Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wolf Creek Golf Resort Old Course, Ponoka, Alberta, Canada",
+      "checked": "2026-12-21"
+    },
+    "agave-highlands": {
+      "lat": 34.726784,
+      "lon": -111.963291,
+      "precision": "course_feature",
+      "display": "Agave Highlands",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Agave Highlands Golf Course, Cornville, Arizona",
+      "checked": "2026-12-21"
+    },
+    "algonquin-golf-course": {
+      "lat": 45.083028,
+      "lon": -67.07631,
+      "precision": "course_feature",
+      "display": "Algonquin Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Algonquin Golf Course, St. Andrews, New Brunswick, Canada",
+      "checked": "2026-12-21"
+    },
+    "amana-colonies-golf-club": {
+      "lat": 41.808637,
+      "lon": -91.904774,
+      "precision": "course_feature",
+      "display": "Amana Colonies Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Amana Colonies Golf Club, Amana, Iowa",
+      "checked": "2026-12-21"
+    },
+    "anchorage-golf-course": {
+      "lat": 61.1264951,
+      "lon": -149.8152215,
+      "precision": "course_feature",
+      "display": "Anchorage Golf Course, Anchorage, Alaska",
+      "osmId": "way/29357224",
+      "source": "photon-osm",
+      "query": "Anchorage Golf Course, Anchorage, Alaska",
+      "checked": "2026-12-21"
+    },
+    "arcadia-bluffs-bluffs": {
+      "lat": 44.456627,
+      "lon": -86.242532,
+      "precision": "course_feature",
+      "display": "Arcadia Bluffs Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Arcadia Bluffs (Bluffs Course), Arcadia, Michigan",
+      "checked": "2026-12-21"
+    },
+    "arthur-hills-at-the-highlands": {
+      "lat": 45.468261,
+      "lon": -84.936637,
+      "precision": "course_feature",
+      "display": "Boyne Golf at The Highlands",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Arthur Hills at The Highlands, Harbor Springs, Michigan",
+      "checked": "2026-12-21"
+    },
+    "aspen-lakes": {
+      "lat": 44.298328,
+      "lon": -121.485836,
+      "precision": "course_feature",
+      "display": "Aspen Lakes Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Aspen Lakes, Sisters, Oregon",
+      "checked": "2026-12-21"
+    },
+    "atlantic-city-cc": {
+      "lat": 39.370204,
+      "lon": -74.542536,
+      "precision": "course_feature",
+      "display": "Atlantic City Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Atlantic City Country Club, Northfield, New Jersey",
+      "checked": "2026-12-21"
+    },
+    "atlantic-dunes-sea-pines": {
+      "lat": 32.127992,
+      "lon": -80.789788,
+      "precision": "course_feature",
+      "display": "Atlantic Dunes by Davis Love III",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Atlantic Dunes by Davis Love III, Hilton Head Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "bandon-dunes": {
+      "lat": 43.187925,
+      "lon": -124.390182,
+      "precision": "course_feature",
+      "display": "Bandon Dunes Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bandon Dunes, Bandon, Oregon",
+      "checked": "2026-12-21"
+    },
+    "bay-harbor-links-quarry": {
+      "lat": 45.363543,
+      "lon": -85.058767,
+      "precision": "course_feature",
+      "display": "Bay Harbor Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bay Harbor Golf Club (Links/Quarry), Bay Harbor, Michigan",
+      "checked": "2026-12-21"
+    },
+    "bayou-oaks-south": {
+      "lat": 30.011976,
+      "lon": -90.088745,
+      "precision": "course_feature",
+      "display": "Bayou Oaks at City Park - North Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bayou Oaks at City Park South Course, New Orleans, Louisiana",
+      "checked": "2026-12-21"
+    },
+    "bayside-golf-club": {
+      "lat": 41.250904,
+      "lon": -101.883654,
+      "precision": "course_feature",
+      "display": "Bayside Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bayside Golf Club, Brule, Nebraska",
+      "checked": "2026-12-21"
+    },
+    "bayside-resort": {
+      "lat": 38.4657,
+      "lon": -75.1121,
+      "precision": "course_feature",
+      "display": "Bayside Resort Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bayside Resort Golf Club, Selbyville, Delaware",
+      "checked": "2026-12-21"
+    },
+    "baywood-greens": {
+      "lat": 38.63971,
+      "lon": -75.181443,
+      "precision": "course_feature",
+      "display": "Baywood Greens",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Baywood Greens, Long Neck, Delaware",
+      "checked": "2026-12-21"
+    },
+    "bc-big-sky": {
+      "lat": 50.30383,
+      "lon": -122.768076,
+      "precision": "course_feature",
+      "display": "Big Sky Golf and Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Big Sky Golf Club, Pemberton, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-copper-point-point": {
+      "lat": 50.505974,
+      "lon": -115.997022,
+      "precision": "course_feature",
+      "display": "Copper Point Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Copper Point Golf Club Point Course, Invermere, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-eagle-ranch": {
+      "lat": 50.529392,
+      "lon": -116.027077,
+      "precision": "course_feature",
+      "display": "Eagle Ranch Resort Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eagle Ranch Golf Course, Invermere, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-fairmont-chateau-whistler": {
+      "lat": 50.120649,
+      "lon": -122.943065,
+      "precision": "course_feature",
+      "display": "Fairmont Chateau Whistler Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fairmont Chateau Whistler Golf Club, Whistler, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-gallaghers-canyon": {
+      "lat": 49.841141,
+      "lon": -119.379764,
+      "precision": "course_feature",
+      "display": "Gallaghers Canyon Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Gallagher's Canyon Golf Club, Kelowna, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-greywolf": {
+      "lat": 50.4499,
+      "lon": -116.2515,
+      "precision": "course_feature",
+      "display": "Greywolf Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Greywolf Golf Course, Panorama, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-nicklaus-north": {
+      "lat": 50.142745,
+      "lon": -122.947849,
+      "precision": "course_feature",
+      "display": "Nicklaus North Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Nicklaus North Golf Course, Whistler, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-predator-ridge-ridge": {
+      "lat": 50.187478,
+      "lon": -119.378962,
+      "precision": "course_feature",
+      "display": "Predator Ridge LP",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Predator Ridge Ridge Course, Vernon, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bc-tower-ranch": {
+      "lat": 49.913407,
+      "lon": -119.337509,
+      "precision": "course_feature",
+      "display": "Tower Ranch Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Tower Ranch Golf Club, Kelowna, British Columbia, Canada",
+      "checked": "2026-12-21"
+    },
+    "bear-dance": {
+      "lat": 39.266151,
+      "lon": -104.910544,
+      "precision": "course_feature",
+      "display": "The Golf Club at Bear Dance",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Club at Bear Dance, Larkspur, Colorado",
+      "checked": "2026-12-21"
+    },
+    "bear-mountain-ranch": {
+      "lat": 47.83393,
+      "lon": -120.12395,
+      "precision": "course_feature",
+      "display": "Bear Mountain Ranch Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bear Mountain Ranch, Chelan, Washington",
+      "checked": "2026-12-21"
+    },
+    "bear-trace-harrison-bay": {
+      "lat": 35.197271,
+      "lon": -85.10844,
+      "precision": "course_feature",
+      "display": "Bear Trace at Harrison Bay",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bear Trace at Harrison Bay, Harrison, Tennessee",
+      "checked": "2026-12-21"
+    },
+    "bear-trap-dunes": {
+      "lat": 38.536015,
+      "lon": -75.104806,
+      "precision": "course_feature",
+      "display": "Bear Trap Dunes Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bear Trap Dunes Golf Club, Ocean View, Delaware",
+      "checked": "2026-12-21"
+    },
+    "belgrade-lakes": {
+      "lat": 44.51816,
+      "lon": -69.883489,
+      "precision": "course_feature",
+      "display": "Belgrade Lakes Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Belgrade Lakes Golf Club, Belgrade Lakes, Maine",
+      "checked": "2026-12-21"
+    },
+    "belvedere-golf-club": {
+      "lat": 45.290787,
+      "lon": -85.269,
+      "precision": "course_feature",
+      "display": "Belvedere Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Belvedere Golf Club, Charlevoix, Michigan",
+      "checked": "2026-12-21"
+    },
+    "bethpage-black": {
+      "lat": 40.74760049029127,
+      "lon": -73.45098857572816,
+      "precision": "seed",
+      "display": null,
+      "osmId": null,
+      "source": "geocache:bethpage-state-park-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "bethpage-red": {
+      "lat": 40.741697,
+      "lon": -73.458602,
+      "precision": "course_feature",
+      "display": "Bethpage State Park - Yellow Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bethpage State Park Red Course, Farmingdale, New York",
+      "checked": "2026-12-21"
+    },
+    "black-desert-resort": {
+      "lat": 37.16053,
+      "lon": -113.64598,
+      "precision": "course_feature",
+      "display": "Black Desert Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Black Desert Resort, Ivins, Utah",
+      "checked": "2026-12-21"
+    },
+    "black-mesa": {
+      "lat": 35.967013,
+      "lon": -106.061611,
+      "precision": "course_feature",
+      "display": "Black Mesa Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Black Mesa Golf Club, Española, New Mexico",
+      "checked": "2026-12-21"
+    },
+    "blackwolf-run-river": {
+      "lat": 43.726399,
+      "lon": -87.774771,
+      "precision": "course_feature",
+      "display": "Blackwolf Run Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Blackwolf Run (River Course), Kohler, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "blomidon-golf-club": {
+      "lat": 48.9413,
+      "lon": -57.9219,
+      "precision": "course_feature",
+      "display": "Blomidon Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Blomidon Golf Club, Corner Brook, Newfoundland and Labrador, Canada",
+      "checked": "2026-12-21"
+    },
+    "blue-top-ridge-at-riverside": {
+      "lat": 41.499688,
+      "lon": -91.528457,
+      "precision": "course_feature",
+      "display": "Blue Top Ridge at Riverside",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Blue Top Ridge at Riverside, Riverside, Iowa",
+      "checked": "2026-12-21"
+    },
+    "brackenridge-park": {
+      "lat": 29.449457,
+      "lon": -98.477052,
+      "precision": "course_feature",
+      "display": "Brackenridge Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Brackenridge Park Golf Course, San Antonio, Texas",
+      "checked": "2026-12-21"
+    },
+    "broad-run": {
+      "lat": 39.952176,
+      "lon": -75.707025,
+      "precision": "course_feature",
+      "display": "Broad Run Golfer's Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Broad Run Golfer's Club, West Chester, Pennsylvania",
+      "checked": "2026-12-21"
+    },
+    "broadmoor-east": {
+      "lat": 38.789528,
+      "lon": -104.849724,
+      "precision": "course_feature",
+      "display": "The Broadmoor Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Broadmoor Golf Club (East), Colorado Springs, Colorado",
+      "checked": "2026-12-21"
+    },
+    "brudenell-river-golf-course": {
+      "lat": 46.201171,
+      "lon": -62.588783,
+      "precision": "course_feature",
+      "display": "Brudenell River Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Brudenell River Golf Course, Cardigan, Prince Edward Island, Canada",
+      "checked": "2026-12-21"
+    },
+    "buffalo-ridge-springs": {
+      "lat": 36.576433,
+      "lon": -93.193571,
+      "precision": "course_feature",
+      "display": "Buffalo Ridge Springs Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Buffalo Ridge Springs, Hollister, Missouri",
+      "checked": "2026-12-21"
+    },
+    "bulle-rock": {
+      "lat": 39.538079,
+      "lon": -76.13111,
+      "precision": "course_feature",
+      "display": "Bulle Rock Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bulle Rock Golf Course, Havre de Grace, Maryland",
+      "checked": "2026-12-21"
+    },
+    "bully-pulpit-golf-course": {
+      "lat": 46.873343,
+      "lon": -103.53043,
+      "precision": "course_feature",
+      "display": "Bully Pulpit Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bully Pulpit Golf Course, Medora, North Dakota",
+      "checked": "2026-12-21"
+    },
+    "cabot-cliffs": {
+      "lat": 46.252602,
+      "lon": -61.283073,
+      "precision": "course_feature",
+      "display": "Cabot Links Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cabot Cliffs, Inverness, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "cabot-links": {
+      "lat": 46.252602,
+      "lon": -61.283073,
+      "precision": "course_feature",
+      "display": "Cabot Links Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cabot Links, Inverness, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "caledonia-golf-and-fish-club": {
+      "lat": 33.452724,
+      "lon": -79.155032,
+      "precision": "course_feature",
+      "display": "Caledonia Golf & Fish Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Caledonia Golf & Fish Club, Pawleys Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "cantigny-golf": {
+      "lat": 41.851182651612895,
+      "lon": -88.15412778387099,
+      "precision": "osm_polygon",
+      "display": "Wheaton, DuPage County, Illinois, 60187, United States",
+      "osmId": "relation/125492",
+      "source": "geocache:cantigny-golf-and-tennis-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "cape-breton-highlands-links": {
+      "lat": 46.656,
+      "lon": -60.3851,
+      "precision": "course_feature",
+      "display": "Cape Breton Highlands Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cape Breton Highlands Links, Ingonish Beach, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "captains-golf-course": {
+      "lat": 41.738903,
+      "lon": -70.014889,
+      "precision": "course_feature",
+      "display": "Captain's Golf Course Practice Center",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Captains Golf Course, Brewster, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "cedar-creek-wy": {
+      "lat": 42.971075,
+      "lon": -110.9472,
+      "precision": "course_feature",
+      "display": "Cedar Creek Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cedar Creek Golf Course, Star Valley Ranch, Wyoming",
+      "checked": "2026-12-21"
+    },
+    "chambers-bay": {
+      "lat": 47.20727,
+      "lon": -122.5743,
+      "precision": "course_feature",
+      "display": "Chambers Bay Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Chambers Bay, University Place, Washington",
+      "checked": "2026-12-21"
+    },
+    "charleston-municipal-golf-course": {
+      "lat": 32.758092,
+      "lon": -79.993843,
+      "precision": "course_feature",
+      "display": "City of Charleston Municipal Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Charleston Municipal Golf Course, Charleston, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "cherokee-hills-ok": {
+      "lat": 36.167098,
+      "lon": -95.767485,
+      "precision": "course_feature",
+      "display": "Cherokee Hills Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cherokee Hills Golf Club, Catoosa, Oklahoma",
+      "checked": "2026-12-21"
+    },
+    "cherokee-run-golf-club": {
+      "lat": 33.6763005,
+      "lon": -83.9421638,
+      "precision": "course_feature",
+      "display": "Cherokee Run Golf Club, 1595, Centennial Olympic Parkway, Conyers, Rockdale County, Georgia, 30013, United States",
+      "osmId": "relation/142996",
+      "source": "geocache:cherokee-run-golf-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "cherry-blossom-ky": {
+      "lat": 38.23456,
+      "lon": -84.5257,
+      "precision": "course_feature",
+      "display": "Cherry Blossom Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cherry Blossom Golf & Country Club, Georgetown, Kentucky",
+      "checked": "2026-12-21"
+    },
+    "circling-raven": {
+      "lat": 47.419474,
+      "lon": -116.955756,
+      "precision": "course_feature",
+      "display": "Circling Raven Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Circling Raven Golf Club, Worley, Idaho",
+      "checked": "2026-12-21"
+    },
+    "club-de-golf-le-grand-portneuf": {
+      "lat": 46.792232,
+      "lon": -71.743913,
+      "precision": "course_feature",
+      "display": "Le Grand Portneuf",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Club de Golf Le Grand Portneuf, Pont-Rouge, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "club-de-golf-murray-bay": {
+      "lat": 47.64097,
+      "lon": -70.15067,
+      "precision": "course_feature",
+      "display": "Club de Golf Murray Bay",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Club de Golf Murray Bay, La Malbaie, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "cobble-beach-golf-links": {
+      "lat": 44.673347,
+      "lon": -80.919253,
+      "precision": "course_feature",
+      "display": "Cobble Beach Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cobble Beach Golf Links, Kemble, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "coeur-dalene-resort": {
+      "lat": 47.66414,
+      "lon": -116.755858,
+      "precision": "course_feature",
+      "display": "Coeur d'Alene Resort Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Coeur d'Alene Resort Golf Course, Coeur d'Alene, Idaho",
+      "checked": "2026-12-21"
+    },
+    "cog-hill-no-4-dubsdread": {
+      "lat": 41.677487,
+      "lon": -87.9532,
+      "precision": "course_feature",
+      "display": "Cog Hill Golf & Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cog Hill No. 4 Golf Course, Lemont, Illinois",
+      "checked": "2026-12-21"
+    },
+    "colbert-hills": {
+      "lat": 39.21283,
+      "lon": -96.640724,
+      "precision": "course_feature",
+      "display": "Colbert Hills",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Colbert Hills, Manhattan, Kansas",
+      "checked": "2026-12-21"
+    },
+    "copper-rock": {
+      "lat": 37.110531,
+      "lon": -113.318893,
+      "precision": "course_feature",
+      "display": "Copper Rock Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Copper Rock Golf Course, Hurricane, Utah",
+      "checked": "2026-12-21"
+    },
+    "course-at-sewanee": {
+      "lat": 35.215999,
+      "lon": -85.915402,
+      "precision": "course_feature",
+      "display": "The Course at Sewanee",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Course at Sewanee, Sewanee, Tennessee",
+      "checked": "2026-12-21"
+    },
+    "crumpin-fox": {
+      "lat": 42.680033,
+      "lon": -72.522803,
+      "precision": "course_feature",
+      "display": "Crumpin-Fox Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Crumpin-Fox Club, Bernardston, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "darby-creek-golf-course": {
+      "lat": 40.167115,
+      "lon": -83.39672,
+      "precision": "course_feature",
+      "display": "Darby Creek Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Darby Creek Golf Course, Marysville, Ohio",
+      "checked": "2026-12-21"
+    },
+    "deerhurst-highlands": {
+      "lat": 45.342839,
+      "lon": -79.139954,
+      "precision": "course_feature",
+      "display": "Deerhurst Highlands Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Deerhurst Highlands, Huntsville, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "denison-golf-club-at-granville": {
+      "lat": 40.069127,
+      "lon": -82.508557,
+      "precision": "course_feature",
+      "display": "Denison Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Denison Golf Club at Granville, Granville, Ohio",
+      "checked": "2026-12-21"
+    },
+    "desert-canyon": {
+      "lat": 47.7234,
+      "lon": -120.183557,
+      "precision": "course_feature",
+      "display": "Desert Canyon Golf Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Desert Canyon, Orondo, Washington",
+      "checked": "2026-12-21"
+    },
+    "donald-ross-course-at-french-lick": {
+      "lat": 38.528471,
+      "lon": -86.648014,
+      "precision": "course_feature",
+      "display": "The Donald Ross Course at French Lick",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Donald Ross Course at French Lick, French Lick, Indiana",
+      "checked": "2026-12-21"
+    },
+    "dundarave-golf-course": {
+      "lat": 46.210125,
+      "lon": -62.605715,
+      "precision": "course_feature",
+      "display": "Dundarave Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Dundarave Golf Course, Cardigan, Prince Edward Island, Canada",
+      "checked": "2026-12-21"
+    },
+    "eagle-crest-golf-club": {
+      "lat": 42.22451,
+      "lon": -83.612938,
+      "precision": "course_feature",
+      "display": "Eagle Crest Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eagle Crest Golf Club, Ypsilanti, Michigan",
+      "checked": "2026-12-21"
+    },
+    "eagle-ridge-the-general": {
+      "lat": 42.40546,
+      "lon": -90.33825,
+      "precision": "course_feature",
+      "display": "Eagle Ridge Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eagle Ridge Resort & Spa (The General), Galena, Illinois",
+      "checked": "2026-12-21"
+    },
+    "eastmoreland": {
+      "lat": 45.4779844,
+      "lon": -122.6385602,
+      "precision": "course_feature",
+      "display": "Eastmoreland Golf Course, Southeast Crystal Springs Boulevard, Eastmoreland, Portland, Multnomah County, Oregon, 97202, United States",
+      "osmId": "relation/11095178",
+      "source": "geocache:eastmoreland-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "edgewood-tahoe": {
+      "lat": 38.9679996,
+      "lon": -119.9429758,
+      "precision": "course_feature",
+      "display": "Edgewood Tahoe Golf Course, 100, Lake Parkway, Stateline, Douglas County, Nevada, 89449, United States",
+      "osmId": "way/63521167",
+      "source": "geocache:edgewood-tahoe-resort-golf",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "english-turn": {
+      "lat": 29.90576,
+      "lon": -89.95201,
+      "precision": "course_feature",
+      "display": "English Turn Golf and Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "English Turn Golf & Country Club, New Orleans, Louisiana",
+      "checked": "2026-12-21"
+    },
+    "equinox-vt": {
+      "lat": 43.161787,
+      "lon": -73.070402,
+      "precision": "course_feature",
+      "display": "Golf Club at Equinox",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Club at The Equinox, Manchester, Vermont",
+      "checked": "2026-12-21"
+    },
+    "erin-hills": {
+      "lat": 43.244543,
+      "lon": -88.395703,
+      "precision": "course_feature",
+      "display": "Erin Hills Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Erin Hills, Erin, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "fairmont-le-manoir-richelieu": {
+      "lat": 47.623256,
+      "lon": -70.143473,
+      "precision": "course_feature",
+      "display": "Fairmont Le Manoir Richelieu",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fairmont Le Manoir Richelieu, La Malbaie, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "fallen-oak": {
+      "lat": 30.650248,
+      "lon": -88.900085,
+      "precision": "course_feature",
+      "display": "Fallen Oak Golf",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fallen Oak, Saucier, Mississippi",
+      "checked": "2026-12-21"
+    },
+    "firekeeper-golf-course": {
+      "lat": 39.320868,
+      "lon": -95.748005,
+      "precision": "course_feature",
+      "display": "Firekeeper Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Firekeeper Golf Course, Mayetta, Kansas",
+      "checked": "2026-12-21"
+    },
+    "forest-dunes": {
+      "lat": 44.591959,
+      "lon": -84.529382,
+      "precision": "course_feature",
+      "display": "Forest Dunes Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Forest Dunes, Roscommon, Michigan",
+      "checked": "2026-12-21"
+    },
+    "forest-ridge-ok": {
+      "lat": 36.054498,
+      "lon": -95.672315,
+      "precision": "course_feature",
+      "display": "The Club at Forest Ridge",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Forest Ridge Golf Club, Broken Arrow, Oklahoma",
+      "checked": "2026-12-21"
+    },
+    "fossil-trace": {
+      "lat": 39.737445,
+      "lon": -105.211703,
+      "precision": "course_feature",
+      "display": "Fossil Trace Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fossil Trace Golf Club, Golden, Colorado",
+      "checked": "2026-12-21"
+    },
+    "fox-harbr-resort": {
+      "lat": 45.865525,
+      "lon": -63.454934,
+      "precision": "course_feature",
+      "display": "Fox Harb'r Golf Resort & Spa",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fox Harb'r Resort, Wallace, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "fyre-lake-golf-club": {
+      "lat": 41.3051,
+      "lon": -90.498,
+      "precision": "course_feature",
+      "display": "Fyre Lake Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fyre Lake Golf Club, Sherrard, Illinois",
+      "checked": "2026-12-21"
+    },
+    "gamble-sands": {
+      "lat": 48.076096,
+      "lon": -119.654321,
+      "precision": "course_feature",
+      "display": "Gamble Sands",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Gamble Sands, Brewster, Washington",
+      "checked": "2026-12-21"
+    },
+    "genoa-lakes-lakes": {
+      "lat": 39.008947,
+      "lon": -119.830799,
+      "precision": "course_feature",
+      "display": "Genoa Lakes Golf Club-Lakes Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Genoa Lakes Golf Club (Lakes Course), Genoa, Nevada",
+      "checked": "2026-12-21"
+    },
+    "glen-arbour-golf-course": {
+      "lat": 44.75358,
+      "lon": -63.77112,
+      "precision": "course_feature",
+      "display": "Glen Arbour Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Glen Arbour Golf Course, Hammonds Plains, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "gold-mountain-olympic": {
+      "lat": 47.49943,
+      "lon": -122.159043,
+      "precision": "course_feature",
+      "display": "Olympic Course at Gold Mountain",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Gold Mountain Olympic Course, Bremerton, Washington",
+      "checked": "2026-12-21"
+    },
+    "golden-horseshoe-gold": {
+      "lat": 37.267667,
+      "lon": -76.69921,
+      "precision": "course_feature",
+      "display": "Golden Horseshoe Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Golden Horseshoe Golf Club Gold Course, Williamsburg, Virginia",
+      "checked": "2026-12-21"
+    },
+    "golf-la-bete": {
+      "lat": 46.144848,
+      "lon": -74.608476,
+      "precision": "course_feature",
+      "display": "La Bête Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Golf La Bête, Mont-Tremblant, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "golf-le-diable": {
+      "lat": 46.179921,
+      "lon": -74.599556,
+      "precision": "course_feature",
+      "display": "Le Diable",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Golf Le Diable, Mont-Tremblant, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "golf-le-geant": {
+      "lat": 46.205954,
+      "lon": -74.593233,
+      "precision": "course_feature",
+      "display": "Le Géant",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Golf Le Géant, Mont-Tremblant, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "grand-bear": {
+      "lat": 30.510309,
+      "lon": -89.059446,
+      "precision": "course_feature",
+      "display": "Grand Bear Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Grand Bear Golf Course, Saucier, Mississippi",
+      "checked": "2026-12-21"
+    },
+    "grand-cypress-links-course": {
+      "lat": 28.405747,
+      "lon": -81.527047,
+      "precision": "course_feature",
+      "display": "Grand Cypress Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Grand Cypress Golf Club Links Course, Orlando, Florida",
+      "checked": "2026-12-21"
+    },
+    "grayhawk-raptor": {
+      "lat": 33.6642562,
+      "lon": -111.9001593,
+      "precision": "course_feature",
+      "display": "Grayhawk Golf Club - Talon Course, 8620, East Thompson Peak Parkway, Grayhawk, Scottsdale, Maricopa County, Arizona, 85255, United States",
+      "osmId": "relation/1403726",
+      "source": "geocache:grayhawk-golf-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "green-lakes-state-park": {
+      "lat": 43.046342,
+      "lon": -75.966562,
+      "precision": "course_feature",
+      "display": "Green Lakes State Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Green Lakes State Park Golf Course, Fayetteville, New York",
+      "checked": "2026-12-21"
+    },
+    "green-mountain-national": {
+      "lat": 43.695349,
+      "lon": -72.827639,
+      "precision": "course_feature",
+      "display": "Green Mountain National Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Green Mountain National Golf Course, Killington, Vermont",
+      "checked": "2026-12-21"
+    },
+    "greenbrier-old-white": {
+      "lat": 37.788538,
+      "lon": -80.316325,
+      "precision": "course_feature",
+      "display": "Old White TPC at The Greenbrier",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Old White at The Greenbrier, White Sulphur Springs, West Virginia",
+      "checked": "2026-12-21"
+    },
+    "harborside-international-starboard": {
+      "lat": 41.694575,
+      "lon": -87.588376,
+      "precision": "course_feature",
+      "display": "Harborside International Golf Center",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Harborside International (Starboard Course), Chicago, Illinois",
+      "checked": "2026-12-21"
+    },
+    "harbour-town-golf-links": {
+      "lat": 32.12962,
+      "lon": -80.804172,
+      "precision": "course_feature",
+      "display": "Harbour Town Golf Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Harbour Town Golf Links, Hilton Head Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "harmon-seaside-links": {
+      "lat": 48.531034,
+      "lon": -58.556409,
+      "precision": "course_feature",
+      "display": "Harmon Seaside Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Harmon Seaside Links, Stephenville, Newfoundland and Labrador, Canada",
+      "checked": "2026-12-21"
+    },
+    "hart-ranch-golf-club": {
+      "lat": 43.979001,
+      "lon": -103.23754,
+      "precision": "course_feature",
+      "display": "Hart Ranch Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Hart Ranch Golf Club, Rapid City, South Dakota",
+      "checked": "2026-12-21"
+    },
+    "hawktree-golf-club": {
+      "lat": 46.895822,
+      "lon": -100.844351,
+      "precision": "course_feature",
+      "display": "Hawktree Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Hawktree Golf Club, Bismarck, North Dakota",
+      "checked": "2026-12-21"
+    },
+    "heritage-hill-ky": {
+      "lat": 37.992375,
+      "lon": -85.669699,
+      "precision": "course_feature",
+      "display": "Heritage Hill Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Heritage Hill Golf Club, Shepherdsville, Kentucky",
+      "checked": "2026-12-21"
+    },
+    "heron-lakes-great-blue": {
+      "lat": 45.603102,
+      "lon": -122.7025438,
+      "precision": "course_feature",
+      "display": "Heron Lakes Golf Club, 3500, North Victory Boulevard, Kenton, Portland, Multnomah County, Oregon, 97217, United States",
+      "osmId": "relation/21058474",
+      "source": "geocache:heron-lakes-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "heron-point-by-pete-dye": {
+      "lat": 32.127936,
+      "lon": -80.789991,
+      "precision": "course_feature",
+      "display": "Heron Point By Pete Dye",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Heron Point by Pete Dye, Hilton Head Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "hot-springs-arlington": {
+      "lat": 34.4792122,
+      "lon": -93.0328355,
+      "precision": "course_feature",
+      "display": "Hot Springs Country Club, Hot Springs, Arkansas",
+      "osmId": "way/250816543",
+      "source": "photon-osm",
+      "query": "Hot Springs Country Club Arlington Course, Hot Springs, Arkansas",
+      "checked": "2026-12-21"
+    },
+    "humber-valley-river-course": {
+      "lat": 48.428771,
+      "lon": -53.579672,
+      "precision": "course_feature",
+      "display": "The View Golf Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Humber Valley Resort Golf Course, Little Rapids, Newfoundland and Labrador, Canada",
+      "checked": "2026-12-21"
+    },
+    "incline-village-championship": {
+      "lat": 39.25685,
+      "lon": -119.94324,
+      "precision": "course_feature",
+      "display": "Incline Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Incline Village Championship Golf Course, Incline Village, Nevada",
+      "checked": "2026-12-21"
+    },
+    "iron-valley": {
+      "lat": 40.270538,
+      "lon": -76.385006,
+      "precision": "course_feature",
+      "display": "Iron Valley Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Iron Valley Golf Club, Lebanon, Pennsylvania",
+      "checked": "2026-12-21"
+    },
+    "ironhorse-golf-club": {
+      "lat": 38.849981,
+      "lon": -94.634154,
+      "precision": "course_feature",
+      "display": "Ironhorse Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Ironhorse Golf Club, Leawood, Kansas",
+      "checked": "2026-12-21"
+    },
+    "jackson-hole-golf-tennis": {
+      "lat": 43.564061,
+      "lon": -110.751769,
+      "precision": "course_feature",
+      "display": "Jackson Hole Golf and Tennis Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Jackson Hole Golf & Tennis Club, Jackson, Wyoming",
+      "checked": "2026-12-21"
+    },
+    "jekyll-island-pine-lakes": {
+      "lat": 31.068372,
+      "lon": -81.417399,
+      "precision": "course_feature",
+      "display": "Jekyll Island Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Jekyll Island Golf Club Pine Lakes Course, Jekyll Island, Georgia",
+      "checked": "2026-12-21"
+    },
+    "kapalua-plantation": {
+      "lat": 21.007092,
+      "lon": -156.640335,
+      "precision": "course_feature",
+      "display": "Kapalua Plantation Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kapalua Plantation Course, Kapalua, Hawaii",
+      "checked": "2026-12-21"
+    },
+    "kearney-hill-links": {
+      "lat": 38.123915,
+      "lon": -84.536357,
+      "precision": "course_feature",
+      "display": "Kearney Hill Golf Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kearney Hill Golf Links, Lexington, Kentucky",
+      "checked": "2026-12-21"
+    },
+    "keystone-river": {
+      "lat": 39.600439,
+      "lon": -105.999426,
+      "precision": "course_feature",
+      "display": "River Course at Keystone",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The River Course at Keystone, Keystone, Colorado",
+      "checked": "2026-12-21"
+    },
+    "kiawah-island-ocean-course": {
+      "lat": 32.611811,
+      "lon": -80.023221,
+      "precision": "course_feature",
+      "display": "The Ocean Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Ocean Course at Kiawah Island, Kiawah Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "kiawah-island-osprey-point": {
+      "lat": 32.613748,
+      "lon": -80.053609,
+      "precision": "course_feature",
+      "display": "Osprey Point Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Osprey Point at Kiawah Island, Kiawah Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "kingsmill-river": {
+      "lat": 37.22592,
+      "lon": -76.66829,
+      "precision": "course_feature",
+      "display": "Kingsmill Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kingsmill Resort River Course, Williamsburg, Virginia",
+      "checked": "2026-12-21"
+    },
+    "kingswood-signature-course": {
+      "lat": 45.930074,
+      "lon": -66.71113,
+      "precision": "course_feature",
+      "display": "Kingswood Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kingswood Resort Golf Course, Hanwell, New Brunswick, Canada",
+      "checked": "2026-12-21"
+    },
+    "la-cantera-resort-course": {
+      "lat": 29.603416,
+      "lon": -98.62022,
+      "precision": "course_feature",
+      "display": "La Cantera Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "La Cantera Golf Club Resort Course, San Antonio, Texas",
+      "checked": "2026-12-21"
+    },
+    "lake-of-isles-north": {
+      "lat": 41.485044,
+      "lon": -71.946964,
+      "precision": "course_feature",
+      "display": "Lake of Isles",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Lake of Isles North Course, North Stonington, Connecticut",
+      "checked": "2026-12-21"
+    },
+    "las-vegas-paiute-wolf": {
+      "lat": 36.18476833333334,
+      "lon": -115.19894833888891,
+      "precision": "osm_polygon",
+      "display": "Las Vegas, Clark County, Nevada, United States",
+      "osmId": "relation/170117",
+      "source": "geocache:las-vegas-paiute-golf-resort",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "lawsonia-links": {
+      "lat": 43.829127,
+      "lon": -89.012512,
+      "precision": "course_feature",
+      "display": "The Golf Courses of Lawsonia",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Courses of Lawsonia (Links Course), Green Lake, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "legends-on-the-niagara-battlefield": {
+      "lat": 43.04626844531248,
+      "lon": -79.034071896875,
+      "precision": "seed",
+      "display": null,
+      "osmId": null,
+      "source": "geocache:legends-on-the-niagara-golf-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "leslie-park-golf-course": {
+      "lat": 42.3074527,
+      "lon": -83.7251705,
+      "precision": "course_feature",
+      "display": "Leslie Park Golf Course, 2120, Traver Road, Traver Lakes, Ann Arbor, Washtenaw County, Michigan, 48105, United States",
+      "osmId": "relation/3534224",
+      "source": "geocache:leslie-park-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "lighthouse-sound": {
+      "lat": 38.40869,
+      "lon": -75.105703,
+      "precision": "course_feature",
+      "display": "The Links at Lighthouse Sound",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Links at Lighthouse Sound, Bishopville, Maryland",
+      "checked": "2026-12-21"
+    },
+    "links-at-crowbush-cove": {
+      "lat": 46.431351,
+      "lon": -62.797125,
+      "precision": "course_feature",
+      "display": "The Links at Crowbush Cove",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Links at Crowbush Cove, Morell, Prince Edward Island, Canada",
+      "checked": "2026-12-21"
+    },
+    "lions-municipal": {
+      "lat": 30.290332,
+      "lon": -97.777021,
+      "precision": "course_feature",
+      "display": "Lions Municipal Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Lions Municipal Golf Course, Austin, Texas",
+      "checked": "2026-12-21"
+    },
+    "lora-bay-golf-club": {
+      "lat": 44.580291,
+      "lon": -80.489885,
+      "precision": "course_feature",
+      "display": "Golf Club at Lora Bay",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Lora Bay Golf Club, Thornbury, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "lost-pines-golf-club": {
+      "lat": 30.1649,
+      "lon": -97.4474,
+      "precision": "course_feature",
+      "display": "Lost Pines Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Lost Pines Golf Club, Cedar Creek, Texas",
+      "checked": "2026-12-21"
+    },
+    "mactaquac-golf-course": {
+      "lat": 45.961025,
+      "lon": -66.894722,
+      "precision": "course_feature",
+      "display": "Mactaquac Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mactaquac Golf Course, Mactaquac, New Brunswick, Canada",
+      "checked": "2026-12-21"
+    },
+    "mammoth-dunes": {
+      "lat": 44.1751,
+      "lon": -89.8554,
+      "precision": "course_feature",
+      "display": "Mammoth Dunes",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mammoth Dunes, Nekoosa, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "mauna-kea": {
+      "lat": 20.005813,
+      "lon": -155.823135,
+      "precision": "course_feature",
+      "display": "Mauna Kea Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mauna Kea Golf Course, Kamuela, Hawaii",
+      "checked": "2026-12-21"
+    },
+    "mauna-lani-south": {
+      "lat": 19.9389,
+      "lon": -155.8671,
+      "precision": "course_feature",
+      "display": "Mauna Lani",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mauna Lani Golf Course, Kohala Coast, Hawaii",
+      "checked": "2026-12-21"
+    },
+    "mb-bridges": {
+      "lat": 49.764307,
+      "lon": -97.584744,
+      "precision": "course_feature",
+      "display": "Bridges Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bridges Golf Course, Starbuck, Manitoba, Canada",
+      "checked": "2026-12-21"
+    },
+    "mb-clear-lake": {
+      "lat": 50.674579,
+      "lon": -99.909732,
+      "precision": "course_feature",
+      "display": "Clear Lake Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Clear Lake Golf Course, Wasagaming, Manitoba, Canada",
+      "checked": "2026-12-21"
+    },
+    "mb-falcon-lake": {
+      "lat": 49.686136,
+      "lon": -95.331926,
+      "precision": "course_feature",
+      "display": "Falcon Lake Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Falcon Lake Golf Course, Falcon Lake, Manitoba, Canada",
+      "checked": "2026-12-21"
+    },
+    "meadow-brook-ri": {
+      "lat": 41.50116,
+      "lon": -71.66687,
+      "precision": "course_feature",
+      "display": "Meadowbrook Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Meadow Brook Golf Course, Richmond, Rhode Island",
+      "checked": "2026-12-21"
+    },
+    "meadowbrook-golf-course": {
+      "lat": 44.063252,
+      "lon": -103.278746,
+      "precision": "course_feature",
+      "display": "Meadowbrook Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Meadowbrook Golf Course, Rapid City, South Dakota",
+      "checked": "2026-12-21"
+    },
+    "mid-pines-inn-golf-club": {
+      "lat": 35.193401,
+      "lon": -79.392147,
+      "precision": "course_feature",
+      "display": "Mid Pines Inn & Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mid Pines Inn & Golf Club, Southern Pines, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "montauk-downs": {
+      "lat": 41.048612,
+      "lon": -71.933757,
+      "precision": "course_feature",
+      "display": "Montauk Downs State Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Montauk Downs State Park Golf Course, Montauk, New York",
+      "checked": "2026-12-21"
+    },
+    "monterra-golf-blue-mountain": {
+      "lat": 44.504637,
+      "lon": -80.308788,
+      "precision": "course_feature",
+      "display": "Monterra Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Monterra Golf at Blue Mountain, The Blue Mountains, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "moose-run-creek": {
+      "lat": 61.2350131,
+      "lon": -149.6774014,
+      "precision": "course_feature",
+      "display": "Moose Run Golf Course, Anchorage, Alaska",
+      "osmId": "relation/9072807",
+      "source": "photon-osm",
+      "query": "Moose Run Creek Course, Anchorage, Alaska",
+      "checked": "2026-12-21"
+    },
+    "mountain-ranch-ar": {
+      "lat": 35.611855,
+      "lon": -92.288086,
+      "precision": "course_feature",
+      "display": "Mountain Ranch Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mountain Ranch Golf Club, Fairfield Bay, Arkansas",
+      "checked": "2026-12-21"
+    },
+    "muskoka-bay-resort": {
+      "lat": 44.904117,
+      "lon": -79.382469,
+      "precision": "course_feature",
+      "display": "Muskoka Bay Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Muskoka Bay Resort, Gravenhurst, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "mystic-creek": {
+      "lat": 33.2256975,
+      "lon": -92.743545,
+      "precision": "course_feature",
+      "display": "Mystic Creek Golf Club, El Dorado, Arkansas",
+      "osmId": "way/342773722",
+      "source": "photon-osm",
+      "query": "Mystic Creek Golf Club, El Dorado, Arkansas",
+      "checked": "2026-12-21"
+    },
+    "nebraska-dunes-golf-course": {
+      "lat": 40.59754,
+      "lon": -99.08615,
+      "precision": "course_feature",
+      "display": "Nebraska Dunes",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Nebraska Dunes Golf Course (formerly Awarii Dunes), Axtell, Nebraska",
+      "checked": "2026-12-21"
+    },
+    "nemacolin-mystic-rock": {
+      "lat": 39.802273,
+      "lon": -79.538235,
+      "precision": "course_feature",
+      "display": "Mystic Rock Course and Links Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Mystic Rock at Nemacolin, Farmington, Pennsylvania",
+      "checked": "2026-12-21"
+    },
+    "nemacolin-shepherds-rock": {
+      "lat": 39.795183,
+      "lon": -79.542827,
+      "precision": "course_feature",
+      "display": "Shepherd's Rock Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Shepherd's Rock at Nemacolin, Farmington, Pennsylvania",
+      "checked": "2026-12-21"
+    },
+    "neshobe": {
+      "lat": 43.815746,
+      "lon": -73.072411,
+      "precision": "course_feature",
+      "display": "Neshobe Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Neshobe Golf Club, Brandon, Vermont",
+      "checked": "2026-12-21"
+    },
+    "newport-national": {
+      "lat": 41.531722,
+      "lon": -71.258009,
+      "precision": "course_feature",
+      "display": "Newport National Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Newport National Golf Club (Orchard Course), Middletown, Rhode Island",
+      "checked": "2026-12-21"
+    },
+    "north-conway-cc": {
+      "lat": 44.050626,
+      "lon": -71.128034,
+      "precision": "course_feature",
+      "display": "North Conway Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "North Conway Country Club, North Conway, New Hampshire",
+      "checked": "2026-12-21"
+    },
+    "northern-pines-mt": {
+      "lat": 48.23329,
+      "lon": -114.32597,
+      "precision": "course_feature",
+      "display": "Northern Pines Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Northern Pines Golf Club, Kalispell, Montana",
+      "checked": "2026-12-21"
+    },
+    "northumberland-links": {
+      "lat": 45.871742,
+      "lon": -63.577857,
+      "precision": "course_feature",
+      "display": "Northumberland Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Northumberland Links, Pugwash, Nova Scotia, Canada",
+      "checked": "2026-12-21"
+    },
+    "oakcreek-country-club": {
+      "lat": 34.782698,
+      "lon": -111.7674745,
+      "precision": "course_feature",
+      "display": "Oakcreek Country Club Sedona, 690, Bell Rock Boulevard, Village of Oak Creek, Sedona, Yavapai County, Arizona, 86351, United States",
+      "osmId": "relation/3534074",
+      "source": "geocache:oakcreek-country-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "old-macdonald": {
+      "lat": 43.188876,
+      "lon": -124.390201,
+      "precision": "course_feature",
+      "display": "Old MacDonald",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Old Macdonald, Bandon, Oregon",
+      "checked": "2026-12-21"
+    },
+    "olde-stonewall": {
+      "lat": 40.831319,
+      "lon": -80.272479,
+      "precision": "course_feature",
+      "display": "Olde Stonewall Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Olde Stonewall Golf Club, Ellwood City, Pennsylvania",
+      "checked": "2026-12-21"
+    },
+    "omni-barton-creek-fazio-foothills": {
+      "lat": 30.290934,
+      "lon": -97.857966,
+      "precision": "course_feature",
+      "display": "Barton Creek Resort-Fazio Foothills Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Omni Barton Creek Fazio Foothills, Austin, Texas",
+      "checked": "2026-12-21"
+    },
+    "omni-grove-park-inn": {
+      "lat": 35.620564,
+      "lon": -82.542434,
+      "precision": "course_feature",
+      "display": "Grove Park Inn",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Course at The Omni Grove Park Inn, Asheville, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "omni-homestead-cascades": {
+      "lat": 37.955602,
+      "lon": -79.867402,
+      "precision": "named_place",
+      "display": "Cascades Golf Course at The Omni Homestead Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Omni Homestead Resort Cascades Course, Hot Springs, Virginia",
+      "checked": "2026-12-21"
+    },
+    "omni-mount-washington": {
+      "lat": 44.254469,
+      "lon": -71.439046,
+      "precision": "course_feature",
+      "display": "Mount Washington Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Omni Mount Washington Resort Mount Washington Course, Bretton Woods, New Hampshire",
+      "checked": "2026-12-21"
+    },
+    "orange-county-national-panther-lake": {
+      "lat": 28.444181,
+      "lon": -81.633924,
+      "precision": "course_feature",
+      "display": "Orange County National Golf Center",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Orange County National Panther Lake, Winter Garden, Florida",
+      "checked": "2026-12-21"
+    },
+    "owls-nest": {
+      "lat": 43.870136,
+      "lon": -71.654265,
+      "precision": "course_feature",
+      "display": "Owl's Nest Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Owl's Nest Resort Golf Club, Thornton, New Hampshire",
+      "checked": "2026-12-21"
+    },
+    "ozarks-national": {
+      "lat": 39.218736,
+      "lon": -94.712058,
+      "precision": "course_feature",
+      "display": "National Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Ozarks National Golf Course, Hollister, Missouri",
+      "checked": "2026-12-21"
+    },
+    "paa-ko-ridge": {
+      "lat": 35.207021,
+      "lon": -106.317843,
+      "precision": "course_feature",
+      "display": "Paa-Ko Ridge Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Paa-Ko Ridge Golf Club, Sandia Park, New Mexico",
+      "checked": "2026-12-21"
+    },
+    "pacific-dunes": {
+      "lat": 43.187925,
+      "lon": -124.390182,
+      "precision": "course_feature",
+      "display": "Bandon Dunes Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pacific Dunes, Bandon, Oregon",
+      "checked": "2026-12-21"
+    },
+    "palmer-golf-course": {
+      "lat": 61.591877,
+      "lon": -149.0794594,
+      "precision": "course_feature",
+      "display": "Palmer Municipal Golf Course, Palmer, Alaska",
+      "osmId": "relation/10511108",
+      "source": "photon-osm",
+      "query": "Palmer Golf Course, Palmer, Alaska",
+      "checked": "2026-12-21"
+    },
+    "papago-golf-club": {
+      "lat": 33.4577917,
+      "lon": -111.960281,
+      "precision": "course_feature",
+      "display": "Papago Golf Club, 5595, East Karsten Way, Camelback East, Phoenix, Maricopa County, Arizona, 85008, United States",
+      "osmId": "way/51990955",
+      "source": "geocache:papago-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "park-city-golf-club": {
+      "lat": 40.662103,
+      "lon": -111.513701,
+      "precision": "course_feature",
+      "display": "Park City Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Park City Golf Club, Park City, Utah",
+      "checked": "2026-12-21"
+    },
+    "pawleys-plantation-golf-club": {
+      "lat": 33.419824,
+      "lon": -79.144002,
+      "precision": "course_feature",
+      "display": "Pawleys Plantation Golf & Country Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pawleys Plantation Golf & Country Club, Pawleys Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "paynes-valley": {
+      "lat": 36.561231,
+      "lon": -93.196754,
+      "precision": "course_feature",
+      "display": "Payne's Valley Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Payne's Valley, Hollister, Missouri",
+      "checked": "2026-12-21"
+    },
+    "pete-dye-course-at-french-lick": {
+      "lat": 38.573238,
+      "lon": -86.636788,
+      "precision": "course_feature",
+      "display": "The Pete Dye Course at French Lick",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Pete Dye Course at French Lick, French Lick, Indiana",
+      "checked": "2026-12-21"
+    },
+    "pete-dye-river-course-vt": {
+      "lat": 37.151768,
+      "lon": -80.530084,
+      "precision": "course_feature",
+      "display": "Pete Dye River Course of Virginia Tech",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pete Dye River Course of Virginia Tech, Radford, Virginia",
+      "checked": "2026-12-21"
+    },
+    "pine-needles-lodge-golf-club": {
+      "lat": 35.199864,
+      "lon": -79.38825,
+      "precision": "course_feature",
+      "display": "Pine Needles Lodge and Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pine Needles Lodge & Golf Club, Southern Pines, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "pinehills-jones": {
+      "lat": 41.886023,
+      "lon": -70.594348,
+      "precision": "course_feature",
+      "display": "Pinehills Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pinehills Golf Club Jones Course, Plymouth, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "pinehills-nicklaus": {
+      "lat": 41.886023,
+      "lon": -70.594348,
+      "precision": "course_feature",
+      "display": "Pinehills Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pinehills Golf Club Nicklaus Course, Plymouth, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "pinehurst-no-2": {
+      "lat": 35.1941,
+      "lon": -79.43854,
+      "precision": "course_feature",
+      "display": "Pinehurst Golf",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pinehurst No. 2, Pinehurst, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "pinehurst-no-4": {
+      "lat": 35.1941,
+      "lon": -79.43854,
+      "precision": "course_feature",
+      "display": "Pinehurst Golf",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pinehurst No. 4, Pinehurst, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "primland-highland": {
+      "lat": 37.563201,
+      "lon": -77.32302,
+      "precision": "course_feature",
+      "display": "Highland Springs Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Highland Course at Primland, Virginia",
+      "checked": "2026-12-21"
+    },
+    "pronghorn-nicklaus": {
+      "lat": 44.18661,
+      "lon": -121.174198,
+      "precision": "course_feature",
+      "display": "Pronghorn Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pronghorn Golf Course, Bend, Oregon",
+      "checked": "2026-12-21"
+    },
+    "pumpkin-ridge-ghost-creek": {
+      "lat": 45.613545,
+      "lon": -123.002246,
+      "precision": "course_feature",
+      "display": "Ghost Creek at Pumpkin Ridge",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pumpkin Ridge Ghost Creek, North Plains, Oregon",
+      "checked": "2026-12-21"
+    },
+    "quintero-golf-club": {
+      "lat": 33.83929,
+      "lon": -112.423107,
+      "precision": "course_feature",
+      "display": "Quintero Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Quintero Golf Club, Peoria, Arizona",
+      "checked": "2026-12-21"
+    },
+    "raven-at-three-peaks": {
+      "lat": 39.663628,
+      "lon": -106.090139,
+      "precision": "course_feature",
+      "display": "Raven Golf Club at Three Peaks",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Raven Golf Club at Three Peaks, Silverthorne, Colorado",
+      "checked": "2026-12-21"
+    },
+    "raven-snowshoe": {
+      "lat": 38.39891,
+      "lon": -80.02556,
+      "precision": "course_feature",
+      "display": "Raven Golf Club at Snowshoe Mountain",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Raven Golf Club at Snowshoe Mountain, Snowshoe, West Virginia",
+      "checked": "2026-12-21"
+    },
+    "red-sky-fazio": {
+      "lat": 39.686412,
+      "lon": -106.69107,
+      "precision": "course_feature",
+      "display": "Red Sky Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Red Sky Golf Club (Fazio), Wolcott, Colorado",
+      "checked": "2026-12-21"
+    },
+    "reflection-bay": {
+      "lat": 36.10984,
+      "lon": -114.925132,
+      "precision": "course_feature",
+      "display": "Reflection Bay Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Reflection Bay Golf Club, Henderson, Nevada",
+      "checked": "2026-12-21"
+    },
+    "reynolds-lake-oconee-great-waters": {
+      "lat": 33.3932,
+      "lon": -83.2321,
+      "precision": "course_feature",
+      "display": "Great Waters Course at Reynolds Lake Oconee",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Reynolds Lake Oconee Great Waters, Eatonton, Georgia",
+      "checked": "2026-12-21"
+    },
+    "reynolds-lake-oconee-the-oconee": {
+      "lat": 33.4693,
+      "lon": -83.2551,
+      "precision": "course_feature",
+      "display": "The Landing - Reynolds Lake Oconee",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Reynolds Lake Oconee The Oconee, Greensboro, Georgia",
+      "checked": "2026-12-21"
+    },
+    "royal-kaanapali": {
+      "lat": 20.917998,
+      "lon": -156.690785,
+      "precision": "course_feature",
+      "display": "Kaanapali Golf Courses",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Royal Ka'anapali, Lahaina, Hawaii",
+      "checked": "2026-12-21"
+    },
+    "royal-new-kent": {
+      "lat": 37.474851,
+      "lon": -77.016804,
+      "precision": "course_feature",
+      "display": "The Tradition Golf Club at Royal New Kent",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Royal New Kent Golf Club, Providence Forge, Virginia",
+      "checked": "2026-12-21"
+    },
+    "rtj-capitol-hill-judge": {
+      "lat": 32.4600136,
+      "lon": -86.4753174,
+      "precision": "city_centroid",
+      "display": "Prattville, Autauga, Alabama",
+      "osmId": "relation/110453",
+      "source": "photon-osm",
+      "query": "Prattville, Alabama",
+      "checked": "2026-12-21"
+    },
+    "rtj-oxmoor-valley-ridge": {
+      "lat": 33.4167068,
+      "lon": -86.8722709,
+      "precision": "course_feature",
+      "display": "RTJ Oxmoor Valley Golf, Birmingham, Alabama",
+      "osmId": "way/424825094",
+      "source": "photon-osm",
+      "query": "RTJ Golf Trail at Oxmoor Valley Golf, Birmingham, Alabama",
+      "checked": "2026-12-21"
+    },
+    "rtj-ross-bridge": {
+      "lat": 33.3905956,
+      "lon": -86.8792254,
+      "precision": "course_feature",
+      "display": "RTJ Ross Bridge Golf, Hoover, Alabama",
+      "osmId": "way/55545496",
+      "source": "photon-osm",
+      "query": "RTJ Golf Trail at Ross Bridge, Hoover, Alabama",
+      "checked": "2026-12-21"
+    },
+    "rum-pointe": {
+      "lat": 38.245338,
+      "lon": -75.164307,
+      "precision": "course_feature",
+      "display": "Rum Pointe Seaside Golf Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Rum Pointe Seaside Golf Links, Berlin, Maryland",
+      "checked": "2026-12-21"
+    },
+    "sand-hollow-championship": {
+      "lat": 37.115973,
+      "lon": -113.399284,
+      "precision": "city_centroid",
+      "display": "Sand Hollow Resort, Hurricane, Utah",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sand Hollow Resort (Championship), Hurricane, Utah",
+      "checked": "2026-12-21"
+    },
+    "sand-valley": {
+      "lat": 44.175329,
+      "lon": -89.855538,
+      "precision": "course_feature",
+      "display": "Sand Valley",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sand Valley, Nekoosa, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "sea-island-plantation-course": {
+      "lat": 31.140538,
+      "lon": -81.406286,
+      "precision": "course_feature",
+      "display": "Sea Island Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sea Island Golf Club Plantation Course, St. Simons Island, Georgia",
+      "checked": "2026-12-21"
+    },
+    "sea-island-seaside-course": {
+      "lat": 31.140538,
+      "lon": -81.406286,
+      "precision": "course_feature",
+      "display": "Sea Island Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sea Island Golf Club Seaside Course, St. Simons Island, Georgia",
+      "checked": "2026-12-21"
+    },
+    "seaview-bay": {
+      "lat": 39.449307,
+      "lon": -74.473358,
+      "precision": "course_feature",
+      "display": "Stockton Seaview Hotel & Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Seaview Hotel & Golf Club Bay Course, Galloway, New Jersey",
+      "checked": "2026-12-21"
+    },
+    "sedge-valley": {
+      "lat": 44.175329,
+      "lon": -89.855538,
+      "precision": "course_feature",
+      "display": "Sand Valley",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sedge Valley, Nekoosa, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "sedona-golf-resort": {
+      "lat": 34.77306,
+      "lon": -111.765475,
+      "precision": "course_feature",
+      "display": "Sedona Golf Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sedona Golf Resort, Sedona, Arizona",
+      "checked": "2026-12-21"
+    },
+    "sentryworld": {
+      "lat": 44.545921,
+      "lon": -89.565942,
+      "precision": "course_feature",
+      "display": "Sentry World Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "SentryWorld, Stevens Point, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "sequoyah-national-golf-club": {
+      "lat": 35.431734,
+      "lon": -83.329103,
+      "precision": "course_feature",
+      "display": "Sequoyah National Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sequoyah National Golf Club, Whittier, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "shangri-la-ok": {
+      "lat": 36.559799,
+      "lon": -94.840378,
+      "precision": "course_feature",
+      "display": "Shangri-la Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Shangri-La Resort Golf Club, Afton, Oklahoma",
+      "checked": "2026-12-21"
+    },
+    "shennecossett": {
+      "lat": 41.326516,
+      "lon": -72.069318,
+      "precision": "course_feature",
+      "display": "Shennecossett Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Shennecossett Golf Course, Groton, Connecticut",
+      "checked": "2026-12-21"
+    },
+    "sk-dakota-dunes": {
+      "lat": 51.892374,
+      "lon": -106.705568,
+      "precision": "course_feature",
+      "display": "Dakota Dunes Golf Links",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Dakota Dunes Golf Links, Whitecap, Saskatchewan, Canada",
+      "checked": "2026-12-21"
+    },
+    "sk-elk-ridge": {
+      "lat": 53.896226,
+      "lon": -105.982591,
+      "precision": "course_feature",
+      "display": "Elk Ridge Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Elk Ridge Resort (Birch & Tamarack), Waskesiu Lake, Saskatchewan, Canada",
+      "checked": "2026-12-21"
+    },
+    "sk-waskesiu": {
+      "lat": 53.920045,
+      "lon": -106.097302,
+      "precision": "course_feature",
+      "display": "Waskesiu Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Waskesiu Golf Course, Waskesiu Lake, Saskatchewan, Canada",
+      "checked": "2026-12-21"
+    },
+    "soldier-hollow-gold": {
+      "lat": 40.52523,
+      "lon": -111.48955,
+      "precision": "course_feature",
+      "display": "Watch Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Soldier Hollow Golf Course Golf Course, Midway, Utah",
+      "checked": "2026-12-21"
+    },
+    "southern-pines-golf-club": {
+      "lat": 35.1596,
+      "lon": -79.39809,
+      "precision": "course_feature",
+      "display": "Southern Pines Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Southern Pines Golf Club, Southern Pines, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "stonewall-resort-palmer": {
+      "lat": 38.94678,
+      "lon": -80.49763,
+      "precision": "course_feature",
+      "display": "The Arnold Palmer Signature Golf Course at Stonewall Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Arnold Palmer Signature Course at Stonewall Resort, Roanoke, West Virginia",
+      "checked": "2026-12-21"
+    },
+    "streamsong-black": {
+      "lat": 27.669951,
+      "lon": -81.927733,
+      "precision": "course_feature",
+      "display": "Streamsong Golf Resort - Black",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Streamsong Black, Bowling Green, Florida",
+      "checked": "2026-12-21"
+    },
+    "streamsong-blue": {
+      "lat": 27.67772,
+      "lon": -81.932361,
+      "precision": "course_feature",
+      "display": "Streamsong Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Streamsong Blue, Bowling Green, Florida",
+      "checked": "2026-12-21"
+    },
+    "streamsong-red": {
+      "lat": 27.692898,
+      "lon": -81.934226,
+      "precision": "course_feature",
+      "display": "Streamsong Golf Course Red",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Streamsong Red, Bowling Green, Florida",
+      "checked": "2026-12-21"
+    },
+    "sugarloaf": {
+      "lat": 45.07033,
+      "lon": -70.33007,
+      "precision": "course_feature",
+      "display": "Sugarloaf Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sugarloaf Golf Club, Carrabassett Valley, Maine",
+      "checked": "2026-12-21"
+    },
+    "sultans-run-golf-club": {
+      "lat": 38.401369,
+      "lon": -86.905087,
+      "precision": "course_feature",
+      "display": "Sultan's Run",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sultan's Run Golf Club, Jasper, Indiana",
+      "checked": "2026-12-21"
+    },
+    "sunday-river": {
+      "lat": 44.48755,
+      "lon": -70.889412,
+      "precision": "course_feature",
+      "display": "Sunday River Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sunday River Golf Club, Newry, Maine",
+      "checked": "2026-12-21"
+    },
+    "sweetens-cove": {
+      "lat": 35.049944,
+      "lon": -85.722294,
+      "precision": "course_feature",
+      "display": "Sweetens Cove Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Sweetens Cove Golf Club, South Pittsburg, Tennessee",
+      "checked": "2026-12-21"
+    },
+    "taconic": {
+      "lat": 42.705546,
+      "lon": -73.201717,
+      "precision": "course_feature",
+      "display": "Taconic Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Taconic Golf Club, Williamstown, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "tetherow": {
+      "lat": 44.024851,
+      "lon": -121.365177,
+      "precision": "course_feature",
+      "display": "Tetherow Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Tetherow, Bend, Oregon",
+      "checked": "2026-12-21"
+    },
+    "the-golf-club-at-red-rock": {
+      "lat": 44.020898,
+      "lon": -103.300581,
+      "precision": "course_feature",
+      "display": "The Golf Club at Red Rock",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Club at Red Rock, Rapid City, South Dakota",
+      "checked": "2026-12-21"
+    },
+    "the-home-course": {
+      "lat": 47.10371,
+      "lon": -122.66467,
+      "precision": "course_feature",
+      "display": "The Home Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Home Course, DuPont, Washington",
+      "checked": "2026-12-21"
+    },
+    "the-idaho-club": {
+      "lat": 48.331669,
+      "lon": -116.391891,
+      "precision": "course_feature",
+      "display": "The Idaho Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Idaho Club, Sandpoint, Idaho",
+      "checked": "2026-12-21"
+    },
+    "the-legend-at-giants-ridge": {
+      "lat": 47.579085,
+      "lon": -92.305094,
+      "precision": "course_feature",
+      "display": "Giants Ridge Golf-the Legends Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Legend at Giants Ridge, Biwabik, Minnesota",
+      "checked": "2026-12-21"
+    },
+    "the-links-of-north-dakota": {
+      "lat": 48.161783,
+      "lon": -103.046195,
+      "precision": "course_feature",
+      "display": "The Links of North Dakota",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Links of North Dakota, Ray, North Dakota",
+      "checked": "2026-12-21"
+    },
+    "the-loop-at-forest-dunes": {
+      "lat": 44.5919,
+      "lon": -84.5294,
+      "precision": "course_feature",
+      "display": "The Loop",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Loop at Forest Dunes, Roscommon, Michigan",
+      "checked": "2026-12-21"
+    },
+    "the-preserve-ms": {
+      "lat": 30.46974,
+      "lon": -88.73379,
+      "precision": "course_feature",
+      "display": "The Preserve Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Preserve Golf Club, Vancleave, Mississippi",
+      "checked": "2026-12-21"
+    },
+    "the-quarry-at-giants-ridge": {
+      "lat": 47.540222,
+      "lon": -92.289388,
+      "precision": "course_feature",
+      "display": "The Quarry at Giants Ridge",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Quarry at Giants Ridge, Biwabik, Minnesota",
+      "checked": "2026-12-21"
+    },
+    "the-ranch-ma": {
+      "lat": 42.085666,
+      "lon": -72.780475,
+      "precision": "course_feature",
+      "display": "The Ranch Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Ranch Golf Club, Southwick, Massachusetts",
+      "checked": "2026-12-21"
+    },
+    "the-rock-golf-club": {
+      "lat": 45.177566,
+      "lon": -79.642358,
+      "precision": "course_feature",
+      "display": "The Rock Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Rock Golf Club, Minett, Ontario, Canada",
+      "checked": "2026-12-21"
+    },
+    "the-virtues-golf-club": {
+      "lat": 40.089052,
+      "lon": -82.234587,
+      "precision": "course_feature",
+      "display": "The Virtues Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Virtues Golf Club, Nashport, Ohio",
+      "checked": "2026-12-21"
+    },
+    "the-wilderness-at-fortune-bay": {
+      "lat": 47.821531,
+      "lon": -92.346374,
+      "precision": "course_feature",
+      "display": "The Wilderness at Fortune Bay",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Wilderness at Fortune Bay, Tower, Minnesota",
+      "checked": "2026-12-21"
+    },
+    "tobacco-road-golf-club": {
+      "lat": 35.39779153225806,
+      "lon": -79.21364883387098,
+      "precision": "seed",
+      "display": null,
+      "osmId": null,
+      "source": "geocache:tobacco-road-golf-club",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "tournament-club-of-iowa": {
+      "lat": 41.778411,
+      "lon": -93.719491,
+      "precision": "course_feature",
+      "display": "Tournament Club of Iowa",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Tournament Club of Iowa, Polk City, Iowa",
+      "checked": "2026-12-21"
+    },
+    "tpc-deere-run": {
+      "lat": 41.47739,
+      "lon": -90.39218,
+      "precision": "course_feature",
+      "display": "Tpc Deere Run",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "TPC Deere Run, Silvis, Illinois",
+      "checked": "2026-12-21"
+    },
+    "tpc-louisiana": {
+      "lat": 29.902401,
+      "lon": -90.189195,
+      "precision": "course_feature",
+      "display": "TPC Louisiana",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "TPC Louisiana, Avondale, Louisiana",
+      "checked": "2026-12-21"
+    },
+    "tpc-san-antonio-oaks": {
+      "lat": 29.659954,
+      "lon": -98.399902,
+      "precision": "course_feature",
+      "display": "TPC San Antonio",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "TPC San Antonio Oaks Course, San Antonio, Texas",
+      "checked": "2026-12-21"
+    },
+    "tpc-sawgrass-dyes-valley": {
+      "lat": 30.200144,
+      "lon": -81.400326,
+      "precision": "course_feature",
+      "display": "TPC Sawgrass - Dye's Valley Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "TPC Sawgrass Dye's Valley Course, Ponte Vedra Beach, Florida",
+      "checked": "2026-12-21"
+    },
+    "tpc-sawgrass-players-stadium": {
+      "lat": 30.214927,
+      "lon": -81.393355,
+      "precision": "course_feature",
+      "display": "Sawgrass Players Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "TPC Sawgrass THE PLAYERS Stadium Course, Ponte Vedra Beach, Florida",
+      "checked": "2026-12-21"
+    },
+    "tpc-scottsdale-champions": {
+      "lat": 33.6401402,
+      "lon": -111.9156552,
+      "precision": "course_feature",
+      "display": "TPC Scottsdale Stadium Course, 7020, North Hayden Road, Scottsdale, Maricopa County, Arizona, 85255, United States",
+      "osmId": "way/78388948",
+      "source": "geocache:tpc-of-scottsdale",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "tpc-toronto-osprey-valley-hoot": {
+      "lat": 43.8478111,
+      "lon": -80.0389348,
+      "precision": "course_feature",
+      "display": "TPC Toronto at Osprey Valley, Main Street, Alton, Caledon, Peel Region, Golden Horseshoe, Ontario, L7K 0E1, Canada",
+      "osmId": "relation/17057039",
+      "source": "geocache:tpc-toronto-at-osprey-valley",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "tpc-toronto-osprey-valley-north": {
+      "lat": 43.8478111,
+      "lon": -80.0389348,
+      "precision": "course_feature",
+      "display": "TPC Toronto at Osprey Valley, Main Street, Alton, Caledon, Peel Region, Golden Horseshoe, Ontario, L7K 0E1, Canada",
+      "osmId": "relation/17057039",
+      "source": "geocache:tpc-toronto-at-osprey-valley",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "triggs-memorial": {
+      "lat": 41.83344,
+      "lon": -71.45974,
+      "precision": "course_feature",
+      "display": "Triggs Memorial Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Triggs Memorial Golf Course, Providence, Rhode Island",
+      "checked": "2026-12-21"
+    },
+    "troon-north-pinnacle": {
+      "lat": 33.7465568,
+      "lon": -111.8633506,
+      "precision": "course_feature",
+      "display": "Troon North Golf Club, 10320, East Dynamite Boulevard, Scottsdale, Maricopa County, Arizona, 85262, United States",
+      "osmId": "relation/1389558",
+      "source": "geocache:troon-north-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "true-blue-golf-club": {
+      "lat": 33.443163,
+      "lon": -79.146508,
+      "precision": "course_feature",
+      "display": "True Blue Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "True Blue Golf Club, Pawleys Island, South Carolina",
+      "checked": "2026-12-21"
+    },
+    "turning-stone-atunyote": {
+      "lat": 43.11707,
+      "lon": -75.5865,
+      "precision": "course_feature",
+      "display": "Kaluhyat Golf Club at Turning Stone Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Atunyote Golf Club at Turning Stone, Verona, New York",
+      "checked": "2026-12-21"
+    },
+    "turning-stone-shenendoah": {
+      "lat": 43.11707,
+      "lon": -75.5865,
+      "precision": "course_feature",
+      "display": "Kaluhyat Golf Club at Turning Stone Resort",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Shenendoah Golf Club at Turning Stone, Verona, New York",
+      "checked": "2026-12-21"
+    },
+    "twin-warriors": {
+      "lat": 35.349777,
+      "lon": -106.546343,
+      "precision": "course_feature",
+      "display": "Twin Warriors Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Twin Warriors Golf Club, Santa Ana Pueblo, New Mexico",
+      "checked": "2026-12-21"
+    },
+    "twisted-dune": {
+      "lat": 39.375776,
+      "lon": -74.628965,
+      "precision": "course_feature",
+      "display": "Twisted Dune Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Twisted Dune Golf Club, Egg Harbor Township, New Jersey",
+      "checked": "2026-12-21"
+    },
+    "university-of-michigan-golf-course": {
+      "lat": 42.2590285,
+      "lon": -83.7452626,
+      "precision": "course_feature",
+      "display": "University of Michigan Golf Course, Golfview Lane, Ann Arbor, Washtenaw County, Michigan, 48103, United States",
+      "osmId": "way/263921112",
+      "source": "geocache:university-of-michigan-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "university-ridge-golf-course": {
+      "lat": 43.02381,
+      "lon": -89.544941,
+      "precision": "course_feature",
+      "display": "University Ridge Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "University Ridge Golf Course, Verona, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "waikoloa-beach": {
+      "lat": 19.9267246,
+      "lon": -155.8843197,
+      "precision": "course_feature",
+      "display": "Waikoloa Beach Course, Waikoloa Beach Drive, Kapalaoa, Hawaiʻi County, Hawaii, 96738, United States",
+      "osmId": "relation/2092889",
+      "source": "geocache:waikoloa-beach-and-kings-golf-course",
+      "query": null,
+      "checked": "2026-12-21"
+    },
+    "wailea-emerald": {
+      "lat": 20.7712,
+      "lon": -156.4587,
+      "precision": "course_feature",
+      "display": "Wailea Golf",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wailea Golf Course, Wailea, Hawaii",
+      "checked": "2026-12-21"
+    },
+    "wasatch-mountain-lake": {
+      "lat": 40.541817,
+      "lon": -111.49316,
+      "precision": "course_feature",
+      "display": "Wasatch Mountain State Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wasatch Mountain Golf Course (Lake), Midway, Utah",
+      "checked": "2026-12-21"
+    },
+    "waynesville-inn-golf-club": {
+      "lat": 35.470332,
+      "lon": -82.998259,
+      "precision": "course_feature",
+      "display": "Waynesville Country Club Inn",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Waynesville Inn & Golf Club, Waynesville, North Carolina",
+      "checked": "2026-12-21"
+    },
+    "we-ko-pa-saguaro": {
+      "lat": 33.5929943,
+      "lon": -111.6883028,
+      "precision": "course_feature",
+      "display": "We-Ko-Pa Saguaro Golf Course, Fort McDowell, Arizona",
+      "osmId": "way/1566339044",
+      "source": "photon-osm",
+      "query": "We-Ko-Pa Golf Club (Saguaro), Fort McDowell, Arizona",
+      "checked": "2026-12-21"
+    },
+    "whistling-straits-straits": {
+      "lat": 43.851496,
+      "lon": -87.735051,
+      "precision": "course_feature",
+      "display": "Whistling Straits Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Whistling Straits (Straits Course), Haven, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "whitefish-lake-north": {
+      "lat": 48.4133,
+      "lon": -114.35986,
+      "precision": "course_feature",
+      "display": "Whitefish Lake Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Whitefish Lake Golf Club (North), Whitefish, Montana",
+      "checked": "2026-12-21"
+    },
+    "wild-horse-golf-club": {
+      "lat": 40.954177,
+      "lon": -100.194444,
+      "precision": "course_feature",
+      "display": "Wild Horse Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wild Horse Golf Club, Gothenburg, Nebraska",
+      "checked": "2026-12-21"
+    },
+    "wilderness-club-mt": {
+      "lat": 48.927738,
+      "lon": -115.12185,
+      "precision": "course_feature",
+      "display": "Wilderness Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wilderness Club Resort, Eureka, Montana",
+      "checked": "2026-12-21"
+    },
+    "winter-park-golf-course": {
+      "lat": 28.606074,
+      "lon": -81.353412,
+      "precision": "course_feature",
+      "display": "Winter Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Winter Park Golf Course (WP9), Winter Park, Florida",
+      "checked": "2026-12-21"
+    },
+    "wintonbury-hills": {
+      "lat": 41.857615,
+      "lon": -72.758169,
+      "precision": "course_feature",
+      "display": "Wintonbury Hills Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wintonbury Hills Golf Course, Bloomfield, Connecticut",
+      "checked": "2026-12-21"
+    },
+    "wolf-creek-nv": {
+      "lat": 36.822286,
+      "lon": -114.070892,
+      "precision": "course_feature",
+      "display": "Oasis Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wolf Creek Golf Club, Mesquite, Nevada",
+      "checked": "2026-12-21"
+    },
+    "world-golf-village-slammer-and-squire": {
+      "lat": 29.990407,
+      "lon": -81.471411,
+      "precision": "course_feature",
+      "display": "World Golf Village-Slammer and Squire Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "World Golf Village Slammer & Squire, St. Augustine, Florida",
+      "checked": "2026-12-21"
+    },
+    "wyncote": {
+      "lat": 39.814111,
+      "lon": -75.971151,
+      "precision": "course_feature",
+      "display": "Wyncote Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Wyncote Golf Club, Oxford, Pennsylvania",
+      "checked": "2026-12-21"
+    }
+  },
+  "airports": {
+    "ABQ": {
+      "lat": 35.04199,
+      "lon": -106.60697,
+      "precision": "aerodrome",
+      "display": "Albuquerque International Sunport Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Albuquerque International Sunport Airport (ABQ)",
+      "checked": "2026-12-21"
+    },
+    "ACY": {
+      "lat": 39.451275,
+      "lon": -74.572703,
+      "precision": "aerodrome",
+      "display": "ACY",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Atlantic City International Airport (ACY)",
+      "checked": "2026-12-21"
+    },
+    "ALB": {
+      "lat": 42.749117,
+      "lon": -73.801981,
+      "precision": "aerodrome",
+      "display": "Albany Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Albany International Airport (ALB)",
+      "checked": "2026-12-21"
+    },
+    "ANC": {
+      "lat": 61.17417,
+      "lon": -149.99611,
+      "precision": "aerodrome",
+      "display": "Ted Stevens Anchorage International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Ted Stevens Anchorage International Airport (ANC)",
+      "checked": "2026-12-21"
+    },
+    "ATL": {
+      "lat": 33.640446,
+      "lon": -84.418233,
+      "precision": "aerodrome",
+      "display": "Hartsfield-Jackson Atlanta International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Hartsfield-Jackson Atlanta Airport (ATL)",
+      "checked": "2026-12-21"
+    },
+    "AUS": {
+      "lat": 30.19453,
+      "lon": -97.66987,
+      "precision": "aerodrome",
+      "display": "Austin-Bergstrom International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Austin-Bergstrom International Airport (AUS)",
+      "checked": "2026-12-21"
+    },
+    "AVL": {
+      "lat": 35.436114,
+      "lon": -82.542047,
+      "precision": "aerodrome",
+      "display": "Asheville Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Asheville Regional Airport (AVL)",
+      "checked": "2026-12-21"
+    },
+    "BDL": {
+      "lat": 41.93798,
+      "lon": -72.68782,
+      "precision": "aerodrome",
+      "display": "Bradley International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bradley International (Hartford) Airport (BDL)",
+      "checked": "2026-12-21"
+    },
+    "BHM": {
+      "lat": 33.56166,
+      "lon": -86.75254,
+      "precision": "aerodrome",
+      "display": "Birmingham–Shuttlesworth International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Birmingham-Shuttlesworth International Airport (BHM)",
+      "checked": "2026-12-21"
+    },
+    "BIS": {
+      "lat": 46.772733,
+      "lon": -100.745739,
+      "precision": "aerodrome",
+      "display": "BIS",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bismarck Airport (BIS)",
+      "checked": "2026-12-21"
+    },
+    "BOS": {
+      "lat": 42.363533,
+      "lon": -71.018113,
+      "precision": "aerodrome",
+      "display": "Boston Logan International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Boston Logan International Airport (BOS)",
+      "checked": "2026-12-21"
+    },
+    "BWI": {
+      "lat": 39.17539,
+      "lon": -76.66802,
+      "precision": "aerodrome",
+      "display": "Baltimore-Washington International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Baltimore/Washington International Airport (BWI)",
+      "checked": "2026-12-21"
+    },
+    "CHA": {
+      "lat": 35.03507,
+      "lon": -85.20357,
+      "precision": "aerodrome",
+      "display": "Chattanooga Metropolitan Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Chattanooga Metropolitan Airport (CHA)",
+      "checked": "2026-12-21"
+    },
+    "CHS": {
+      "lat": 32.884601,
+      "lon": -80.036882,
+      "precision": "aerodrome",
+      "display": "CHS",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Charleston International Airport (CHS)",
+      "checked": "2026-12-21"
+    },
+    "CMH": {
+      "lat": 39.99795,
+      "lon": -82.88352,
+      "precision": "aerodrome",
+      "display": "John Glenn Columbus International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "John Glenn Columbus International Airport (CMH)",
+      "checked": "2026-12-21"
+    },
+    "CWA": {
+      "lat": 44.783717,
+      "lon": -89.672698,
+      "precision": "aerodrome",
+      "display": "Central Wisconsin Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Central Wisconsin Airport (CWA)",
+      "checked": "2026-12-21"
+    },
+    "DEN": {
+      "lat": 39.848235,
+      "lon": -104.673806,
+      "precision": "aerodrome",
+      "display": "Denver International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Denver International Airport (DEN)",
+      "checked": "2026-12-21"
+    },
+    "DLH": {
+      "lat": 46.842069,
+      "lon": -92.193236,
+      "precision": "aerodrome",
+      "display": "Duluth Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Duluth International Airport (DLH)",
+      "checked": "2026-12-21"
+    },
+    "DSM": {
+      "lat": 41.53934,
+      "lon": -93.6586,
+      "precision": "aerodrome",
+      "display": "Des Moines International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Des Moines International Airport (DSM)",
+      "checked": "2026-12-21"
+    },
+    "DTW": {
+      "lat": 42.224579,
+      "lon": -83.34898,
+      "precision": "aerodrome",
+      "display": "Detroit Metropolitan Wayne County Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Detroit Metropolitan Wayne County Airport (DTW)",
+      "checked": "2026-12-21"
+    },
+    "EAT": {
+      "lat": 47.404474,
+      "lon": -120.210396,
+      "precision": "aerodrome",
+      "display": "EAT",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pangborn Memorial (Wenatchee) Airport (EAT)",
+      "checked": "2026-12-21"
+    },
+    "EGE": {
+      "lat": 39.64275,
+      "lon": -106.915944,
+      "precision": "aerodrome",
+      "display": "Eagle County Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eagle County Regional Airport (EGE)",
+      "checked": "2026-12-21"
+    },
+    "FCA": {
+      "lat": 48.3105,
+      "lon": -114.256,
+      "precision": "aerodrome",
+      "display": "Glacier Park Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Glacier Park International Airport (FCA)",
+      "checked": "2026-12-21"
+    },
+    "GEG": {
+      "lat": 47.61986,
+      "lon": -117.53384,
+      "precision": "aerodrome",
+      "display": "Spokane International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Spokane International Airport (GEG)",
+      "checked": "2026-12-21"
+    },
+    "GPT": {
+      "lat": 30.407269,
+      "lon": -89.070094,
+      "precision": "aerodrome",
+      "display": "Gulfport-Biloxi Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Gulfport-Biloxi International Airport (GPT)",
+      "checked": "2026-12-21"
+    },
+    "JAC": {
+      "lat": 43.607336,
+      "lon": -110.73775,
+      "precision": "aerodrome",
+      "display": "Jackson Hole Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Jackson Hole Airport (JAC)",
+      "checked": "2026-12-21"
+    },
+    "JAX": {
+      "lat": 30.49187,
+      "lon": -81.68569,
+      "precision": "aerodrome",
+      "display": "Jacksonville International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Jacksonville International Airport (JAX)",
+      "checked": "2026-12-21"
+    },
+    "JFK": {
+      "lat": 40.645827,
+      "lon": -73.777812,
+      "precision": "aerodrome",
+      "display": "John F. Kennedy International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "John F. Kennedy International Airport (JFK)",
+      "checked": "2026-12-21"
+    },
+    "KOA": {
+      "lat": 19.744253,
+      "lon": -156.045144,
+      "precision": "aerodrome",
+      "display": "Ellison Onizuka Kona Intl At Keahole Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Ellison Onizuka Kona International Airport (KOA)",
+      "checked": "2026-12-21"
+    },
+    "LAS": {
+      "lat": 36.085299,
+      "lon": -115.150338,
+      "precision": "aerodrome",
+      "display": "Harry Reid International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Harry Reid International Airport (LAS)",
+      "checked": "2026-12-21"
+    },
+    "LBF": {
+      "lat": 41.126214,
+      "lon": -100.683653,
+      "precision": "aerodrome",
+      "display": "North Platte Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "North Platte Regional Airport (LBF)",
+      "checked": "2026-12-21"
+    },
+    "LIT": {
+      "lat": 34.729442,
+      "lon": -92.224778,
+      "precision": "aerodrome",
+      "display": "Bill And Hillary Clinton Ntl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Bill and Hillary Clinton National (Little Rock) Airport (LIT)",
+      "checked": "2026-12-21"
+    },
+    "LWB": {
+      "lat": 37.858306,
+      "lon": -80.399483,
+      "precision": "aerodrome",
+      "display": "Greenbrier Valley Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Greenbrier Valley Airport (LWB)",
+      "checked": "2026-12-21"
+    },
+    "MCI": {
+      "lat": 39.29623,
+      "lon": -94.71775,
+      "precision": "aerodrome",
+      "display": "Kansas City International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kansas City International Airport (MCI)",
+      "checked": "2026-12-21"
+    },
+    "MCO": {
+      "lat": 28.431136,
+      "lon": -81.309153,
+      "precision": "aerodrome",
+      "display": "MCO",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Orlando International Airport (MCO)",
+      "checked": "2026-12-21"
+    },
+    "MHT": {
+      "lat": 42.932806,
+      "lon": -71.43575,
+      "precision": "aerodrome",
+      "display": "Manchester Boston Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Manchester-Boston Regional Airport (MHT)",
+      "checked": "2026-12-21"
+    },
+    "MKE": {
+      "lat": 42.94772,
+      "lon": -87.901837,
+      "precision": "aerodrome",
+      "display": "Milwaukee Mitchell International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Milwaukee Mitchell International Airport (MKE)",
+      "checked": "2026-12-21"
+    },
+    "MLI": {
+      "lat": 41.448208,
+      "lon": -90.507769,
+      "precision": "aerodrome",
+      "display": "Quad Cities Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Quad Cities International Airport (Moline) (MLI)",
+      "checked": "2026-12-21"
+    },
+    "MSN": {
+      "lat": 43.134591,
+      "lon": -89.34383,
+      "precision": "aerodrome",
+      "display": "Dane County Regional Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Dane County Regional (Madison) Airport (MSN)",
+      "checked": "2026-12-21"
+    },
+    "MSY": {
+      "lat": 29.98724,
+      "lon": -90.25651,
+      "precision": "aerodrome",
+      "display": "Louis Armstrong New Orleans International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Louis Armstrong New Orleans International Airport (MSY)",
+      "checked": "2026-12-21"
+    },
+    "MYR": {
+      "lat": 33.6824,
+      "lon": -78.92324,
+      "precision": "aerodrome",
+      "display": "Myrtle Beach International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Myrtle Beach International Airport (MYR)",
+      "checked": "2026-12-21"
+    },
+    "OGG": {
+      "lat": 20.898647,
+      "lon": -156.430458,
+      "precision": "aerodrome",
+      "display": "OGG",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kahului Airport (OGG)",
+      "checked": "2026-12-21"
+    },
+    "ORD": {
+      "lat": 41.975591,
+      "lon": -87.903287,
+      "precision": "aerodrome",
+      "display": "Chicago O'Hare International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Chicago O'Hare International Airport (ORD)",
+      "checked": "2026-12-21"
+    },
+    "OTH": {
+      "lat": 43.416944,
+      "lon": -124.247028,
+      "precision": "aerodrome",
+      "display": "Southwest Oregon Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Southwest Oregon Regional (North Bend) Airport (OTH)",
+      "checked": "2026-12-21"
+    },
+    "PDX": {
+      "lat": 45.58919,
+      "lon": -122.59353,
+      "precision": "aerodrome",
+      "display": "Portland International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Portland International Airport (PDX)",
+      "checked": "2026-12-21"
+    },
+    "PHL": {
+      "lat": 39.876356,
+      "lon": -75.242177,
+      "precision": "aerodrome",
+      "display": "Philadelphia International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Philadelphia International Airport (PHL)",
+      "checked": "2026-12-21"
+    },
+    "PHX": {
+      "lat": 33.43551,
+      "lon": -111.99807,
+      "precision": "aerodrome",
+      "display": "Phoenix Sky Harbor Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Phoenix Sky Harbor Airport (PHX)",
+      "checked": "2026-12-21"
+    },
+    "PIT": {
+      "lat": 40.49608,
+      "lon": -80.25547,
+      "precision": "aerodrome",
+      "display": "Pittsburgh International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pittsburgh International Airport (PIT)",
+      "checked": "2026-12-21"
+    },
+    "PLN": {
+      "lat": 45.571426,
+      "lon": -84.785966,
+      "precision": "aerodrome",
+      "display": "Pellston Regional Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Pellston Regional Airport (PLN)",
+      "checked": "2026-12-21"
+    },
+    "PVD": {
+      "lat": 41.722333,
+      "lon": -71.427722,
+      "precision": "aerodrome",
+      "display": "Rhode Island Tf Green Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Rhode Island T.F. Green International Airport (PVD)",
+      "checked": "2026-12-21"
+    },
+    "PWM": {
+      "lat": 43.645644,
+      "lon": -70.308617,
+      "precision": "aerodrome",
+      "display": "Portland Intl Jetport Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Portland International Jetport Airport (PWM)",
+      "checked": "2026-12-21"
+    },
+    "RAP": {
+      "lat": 44.045333,
+      "lon": -103.057361,
+      "precision": "aerodrome",
+      "display": "Rapid City Rgnl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Rapid City Regional Airport (RAP)",
+      "checked": "2026-12-21"
+    },
+    "RDM": {
+      "lat": 44.253308,
+      "lon": -121.160972,
+      "precision": "aerodrome",
+      "display": "Redmond Municipal Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Redmond Municipal Airport (RDM)",
+      "checked": "2026-12-21"
+    },
+    "RDU": {
+      "lat": 35.877639,
+      "lon": -78.787472,
+      "precision": "aerodrome",
+      "display": "RDU",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Raleigh-Durham Airport (RDU)",
+      "checked": "2026-12-21"
+    },
+    "RIC": {
+      "lat": 37.50517,
+      "lon": -77.31967,
+      "precision": "aerodrome",
+      "display": "Richmond International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Richmond International Airport (RIC)",
+      "checked": "2026-12-21"
+    },
+    "RNO": {
+      "lat": 39.4982831,
+      "lon": -119.7687986,
+      "precision": "aerodrome",
+      "display": "Reno-Tahoe International Airport, South Rock Boulevard, Reno, Washoe County, Nevada, 89502, United States",
+      "osmId": "way/209872591",
+      "source": "nominatim",
+      "query": "Reno-Tahoe International Airport",
+      "checked": "2026-10-15"
+    },
+    "ROA": {
+      "lat": 37.320675,
+      "lon": -79.970451,
+      "precision": "aerodrome",
+      "display": "Roanoke-Blacksburg Regional Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Roanoke-Blacksburg Regional Airport (ROA)",
+      "checked": "2026-12-21"
+    },
+    "SAT": {
+      "lat": 29.53384,
+      "lon": -98.47002,
+      "precision": "aerodrome",
+      "display": "San Antonio International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "San Antonio International Airport (SAT)",
+      "checked": "2026-12-21"
+    },
+    "SAV": {
+      "lat": 32.127583,
+      "lon": -81.202139,
+      "precision": "aerodrome",
+      "display": "Savannah / Hilton Head Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Savannah/Hilton Head Airport (SAV)",
+      "checked": "2026-12-21"
+    },
+    "SBY": {
+      "lat": 38.3404,
+      "lon": -75.5102,
+      "precision": "aerodrome",
+      "display": "Salisbury-Wicomico County Regional Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Salisbury Regional Airport (SBY)",
+      "checked": "2026-12-21"
+    },
+    "SDF": {
+      "lat": 38.174086,
+      "lon": -85.736494,
+      "precision": "aerodrome",
+      "display": "Louisville Muhammad Ali Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Louisville Muhammad Ali International Airport (SDF)",
+      "checked": "2026-12-21"
+    },
+    "SEA": {
+      "lat": 47.443617,
+      "lon": -122.302874,
+      "precision": "aerodrome",
+      "display": "Seattle-Tacoma International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Seattle-Tacoma International Airport (SEA)",
+      "checked": "2026-12-21"
+    },
+    "SGF": {
+      "lat": 37.245661,
+      "lon": -93.388628,
+      "precision": "aerodrome",
+      "display": "Springfield-Branson Ntl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Springfield-Branson National Airport (SGF)",
+      "checked": "2026-12-21"
+    },
+    "SLC": {
+      "lat": 40.784782,
+      "lon": -111.984934,
+      "precision": "aerodrome",
+      "display": "SLC",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Salt Lake City Airport (SLC)",
+      "checked": "2026-12-21"
+    },
+    "SYR": {
+      "lat": 43.111181,
+      "lon": -76.106319,
+      "precision": "aerodrome",
+      "display": "Syracuse Hancock Intl Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Syracuse Hancock International Airport (SYR)",
+      "checked": "2026-12-21"
+    },
+    "TPA": {
+      "lat": 27.980134,
+      "lon": -82.534602,
+      "precision": "aerodrome",
+      "display": "Tampa International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Tampa International Airport (TPA)",
+      "checked": "2026-12-21"
+    },
+    "TUL": {
+      "lat": 36.19061,
+      "lon": -95.889423,
+      "precision": "aerodrome",
+      "display": "Tulsa International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Tulsa International Airport (TUL)",
+      "checked": "2026-12-21"
+    },
+    "TVC": {
+      "lat": 44.741578,
+      "lon": -85.581869,
+      "precision": "aerodrome",
+      "display": "Cherry Capital Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Cherry Capital Airport (Traverse City) (TVC)",
+      "checked": "2026-12-21"
+    },
+    "YDF": {
+      "lat": 49.21083,
+      "lon": -57.39139,
+      "precision": "aerodrome",
+      "display": "Deer Lake Regional Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Deer Lake Regional Airport (YDF)",
+      "checked": "2026-12-21"
+    },
+    "YEG": {
+      "lat": 53.30801,
+      "lon": -113.58447,
+      "precision": "aerodrome",
+      "display": "Edmonton International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Edmonton International Airport (YEG)",
+      "checked": "2026-12-21"
+    },
+    "YFC": {
+      "lat": 45.872796,
+      "lon": -66.529609,
+      "precision": "aerodrome",
+      "display": "Fredericton International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Fredericton International Airport (YFC)",
+      "checked": "2026-12-21"
+    },
+    "YHZ": {
+      "lat": 44.88392,
+      "lon": -63.51171,
+      "precision": "aerodrome",
+      "display": "Halifax Stanfield International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Halifax Stanfield Airport (YHZ)",
+      "checked": "2026-12-21"
+    },
+    "YLW": {
+      "lat": 49.95611,
+      "lon": -119.37778,
+      "precision": "aerodrome",
+      "display": "Kelowna International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Kelowna International Airport (YLW)",
+      "checked": "2026-12-21"
+    },
+    "YQB": {
+      "lat": 46.79227,
+      "lon": -71.38431,
+      "precision": "aerodrome",
+      "display": "Québec City Jean Lesage International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Québec City Jean Lesage Airport (YQB)",
+      "checked": "2026-12-21"
+    },
+    "YUL": {
+      "lat": 45.46106,
+      "lon": -73.75019,
+      "precision": "aerodrome",
+      "display": "Montréal-Trudeau Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Montréal-Trudeau Airport (YUL)",
+      "checked": "2026-12-21"
+    },
+    "YVR": {
+      "lat": 49.195355,
+      "lon": -123.179954,
+      "precision": "aerodrome",
+      "display": "Vancouver International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Vancouver International Airport (YVR)",
+      "checked": "2026-12-21"
+    },
+    "YWG": {
+      "lat": 49.90572,
+      "lon": -97.23351,
+      "precision": "aerodrome",
+      "display": "Winnipeg James Armstrong Richardson International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Winnipeg James Armstrong Richardson International Airport (YWG)",
+      "checked": "2026-12-21"
+    },
+    "YXC": {
+      "lat": 49.614454,
+      "lon": -115.786534,
+      "precision": "aerodrome",
+      "display": "Canadian Rockies International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Canadian Rockies International (Cranbrook) Airport (YXC)",
+      "checked": "2026-12-21"
+    },
+    "YXE": {
+      "lat": 52.17083,
+      "lon": -106.69972,
+      "precision": "aerodrome",
+      "display": "Saskatoon John G. Diefenbaker International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Saskatoon John G. Diefenbaker International Airport (YXE)",
+      "checked": "2026-12-21"
+    },
+    "YYC": {
+      "lat": 51.12933,
+      "lon": -114.01294,
+      "precision": "aerodrome",
+      "display": "Calgary International Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Calgary International Airport (YYC)",
+      "checked": "2026-12-21"
+    },
+    "YYG": {
+      "lat": 46.285895,
+      "lon": -63.131378,
+      "precision": "aerodrome",
+      "display": "Charlottetown Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Charlottetown Airport (YYG)",
+      "checked": "2026-12-21"
+    },
+    "YYZ": {
+      "lat": 43.680841,
+      "lon": -79.611559,
+      "precision": "aerodrome",
+      "display": "Toronto Pearson Int'l Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Toronto Pearson Airport (YYZ)",
+      "checked": "2026-12-21"
+    }
+  }
+}

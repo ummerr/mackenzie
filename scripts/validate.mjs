@@ -371,6 +371,156 @@ if (caFile) {
   console.log(`  california-100 ${entries.length} · linked ${caLinked} · verified ${caVerified}/100 · checks ${caChecks}/${entries.length * CA_CHECKS.length} · trips ${trips.length} · photos ${caPhotos}`);
 }
 
+// --- the 50-state US trips contract ------------------------------------------
+// Extends California's 9 trips to all 49 other states in data/us-trips.json,
+// with geocoded coordinates in data/us-trips-geo.json and open-licensed
+// Wikimedia Commons hero photos in data/us-trips-photos.json.
+
+const US_STATE_BBOX = {
+  AL: [-88.5, 30.1, -84.8, 35.1], AK: [-179.5, 51.0, -129.5, 71.6], AZ: [-114.9, 31.3, -109.0, 37.1],
+  AR: [-94.7, 33.0, -89.6, 36.6], CA: [-124.6, 32.4, -114.1, 42.1], CO: [-109.1, 36.9, -102.0, 41.1],
+  CT: [-73.8, 40.9, -71.7, 42.1], DE: [-75.8, 38.4, -75.0, 39.9], FL: [-87.7, 24.4, -79.9, 31.1],
+  GA: [-85.7, 30.3, -80.8, 35.1], HI: [-160.5, 18.8, -154.7, 22.3], ID: [-117.3, 41.9, -111.0, 49.1],
+  IL: [-91.6, 36.9, -87.4, 42.6], IN: [-88.2, 37.7, -84.7, 41.8], IA: [-96.7, 40.3, -90.1, 43.6],
+  KS: [-102.1, 36.9, -94.5, 40.1], KY: [-89.6, 36.4, -81.9, 39.2], LA: [-94.1, 28.9, -88.8, 33.1],
+  ME: [-71.2, 42.9, -66.8, 47.6], MD: [-79.6, 37.9, -75.0, 39.8], MA: [-73.6, 41.2, -69.8, 42.9],
+  MI: [-90.5, 41.6, -82.1, 48.3], MN: [-97.3, 43.4, -89.4, 49.4], MS: [-91.7, 30.1, -88.0, 35.1],
+  MO: [-95.8, 35.9, -89.0, 40.7], MT: [-116.1, 44.3, -104.0, 49.1], NE: [-104.1, 39.9, -95.2, 43.1],
+  NV: [-120.1, 34.9, -114.0, 42.1], NH: [-72.6, 42.6, -70.6, 45.4], NJ: [-75.6, 38.9, -73.8, 41.4],
+  NM: [-109.1, 31.3, -103.0, 37.1], NY: [-79.9, 40.4, -71.8, 45.1], NC: [-84.4, 33.8, -75.4, 36.6],
+  ND: [-104.1, 45.9, -96.5, 49.1], OH: [-84.9, 38.4, -80.5, 42.0], OK: [-103.1, 33.6, -94.4, 37.1],
+  OR: [-124.7, 41.9, -116.4, 46.4], PA: [-80.6, 39.7, -74.6, 42.3], RI: [-71.9, 41.1, -71.0, 42.1],
+  SC: [-83.4, 32.0, -78.5, 35.3], SD: [-104.1, 42.4, -96.4, 46.0], TN: [-90.4, 34.9, -81.6, 36.7],
+  TX: [-106.7, 25.8, -93.5, 36.6], UT: [-114.1, 36.9, -109.0, 42.1], VT: [-73.5, 42.7, -71.4, 45.1],
+  VA: [-83.8, 36.5, -75.2, 39.5], WA: [-124.9, 45.5, -116.8, 49.1], WV: [-82.7, 37.1, -77.7, 40.7],
+  WI: [-93.0, 42.4, -86.2, 47.2], WY: [-111.1, 40.9, -104.0, 45.1],
+  BC: [-139.1, 48.2, -114.0, 60.1], AB: [-120.1, 48.9, -110.0, 60.1], SK: [-110.1, 48.9, -101.3, 60.1],
+  MB: [-102.1, 48.9, -88.9, 60.1], ON: [-95.2, 41.6, -74.3, 56.9], QC: [-79.8, 44.9, -57.1, 62.6],
+  NB: [-69.1, 44.5, -63.7, 48.1], NS: [-66.5, 43.3, -59.6, 47.1], PE: [-64.5, 45.9, -61.9, 47.1],
+  NL: [-67.9, 46.5, -52.5, 60.4],
+};
+const US_SEASONS = new Set(["spring", "summer", "fall", "winter"]);
+const usFile = readJson("us-trips.json", null);
+if (usFile) {
+  const spineFacilities = readJson("facilities.json", { facilities: [] }).facilities;
+  const spineBySlug = new Map(spineFacilities.map((f) => [f.slug, f]));
+  const spineLayoutSlugs = new Set(readJson("layouts.json", { layouts: [] }).layouts.map((l) => l.slug));
+  const caTripSlugs = new Set((caFile?._trips?.trips ?? []).map((t) => t?.slug));
+  const accessCodes = new Set(Object.keys(usFile._access ?? {}));
+  const usCourses = Array.isArray(usFile.courses) ? usFile.courses : [];
+  const usTrips = Array.isArray(usFile.trips) ? usFile.trips : [];
+  const courseBySlug = new Map();
+  let usLinked = 0;
+
+  for (const c of usCourses) {
+    const tag = `us-trips.courses[${c?.slug ?? "?"}]`;
+    if (typeof c !== "object" || c === null) { err(`${tag} is not an object`); continue; }
+    if (typeof c.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.slug)) err(`${tag} slug is not kebab-case`);
+    if (courseBySlug.has(c.slug)) err(`${tag} duplicate course slug`);
+    courseBySlug.set(c.slug, c);
+    if (!c.name) err(`${tag} has no name`);
+    if (!(c.state in US_STATE_BBOX) || c.state === "CA") err(`${tag} state "${c.state}" is not a non-CA US state`);
+    if (!c.locality) err(`${tag} has no locality`);
+    if (!strOrNull(c.architect)) err(`${tag} architect is not string|null`);
+    if (!Array.isArray(c.access) || !c.access.length) err(`${tag} has no access`);
+    for (const a of c.access ?? []) if (!accessCodes.has(a)) err(`${tag} access "${a}" not in _access`);
+    const fee = c.fee ?? {};
+    if (!numOrNull(fee.low) || !numOrNull(fee.high)) err(`${tag} fee is not {low, high} numbers|null`);
+    if (fee.low !== null && fee.high !== null && fee.low > fee.high) err(`${tag} fee.low > fee.high`);
+    if (!CA_URL.test(c.url ?? "")) err(`${tag} url is not a valid URL`);
+    if (!c.highlight) err(`${tag} has no highlight`);
+    if (!c.provenance?.checked || !c.provenance?.source) err(`${tag} missing provenance`);
+    if (c.facilitySlug !== null && c.facilitySlug !== undefined) {
+      usLinked++;
+      const f = spineBySlug.get(c.facilitySlug);
+      if (!f) err(`${tag} facilitySlug "${c.facilitySlug}" is not in facilities.json`);
+      else if (c.layoutSlug !== null && c.layoutSlug !== undefined) {
+        if (!c.layoutSlug.startsWith(`${c.facilitySlug}--`)) err(`${tag} layoutSlug does not belong to facility`);
+        if (!spineLayoutSlugs.has(c.layoutSlug)) err(`${tag} layoutSlug "${c.layoutSlug}" is not in layouts.json`);
+      }
+    }
+  }
+
+  const tripSlugs = new Set();
+  const coveredStates = new Set(["CA"]);
+  for (const t of usTrips) {
+    const tag = `us-trips.trips[${t?.slug ?? "?"}]`;
+    if (typeof t !== "object" || t === null) { err(`${tag} is not an object`); continue; }
+    if (typeof t.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug)) err(`${tag} slug is not kebab-case`);
+    if (tripSlugs.has(t.slug)) err(`${tag} duplicate trip slug`);
+    if (caTripSlugs.has(t.slug)) err(`${tag} collides with a California trip slug`);
+    tripSlugs.add(t.slug);
+    if (!(t.state in US_STATE_BBOX) || t.state === "CA") err(`${tag} state "${t.state}" is not a non-CA US state`);
+    else coveredStates.add(t.state);
+    if (!["flagship", "regional"].includes(t.tier)) err(`${tag} tier "${t.tier}" is not flagship|regional`);
+    if (!Array.isArray(t.seasons) || !t.seasons.length || !t.seasons.every((s) => US_SEASONS.has(s))) err(`${tag} invalid seasons`);
+    for (const k of ["title", "tagline", "when", "base", "story"]) if (typeof t[k] !== "string" || !t[k]) err(`${tag} missing ${k}`);
+    if (!Number.isInteger(t.nights) || t.nights < 1 || t.nights > 7) err(`${tag} nights not 1..7`);
+    const a = t.airport ?? {};
+    if (!/^[A-Z]{3}$/.test(a.code ?? "")) err(`${tag} airport.code is not IATA`);
+    if (!a.name || typeof a.drive !== "string" || !strOrNull(a.note)) err(`${tag} airport incomplete`);
+    if (!Array.isArray(t.courses) || t.courses.length < 2 || t.courses.length > 3) err(`${tag} must name 2–3 courses`);
+    const seen = new Set();
+    for (const cs of t.courses ?? []) {
+      if (seen.has(cs)) err(`${tag} duplicates course ${cs}`);
+      seen.add(cs);
+      if (!courseBySlug.has(cs)) err(`${tag} names unknown course "${cs}"`);
+    }
+    if (!Array.isArray(t.days) || !t.days.every((d) => typeof d === "string" && d)) err(`${tag} days invalid`);
+    else if (t.days.length !== t.nights + 1) err(`${tag} has ${t.days.length} days for ${t.nights} nights`);
+  }
+
+  for (const st of Object.keys(US_STATE_BBOX)) {
+    if (!coveredStates.has(st)) err(`us-trips missing state ${st}`);
+  }
+
+  const usGeo = readJson("us-trips-geo.json", null);
+  if (usTrips.length && !usGeo) err("us-trips has trips but no us-trips-geo.json — run `pnpm data:geocode:us`");
+  if (usGeo) {
+    for (const t of usTrips) {
+      const tag = `us-trips.trips[${t?.slug ?? "?"}]`;
+      const a = usGeo.airports?.[t?.airport?.code];
+      if (!a || a.lat == null) err(`${tag} airport ${t?.airport?.code} missing in us-trips-geo.json`);
+      for (const cs of t?.courses ?? []) {
+        const p = usGeo.points?.[cs];
+        if (!p || p.lat == null) err(`${tag} course ${cs} missing in us-trips-geo.json`);
+        else {
+          const c = courseBySlug.get(cs);
+          const bbox = c ? US_STATE_BBOX[c.state] : null;
+          if (bbox && (p.lon < bbox[0] || p.lon > bbox[2] || p.lat < bbox[1] || p.lat > bbox[3])) {
+            err(`us-trips-geo points[${cs}] (${p.lat}, ${p.lon}) is outside ${c.state}`);
+          }
+        }
+      }
+    }
+  }
+
+  const usPhotos = readJson("us-trips-photos.json", null);
+  let usPhotoCount = 0;
+  if (usPhotos) {
+    const licenses = usPhotos.licenses ?? {};
+    const heroes = {};
+    for (const ph of usPhotos.photos ?? []) {
+      const tag = `us-trips-photos[${ph?.file ?? "?"}]`;
+      if (!ph?.file || !existsSync(resolve(PUB, "..", "trips", "photos", ph.file))) { err(`${tag} missing from public/trips/photos`); continue; }
+      usPhotoCount++;
+      if (!(ph.source?.license in licenses)) err(`${tag} license "${ph.source?.license}" not allowed`);
+      if (!ph.source?.author) err(`${tag} names no author`);
+      if (!CA_URL.test(ph.source?.page ?? "")) err(`${tag} missing Commons URL`);
+      if (!ph.caption) err(`${tag} missing caption`);
+      if (ph.of?.kind === "trip") {
+        if (!tripSlugs.has(ph.of.slug)) err(`${tag} references unknown trip "${ph.of.slug}"`);
+        if (ph.role === "hero") heroes[ph.of.slug] = (heroes[ph.of.slug] ?? 0) + 1;
+      } else if (ph.of?.kind === "course") {
+        if (!courseBySlug.has(ph.of.slug)) err(`${tag} references unknown course "${ph.of.slug}"`);
+      } else err(`${tag} invalid of.kind`);
+    }
+    for (const t of usTrips) if ((heroes[t.slug] ?? 0) !== 1) err(`us-trips.trips[${t.slug}] has ${heroes[t.slug] ?? 0} hero photos, not 1`);
+  } else if (usTrips.length) warn("us-trips has trips but no us-trips-photos.json — run `pnpm data:photos:us`");
+
+  console.log(`  us-trips ${usTrips.length} trips (+${caFile?._trips?.trips?.length ?? 0} CA = ${usTrips.length + (caFile?._trips?.trips?.length ?? 0)}) · ${coveredStates.size}/60 states & provinces · ${usCourses.length} courses · linked ${usLinked} · photos ${usPhotoCount}`);
+}
+
 const builtPath = resolve(PUB, "courses.json");
 const built = existsSync(builtPath) ? JSON.parse(readFileSync(builtPath, "utf8")) : null;
 if (!built) {

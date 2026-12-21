@@ -134,8 +134,9 @@ export default function California() {
           { href: "/california", label: "CA Public 100", active: true },
           {
             href: "/california/trips",
-            label: `Weekend Trips${list ? ` (${list.trips.length})` : ""}`,
+            label: `CA Trips${list ? ` (${list.trips.length})` : ""}`,
           },
+          { href: "/trips", label: "US & Canada Trips" },
           {
             href: "/courses",
             label: `Played Map${history ? ` (${history.facilities})` : ""}`,

@@ -1,0 +1,227 @@
+import { describe, expect, it } from "vitest";
+import {
+  ALL_JURISDICTIONS,
+  CA_PROVINCES,
+  joinAllUsTrips,
+  parseUsTrips,
+  parseUsTripsGeo,
+  parseUsTripsPhotos,
+  STATE_BY_CODE,
+  US_STATES,
+} from "../lib/us-trips";
+import { loadAllTrips } from "../app/trips/bits";
+
+describe("US_STATES & CA_PROVINCES metadata", () => {
+  it("contains all 50 US states and 10 Canadian provinces with unique codes and tile-grid positions", () => {
+    expect(US_STATES.length).toBe(50);
+    expect(CA_PROVINCES.length).toBe(10);
+    expect(ALL_JURISDICTIONS.length).toBe(60);
+    expect(STATE_BY_CODE.size).toBe(60);
+    const usCoords = new Set(US_STATES.map((s) => `${s.col},${s.row}`));
+    expect(usCoords.size).toBe(50);
+    for (const s of US_STATES) {
+      expect(s.col).toBeGreaterThanOrEqual(0);
+      expect(s.col).toBeLessThan(12);
+      expect(s.row).toBeGreaterThanOrEqual(0);
+      expect(s.row).toBeLessThan(8);
+      const [minLon, minLat, maxLon, maxLat] = s.bbox;
+      expect(minLon).toBeLessThan(maxLon);
+      expect(minLat).toBeLessThan(maxLat);
+    }
+    for (const p of CA_PROVINCES) {
+      expect(p.country).toBe("CA");
+      const [minLon, minLat, maxLon, maxLat] = p.bbox;
+      expect(minLon).toBeLessThan(maxLon);
+      expect(minLat).toBeLessThan(maxLat);
+    }
+  });
+});
+
+describe("parseUsTrips", () => {
+  it("drops malformed entries and preserves valid courses and trips", () => {
+    const parsed = parseUsTrips({
+      compiledAt: "2026-12-21",
+      _access: { DF: "daily fee", R: "resort" },
+      courses: [
+        {
+          slug: "bandon-dunes",
+          name: "Bandon Dunes",
+          state: "OR",
+          locality: "Bandon",
+          architect: "David McLay Kidd",
+          access: ["R"],
+          fee: { low: 120, high: 375, note: "seasonal" },
+          tee: { yards: 6732, slope: 138, rating: 73.4, name: "Black" },
+          highlight: "Original walking-only links on the southern Oregon coast.",
+          url: "https://bandondunesgolf.com/",
+          facilitySlug: null,
+          layoutSlug: null,
+          provenance: { checked: "2026-12-21", source: "https://bandondunesgolf.com/", note: null },
+        },
+        { slug: "BAD SLUG", name: "Broken" },
+      ],
+      trips: [
+        {
+          slug: "bandon-walking",
+          state: "OR",
+          tier: "flagship",
+          seasons: ["spring", "summer", "fall"],
+          title: "Bandon Dunes, walking only",
+          tagline: "Three links courses on the southern Oregon coast",
+          when: "May to October",
+          nights: 2,
+          base: "The Lodge at Bandon Dunes",
+          airport: { code: "OTH", name: "Southwest Oregon Regional", drive: "30m", note: null },
+          courses: ["bandon-dunes", "bandon-dunes"],
+          days: ["Fri · arrive", "Sat · 36 holes", "Sun · morning round"],
+          story: "A walking-only pilgrimage.",
+        },
+        { slug: "broken-trip", state: "XX" },
+      ],
+    });
+    expect(parsed.courses).toHaveLength(1);
+    expect(parsed.trips).toHaveLength(1);
+    expect(parsed.trips[0].state).toBe("OR");
+  });
+
+  it("parses geo and photos safely", () => {
+    const geo = parseUsTripsGeo({
+      points: {
+        "bandon-dunes": {
+          lat: 43.187,
+          lon: -124.389,
+          precision: "course_feature",
+          display: "Bandon Dunes",
+          osmId: "way/1",
+          source: "nominatim",
+          query: "Bandon Dunes",
+          checked: "2026-12-21",
+        },
+      },
+      airports: {},
+    });
+    expect(geo.points["bandon-dunes"].precision).toBe("course_feature");
+
+    const photos = parseUsTripsPhotos({
+      licenses: { "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/" },
+      photos: [],
+    });
+    expect(photos.photos).toEqual([]);
+  });
+});
+
+describe("joinAllUsTrips", () => {
+  it("computes fee totals and joins played facilities cleanly", () => {
+    const usFile = parseUsTrips({
+      compiledAt: "2026-12-21",
+      _access: { DF: "daily fee" },
+      courses: [
+        {
+          slug: "c-one",
+          name: "Course One",
+          state: "NC",
+          locality: "Sanford",
+          architect: "Mike Strantz",
+          access: ["DF"],
+          fee: { low: 150, high: 250, note: "seasonal" },
+          tee: { yards: 6557, slope: 150, rating: 73.2, name: "Ripper" },
+          highlight: "Dramatic sandhills routing.",
+          url: "https://example.com/1",
+          facilitySlug: "tobacco-road-golf-club",
+          layoutSlug: null,
+          provenance: { checked: "2026-12-21", source: "https://example.com/1", note: null },
+        },
+        {
+          slug: "c-two",
+          name: "Course Two",
+          state: "NC",
+          locality: "Pinehurst",
+          architect: "Donald Ross",
+          access: ["DF"],
+          fee: { low: 200, high: 300, note: "seasonal" },
+          tee: { yards: 6800, slope: 135, rating: 72.5, name: "Back" },
+          highlight: "Classic Ross greens.",
+          url: "https://example.com/2",
+          facilitySlug: null,
+          layoutSlug: null,
+          provenance: { checked: "2026-12-21", source: "https://example.com/2", note: null },
+        },
+      ],
+      trips: [
+        {
+          slug: "nc-sandhills-test",
+          state: "NC",
+          tier: "flagship",
+          seasons: ["spring", "fall"],
+          title: "Sandhills Test",
+          tagline: "Two North Carolina standouts",
+          when: "Spring and fall",
+          nights: 2,
+          base: "Pinehurst Village",
+          airport: { code: "RDU", name: "Raleigh-Durham International", drive: "1h 15m", note: null },
+          courses: ["c-one", "c-two"],
+          days: ["Fri", "Sat", "Sun"],
+          story: "Great golf.",
+        },
+      ],
+    });
+
+    const facilities = new Map([
+      [
+        "tobacco-road-golf-club",
+        {
+          slug: "tobacco-road-golf-club",
+          name: "Tobacco Road Golf Club",
+          country: "US",
+          region: "NC",
+          locality: "Sanford",
+          played: true,
+          layouts: [
+            {
+              slug: "tobacco-road-golf-club",
+              grintLayoutName: null,
+              played: true,
+              timesPlayed: 2,
+              avgScore: 86,
+              flags: [],
+              personalRank: 5,
+              ratings: null,
+            },
+          ],
+        },
+      ],
+    ]);
+
+    const res = joinAllUsTrips({
+      california: null,
+      caGeo: null,
+      caPhotos: null,
+      usFile,
+      usGeo: null,
+      usPhotos: null,
+      facilities: facilities as never,
+    });
+
+    expect(res.trips).toHaveLength(1);
+    expect(res.trips[0].fee).toEqual({ low: 350, high: 550 });
+    expect(res.trips[0].played).toBe(1);
+    expect(res.trips[0].courses[0].statePlayed).toBe("played");
+    expect(res.trips[0].courses[1].statePlayed).toBe("unplayed");
+    expect(res.statesCovered).toBe(1);
+    expect(res.statesPlayed).toBe(1);
+  });
+
+  it("loads all 50 US states and 10 Canadian provinces with geocoded stops and hero photos", () => {
+    const { all } = loadAllTrips();
+    expect(all.statesCovered).toBe(50);
+    expect(all.provincesCovered).toBe(10);
+    expect(all.trips.length).toBe(101);
+    expect(all.byState.get("CA")?.length).toBe(9);
+    expect(all.byState.get("ON")?.length).toBe(3);
+    expect(all.provincesPlayed).toBeGreaterThanOrEqual(1);
+    for (const t of all.trips) {
+      expect(t.stops.length).toBe(t.courses.length + 1);
+      expect(t.photos.hero).not.toBeNull();
+    }
+  });
+});

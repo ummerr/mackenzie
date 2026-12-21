@@ -24,6 +24,14 @@ import {
   type RoundHistory,
   type SourceRounds,
 } from "@/lib/round-history";
+import {
+  parseUsTrips,
+  parseUsTripsGeo,
+  parseUsTripsPhotos,
+  type UsTripsFile,
+  type UsTripsGeo,
+  type UsTripsPhotos,
+} from "@/lib/us-trips";
 
 /* Every page reads the same committed artifacts the same way, so the readers
  * live here once. Two contracts:
@@ -150,6 +158,33 @@ export function loadCalifornia100Geo(): California100Geo | null {
 export function loadCalifornia100(): California100File | null {
   try {
     return parseCalifornia100(loadJson<unknown>("california-100.json"));
+  } catch {
+    return null;
+  }
+}
+
+/** The 49-state national golf trips dataset — extends California's 9 weekends
+ *  to all 50 states. Absent on a checkout that never had it: /trips still
+ *  renders California's trips without crashing. */
+export function loadUsTrips(): UsTripsFile | null {
+  try {
+    return parseUsTrips(loadJson<unknown>("us-trips.json"));
+  } catch {
+    return null;
+  }
+}
+
+export function loadUsTripsGeo(): UsTripsGeo | null {
+  try {
+    return parseUsTripsGeo(loadJson<unknown>("us-trips-geo.json"));
+  } catch {
+    return null;
+  }
+}
+
+export function loadUsTripsPhotos(): UsTripsPhotos | null {
+  try {
+    return parseUsTripsPhotos(loadJson<unknown>("us-trips-photos.json"));
   } catch {
     return null;
   }

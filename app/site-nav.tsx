@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/* Five crisp golfer-first pillars. Exported so tests/nav-parity.test.ts keeps
+/* Six crisp golfer-first pillars. Exported so tests/nav-parity.test.ts keeps
  * the static /courses header in lockstep with the Next.js masthead.
  *
  * Sub-routes highlight their parent pillar cleanly:
- *   /california/* -> Courses
+ *   /california/trips* -> Trips
+ *   /california, /courses -> Courses
  */
 export const SECTIONS = [
   { href: "/", label: "Home" },
@@ -15,12 +16,24 @@ export const SECTIONS = [
   { href: "/bag", label: "Bag" },
   { href: "/rounds", label: "Rounds" },
   { href: "/california", label: "Courses" },
+  { href: "/trips", label: "Trips" },
 ] as const;
 
 function isActive(href: string, pathname: string): boolean {
   if (href === "/") return pathname === "/";
+  if (href === "/trips") {
+    return (
+      pathname === "/trips" ||
+      pathname.startsWith("/trips/") ||
+      pathname === "/california/trips" ||
+      pathname.startsWith("/california/trips/")
+    );
+  }
   if (href === "/california") {
-    return pathname === "/california" || pathname.startsWith("/california/") || pathname === "/courses";
+    return (
+      pathname === "/california" ||
+      pathname === "/courses"
+    );
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
