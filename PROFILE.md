@@ -44,31 +44,53 @@ takes it off. Hit the shots and the sentence retires itself.
 | Mean score | **88.4** — 79 layouts, 18 holes |
 | Favourite | **Bethpage State Park (Black)** — own ranking, no. 1 |
 
-## This week
+## Standing targets
 
-The week of 2026-09-29, measured against the newest capture (2026-12-19) — record time, not wall time:
-a goal is open until the record outruns its week, then achieved or missed
-by what the record says. The engine proposes (`pnpm goals:propose`);
-data/goals.json is the human's commit.
+Set 2026-09-29, measured against the newest capture (2026-12-19) — record time, not wall time.
+A next-round target stands until a new set replaces it, and every round
+since is scored on its own number; the status is the newest round's.
+`pnpm refresh` writes a new set when a scored round has moved the plan's
+targets (`pnpm goals:roll`); data/goals.json stays hand-editable.
 
-- **missed** — up-and-downs in the week's first watch round: 0 holes → 3 holes (6 chances) — Chip on, one putt — the biggest line in the ledger (4.1 strokes a round): you get up and down 15% of the time, a 13 index 35%, a 5 index 47%. Three of the usual six or seven chances in the next watch round. Putt from the fringe; from rough, the club that lands on the green and runs; then a full routine on the 4–8 footer.
-- **achieved** — greens in regulation in the week's first round: 6 greens → 5 greens (18 holes) — Greens from 100–175 (2.1 strokes a round): 5.1 a round now, a 13 index 5.3, a 5 index 7.6. Five greens in the next linked round. One more club — 45% of your classified misses stop short of the hole — and outside 140 yd the target is the middle of the green.
-- **missed** — doubles or worse in the week's first round: 4 holes → at most 2 holes (18 holes) — Doubles or worse: 6.2 a round over the five watch rounds, a 5 index 1.44. Two or fewer in the next linked round. Bogey is fine; the second dropped stroke is the one to refuse — sideways out of trouble, chip to the fat of the green, two-putt. All three goals need the round on the watch AND its Grint card captured; the 3 Hybrid range block is dropped, not carried — a club measured at a monitor is a number on the bag page, not a stroke.
+- **achieved** — up-and-downs, newest watch round since the targets were set: 3 holes → 3 holes (9 chances) — Chip on, one putt: you get up and down 23.9% of the time, a 13 index 35%. Putt from the fringe. From rough, pick the club that lands on the green and runs — the lob wedge reaches the green 69% of the time from inside 50 yd. Then the 4–8 footer gets a full routine.
+  - 2026-10-05 Meadow Club Fairfax: 0 of 6 chances — missed
+  - 2026-10-14 Ocean | Half Moon Bay Golf Links: 1 of 4 chances — missed
+  - 2026-12-10 Ke'olu | Hualalai Golf Club: 2 of 5 chances — missed
+  - 2026-12-17 Phoenix | Raven Golf Club: 5 of 8 chances — hit
+  - 2026-12-18 Pinnacle Course | Troon North Golf Course: 1 of 6 chances — missed
+  - 2026-12-18 Monument Course | Troon North Golf Course: 3 of 9 chances — hit
+  - 2026-12-19 Papago Golf Course: not scored — no linked watch scorecard
+- **achieved** — greens in regulation, newest round since the targets were set: 5 greens → 5 greens (18 holes) — Greens from 100–175: 5.1 greens a round, a 13 index 5.3. One more club. 41% of your classified misses from 50–200 yd stopped short of the hole; outside 140 yd the target is the middle of the green, never the pin.
+  - 2026-10-05 Meadow Club Fairfax: 6 of 18 holes — hit
+  - 2026-10-14 Ocean | Half Moon Bay Golf Links: 9 of 18 holes — hit
+  - 2026-12-10 Ke'olu | Hualalai Golf Club: 7 of 18 holes — hit
+  - 2026-12-17 Phoenix | Raven Golf Club: 7 of 18 holes — hit
+  - 2026-12-18 Pinnacle Course | Troon North Golf Course: 3 of 18 holes — missed
+  - 2026-12-18 Monument Course | Troon North Golf Course: 5 of 18 holes — hit
+  - 2026-12-19 Papago Golf Course: not scored — no linked watch scorecard
+- **missed** — doubles or worse, newest round since the targets were set: 8 holes → at most 2 holes (18 holes) — Doubles or worse: 5.1 a round, a 5 index 1.44. Bogey is fine; the second dropped stroke is the one to refuse.
+  - 2026-10-05 Meadow Club Fairfax: 4 of 18 holes — missed
+  - 2026-10-14 Ocean | Half Moon Bay Golf Links: 5 of 18 holes — missed
+  - 2026-12-10 Ke'olu | Hualalai Golf Club: 3 of 18 holes — missed
+  - 2026-12-17 Phoenix | Raven Golf Club: 1 of 18 holes — hit
+  - 2026-12-18 Pinnacle Course | Troon North Golf Course: 4 of 18 holes — missed
+  - 2026-12-18 Monument Course | Troon North Golf Course: 8 of 18 holes — missed
+  - 2026-12-19 Papago Golf Course: not scored — no linked watch scorecard
 
-Past weeks: 2026-09-09 (0/2 achieved) · 2026-09-16 (1/2 achieved)
+Earlier sets: 2026-09-09 (0/2 achieved) · 2026-09-16 (1/2 achieved)
 
 ## The plan
 
 Break 80. A 79 is a differential of 6.9 / 5.4 / 6.8 / 4.9 / 5.7 at the rated tees the watch has heard; the 5–7 index the
 benchmarks describe is ~6.5, and the record's index is 13.9 —
-7.4 strokes a round by the index, 6.1 priced in the ledger below
+7.4 strokes a round by the index, 6 priced in the ledger below
 (the areas overlap; the two are printed together, not summed).
 A 5 index breaks 80 in 40.7% of rounds.
 
 | Area | You | 13 band | 5 band | Strokes | Price |
 |---|---|---|---|---|---|
-| Chip on, one putt | 23.2% (n 56) | 35% | 47% | 3.1 | 12.9 missed greens a round × (47% − 23.2%) = 3.1 |
-| Greens from 100–175 | 5.1 greens/round (n 20) | 5.3 greens/round | 7.6 greens/round | 1.9 | (7.6 − 5.1 greens) × (1 − 23.2% saved) = 1.9 |
+| Chip on, one putt | 23.9% (n 71) | 35% | 47% | 3 | 12.9 missed greens a round × (47% − 23.9%) = 3 |
+| Greens from 100–175 | 5.1 greens/round (n 20) | 5.3 greens/round | 7.6 greens/round | 1.9 | (7.6 − 5.1 greens) × (1 − 23.9% saved) = 1.9 |
 | Lag speed | 9.5 % of holes (n 359) | 10% | 6% | 0.6 | (9.5% − 6%) × 18 holes = 0.6 |
 | Contact off the tee | 2.8 per round (n 149) | 3.3 per round | 2 per round | 0.5 | (2.8 − 2 a round) × (+1.48 on those holes − +0.91 on the rest) = 0.5 |
 | Doubles or worse | 5.1 per round (n 198) | 4.7 per round | 1.4 per round | — | the doubles carry 122 of 206 strokes over par on 198 holes — an outcome of the four areas above, not a fifth |
@@ -263,7 +285,7 @@ of claim this repo refuses to print.
 The last 10 distinct 18-hole cards, 2026-09-08 → 2026-12-19, measured from the
 newest card — never from today, so this file reads the same until the record
 changes. Quick-entry echoes of a card already on file are not counted twice.
-The watch heard 7 of the 10 through a confirmed link; pars come from the
+The watch heard 9 of the 10 through a confirmed link; pars come from the
 watch, so over par, double bogeys and the worst hole print only on those. A blank
 penalty cell is Grint's "not counted" — clean, or never entered — so every penalty
 figure is a floor.
@@ -277,8 +299,8 @@ figure is a floor.
 | 2026-10-14 | Ocean \| Half Moon Bay Golf Links (White) | **88** | +16 | 35 | 3 | 2 | 10/15 | 3 | 3 | 5 | 7 on H6 (par 4) | 45 shots |
 | 2026-12-10 | Ke'olu \| Hualalai Golf Club (Regular) | **85** | +13 | 34 | 3 | 1 | 14/16 | 6 | 4 | 3 | 8 on H2 (par 5) | 43 shots |
 | 2026-12-17 | Phoenix \| Raven Golf Club (White) | **78** | +6 | 28 | 8 | 0 | 6/14 | 2 | 3 | 1 | 6 on H16 (par 4) | 44 shots |
-| 2026-12-18 | Pinnacle Course \| Troon North Golf Course (Silver) | **90** | — | 34 | 6 | 4 | 9/14 | 5 | 3 | — | — | — |
-| 2026-12-18 | Monument Course \| Troon North Golf Course (Silver) | **93** | — | 33 | 5 | 2 | 8/15 | 7 | 7 | — | — | — |
+| 2026-12-18 | Pinnacle Course \| Troon North Golf Course (Silver) | **90** | +19 | 34 | 6 | 4 | 9/14 | 5 | 3 | 4 | 7 on H4 (par 4) | 43 shots |
+| 2026-12-18 | Monument Course \| Troon North Golf Course (Silver) | **93** | +21 | 33 | 5 | 2 | 8/15 | 7 | 7 | 8 | 6 on H2 (par 3) | 47 shots |
 | 2026-12-19 | Papago Golf Course (White) | **92** | — | 38 | 2 | 4 | 8/18 | 3 | 4 | — | — | — |
 
 Fairways are hit over Grint's classified codes; Pen is penalty strokes (W, D, O) and
@@ -288,11 +310,11 @@ or worse against the watch's par.
 ### The read
 
 - 10 cards from 2026-09-08 to 2026-12-19: 88.3 a round, from 77 at Lincoln Park Golf Course to 99 at Lake | The Olympic Club; 5 of the 10 under 90, 2 under 80. The career runs 90.3.
-- Double bogey or worse 4.3 times a round on the 7 rounds the watch heard, carrying 55% of the strokes dropped over par — the score is made on the blow-up holes, not on the bogeys.
+- Double bogey or worse 4.7 times a round on the 9 rounds the watch heard, carrying 58% of the strokes dropped over par — the score is made on the blow-up holes, not on the bogeys.
 - Fairways 61% (86 of 142 classified holes; career 61%): 12 missed left, 32 right, 12 unspecified — the miss leans right, so there is a side to aim away from.
-- 2.4 troublesome tee balls a round on the watch's 7 rounds — a mishit wood, a bunker, or a punch-out next — and those holes went +1.6 against +0.8 on the rest.
-- 5.5 greens a round on Grint's last 10 charted rounds. The watch saw 55 of 125 approaches from 50–200 yd finish on the green (44%); of the 70 misses it could place, 49% were short.
-- Up and down 11 of 40 (28%) when the last shot started inside 50 yd; chips that reach the green stop a median 9.0 yd from the hole, 2 of 18 inside 6 ft.
+- 2.8 troublesome tee balls a round on the watch's 9 rounds — a mishit wood, a bunker, or a punch-out next — and those holes went +1.5 against +0.8 on the rest.
+- 5.5 greens a round on Grint's last 10 charted rounds. The watch saw 69 of 155 approaches from 50–200 yd finish on the green (45%); of the 86 misses it could place, 43% were short.
+- Up and down 15 of 55 (27%) when the last shot started inside 50 yd; chips that reach the green stop a median 9.0 yd from the hole, 2 of 27 inside 6 ft.
 - 34.1 putts a round (career 35.6): 1.9 three-putts a round, 11% of holes, against 3.6 one-putts.
 - 3.4 penalty strokes a card on the row — 34 drops, 0 penalty areas, 0 out of bounds — and 3.2 bunker shots a card; 0 of 10 cards blank throughout. Career: 2.5 and 2.0 a card. A blank cell is Grint's "not counted", so every one of these is a floor.
 - The chart's last 10 differentials average 15.9 (career 17.5) and moved the trending handicap from 13.9 to 13.9.
@@ -307,26 +329,26 @@ Grint's chart rows are sliced by position and never joined to the cards; their l
 | Strokes | **88.3 (10 rounds)** | 90.3 (151 rounds) | mean over distinct 18-hole cards; a quick-entry echo of a card on file is not counted twice |
 | Best / worst | **77 / 99** | 77 / 102 |  |
 | Cards under 90 / under 80 | **5 / 2 of 10** | 60 / 3 of 151 |  |
-| Over par | **+15.7 (7 rounds the watch heard)** | +17.7 (11 rounds) | card strokes against the watch's pars, on confirmed links only |
-| Double bogey or worse | **4.3 a round (7 rounds heard)** | 5.1 a round (11 rounds) | holes two or more over the watch's par |
-| Over-par strokes those holes carry | **55%** | 59% | of every stroke dropped over par on an over-par hole |
-| Par 3 / 4 / 5, over par | **+0.7 / +1.0 / +0.7 (126 holes)** | +0.9 / +1.1 / +0.9 (198 holes) | mean strokes over par by hole par, same join |
+| Over par | **+16.7 (9 rounds the watch heard)** | +17.7 (11 rounds) | card strokes against the watch's pars, on confirmed links only |
+| Double bogey or worse | **4.7 a round (9 rounds heard)** | 5.1 a round (11 rounds) | holes two or more over the watch's par |
+| Over-par strokes those holes carry | **58%** | 59% | of every stroke dropped over par on an over-par hole |
+| Par 3 / 4 / 5, over par | **+0.8 / +1.0 / +0.8 (162 holes)** | +0.9 / +1.1 / +0.9 (198 holes) | mean strokes over par by hole par, same join |
 | **Off the tee** | | | |
 | Fairways hit | **61% (86 of 142 holes)** | 61% (1012 of 1648 holes) | Grint's own codes — hit, left, right, missed; a code outside its legend is carried as unclassified, never read as a miss |
 | Misses left / right / unspecified | **12 / 32 / 12** | 266 / 286 / 84 | leans right |
 | Fairways hit, Grint's chart | **52.1% (last 10 charted)** | 50.6% (118 charted) | Grint's own per-round figure, sliced by position — its denominator is Grint's, not the codes' |
-| Troublesome tee balls | **2.4 a round (17 of 94 par-4/5 tee shots, 7 rounds)** | 2.8 a round (31 of 149, 11 rounds) | a driver, wood or hybrid under 170 yd, a tee ball into a bunker, or a recovery shot next |
-| What one costs | **+1.6 on those holes vs +0.8 on the rest** | +1.5 vs +0.9 | mean strokes over par |
+| Troublesome tee balls | **2.8 a round (25 of 121 par-4/5 tee shots, 9 rounds)** | 2.8 a round (31 of 149, 11 rounds) | a driver, wood or hybrid under 170 yd, a tee ball into a bunker, or a recovery shot next |
+| What one costs | **+1.5 on those holes vs +0.8 on the rest** | +1.5 vs +0.9 | mean strokes over par |
 | **Into the green** | | | |
 | Greens in regulation | **5.5 a round (last 10 charted)** | 5.1 a round (158 charted) | Grint's own chart, sliced by position and never joined to the cards |
 | Par-3 greens hit | **32.0% (last 10 charted)** | 39.0% (158 charted) | Grint's chart, same slice |
-| Approaches 50–200 yd on the green | **44% (125 approaches)** | 41% (198 approaches) | the watch: a shot started 50–200 yd from the pin, a par-3 tee shot included, that ended on the green |
-| Misses short / long / lateral | **34 / 15 / 21** | 48 / 30 / 38 | 0 unclassifiable (the shot's end is the pin itself); 5 into a bunker |
-| From 125–200 yd | **32% on (59)** | 29% on (97) |  |
+| Approaches 50–200 yd on the green | **45% (155 approaches)** | 41% (198 approaches) | the watch: a shot started 50–200 yd from the pin, a par-3 tee shot included, that ended on the green |
+| Misses short / long / lateral | **37 / 19 / 30** | 48 / 30 / 38 | 0 unclassifiable (the shot's end is the pin itself); 8 into a bunker |
+| From 125–200 yd | **35% on (78)** | 29% on (97) |  |
 | **Around the green** | | | |
-| Up and down | **11 of 40 (28%)** | 13 of 56 (23%) | the last heard shot started inside 50 yd off the green and reached it; made = one putt or none on the card |
-| Chips reaching the green | **71% (56 chips)** | 69% (105 chips) | every shot started inside 50 yd from off the green |
-| Chip leave | **median 9.0 yd · 2 of 18 inside 6 ft** | median 7.8 yd · 8 of 39 inside 6 ft | 22 leaves unmeasurable (ended on the pin) |
+| Up and down | **15 of 55 (27%)** | 17 of 71 (24%) | the last heard shot started inside 50 yd off the green and reached it; made = one putt or none on the card |
+| Chips reaching the green | **71% (77 chips)** | 69% (105 chips) | every shot started inside 50 yd from off the green |
+| Chip leave | **median 9.0 yd · 2 of 27 inside 6 ft** | median 7.8 yd · 8 of 39 inside 6 ft | 28 leaves unmeasurable (ended on the pin) |
 | **On the green** | | | |
 | Putts | **34.1 a round (10 rounds)** | 35.6 a round (148 rounds) | the card's total |
 | One-putts | **3.6 a round (10 cards)** | 2.7 a round (148 cards) | holes with exactly one putt on the card |

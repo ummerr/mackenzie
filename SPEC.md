@@ -200,20 +200,28 @@ handicap-differential series in chart order), never a change to these two.
 The one file that records what the golfer *means to do* — a week or two of
 goals — because no ledger can know intent. Everything about how a week is
 going is derived (`lib/goals.ts` metric registry), measured in **record
-time**: a week is open until the newest capture outruns it, then achieved or
-missed by what the record says. The engine proposes (`pnpm goals:propose`,
+time**, never the wall clock. The engine proposes (`pnpm goals:propose`,
 from the plan's ledger since 2026-09-29: the two biggest priced areas as
 next-round targets, then the doubles line; `--legacy` keeps the old top-leak
-+ top-task proposal); pasting into this file is the human's commit — the
-`round-links.json` pattern applied to intent.
++ top-task proposal) and, since 2026-12-21, rolls the targets itself (below);
+the file stays hand-editable.
 
 The `next-round-*` metrics (`doubles`, `gir`, `three-putts`, `up-and-downs`,
-`troublesome-tees`) read the FIRST full 18-hole card dated inside the week —
-the first, so a second round cannot rescue the first — and each needs what it
-needs: par (through a confirmed link to the watch), putts (a full card), or
-the watch itself. A week that ends with no eligible round is `unplayed`,
-neither achieved nor missed. Every metric's `compute` receives the week as
-`{ weekOf, weekEnd }`; the older metrics ignore it.
+`troublesome-tees`) are **standing targets** (since 2026-12-21): a set stands
+from its `weekOf` until the next set's `weekOf`, and EVERY full 18-hole card
+in that span is scored on its own number (`GoalProgress.rounds`); the goal's
+status is the newest round's verdict. Each metric needs what it needs: par
+(through a confirmed link to the watch), putts (a full card), or the watch
+itself — a card that lacks it is listed in `GoalProgress.unscored`, never
+counted as a miss. A set replaced before any round scored it is `unplayed`.
+The standing set also carries `liveNote`, the plan's current wording, so the
+printed numbers are today's and not the day the note was written. The other
+metrics keep the seven-day week.
+
+`pnpm refresh` runs `pnpm goals:roll` (`rollGoals` in `lib/goals.ts`): once a
+round has scored the standing set AND the plan's proposal names different
+metrics or targets, it appends a set dated the day after the newest capture,
+marked `"setBy": "engine"`. It only appends; hand edits are never rewritten.
 
 ```json
 { "weeks": [ { "weekOf": "2026-08-24", "goals": [ {
@@ -227,7 +235,7 @@ neither achieved nor missed. Every metric's `compute` receives the week as
 } ] } ] }
 ```
 
-Weeks sort by `weekOf` and the newest is "this week" everywhere — position,
+Weeks sort by `weekOf` and the newest is the standing set everywhere — position,
 not the wall clock. Unknown metric ids, bad targets, or joins that no longer
 resolve render as their own state (`invalid` / orphaned), never a crash.
 

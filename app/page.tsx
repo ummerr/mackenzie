@@ -256,7 +256,7 @@ export default function Home() {
             <div>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="stamp text-ink-3">02 · Scorecard Targets</span>
-                {week && <span className="stamp text-ink-3">{week.weekOf}</span>}
+                {week && <span className="stamp text-ink-3">Set {week.weekOf}</span>}
               </div>
               <h3 className="mt-2 font-serif text-[30px] leading-[0.98] text-ink-0">
                 Next-round targets
@@ -298,7 +298,7 @@ export default function Home() {
                 </ul>
               ) : (
                 <p className="mt-3 text-[14px] leading-6 text-ink-2">
-                  No weekly targets committed yet. Open the playbook to set your next-round focus.
+                  No targets set yet. Open the playbook to set your next-round focus.
                 </p>
               )}
             </div>
@@ -306,7 +306,7 @@ export default function Home() {
               href="/plan#week"
               className="mt-5 inline-flex items-center gap-1.5 border-t pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-0 rule hover:text-accent-ink"
             >
-              <span>Weekly scorecard &amp; trends</span>
+              <span>Every round scored &amp; trends</span>
               <span aria-hidden>→</span>
             </Link>
           </article>

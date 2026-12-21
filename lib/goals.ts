@@ -107,17 +107,33 @@ export interface GoalInputs {
   plan: Break80 | null;
 }
 
-/** The week a goal belongs to — the next-round metrics read the first
- *  eligible round dated inside it. */
+/** The span a goal is measured over. A next-round goal stands from the day
+ *  its targets were set until the next set replaces it (`weekEnd` is then
+ *  the next set's weekOf, or OPEN_END for the standing set); every other
+ *  metric keeps the seven-day week. */
 export interface MetricContext {
   weekOf: string;
-  /** First day the week no longer contains. */
+  /** First day the span no longer contains. */
   weekEnd: string;
 }
+
+/** The far end of a set nothing has replaced yet. */
+export const OPEN_END = "9999-12-31";
 
 export interface MetricValue {
   value: number | null;
   /** Sample behind the value — rounds, holes, shots, cells. */
+  n: number;
+  unit: string;
+}
+
+/** One round's own number against a standing target. */
+export interface RoundResult {
+  roundId: string;
+  date: string;
+  courseName: string | null;
+  value: number;
+  /** Sample behind the value — holes, chances, tee shots. */
   n: number;
   unit: string;
 }
@@ -129,21 +145,28 @@ interface MetricDef {
   direction: "up" | "down";
   /** True when the metric needs a `club` on the goal entry. */
   needsClub?: boolean;
-  /** True for a metric read off the first round played in the goal's week:
-   *  null until a round lands, and a week that ends without one is
-   *  "unplayed", not "missed". */
+  /** True for a metric read off rounds: null until one lands, and a set
+   *  replaced before any round could score it is "unplayed", not "missed". */
   nextRound?: boolean;
+  /** Next-round metrics only: every round in the span it can score, oldest
+   *  first. `compute` reports the newest of these. */
+  perRound?: (inp: GoalInputs, ctx: MetricContext) => RoundResult[];
   compute: (inp: GoalInputs, club: string | null, ctx: MetricContext) => MetricValue;
 }
 
 const LAST_N = 20;
 
-/* ── the next round ───────────────────────────────────────────────────────
+/* ── the rounds a target is scored on ─────────────────────────────────────
  *
- * The first full 18-hole card dated inside the week — the first, not the
- * newest, so a second round cannot rescue the first. Each metric says what
- * else it needs: par (through a link), putts (a full card), or the watch
- * (a linked shot-bearing round). A round that lacks it is not eligible. */
+ * Until 2026-12-21 a next-round goal read only the FIRST card inside a
+ * seven-day week, so the targets set on 2026-09-29 were judged once, by the
+ * 10-05 round, and every round after it scored nothing — the scorecard went
+ * stale the day it was judged. Now the targets stand until replaced and
+ * every full 18-hole card in the span is scored on its own number; the
+ * goal's status is the newest round's. Each metric says what else it needs:
+ * par (through a link), putts (a full card), or the watch (a linked
+ * shot-bearing round). A round that lacks it is not scored — it is absent
+ * from the list, never a miss. */
 
 interface NextRound {
   card: PlayedRound;
@@ -152,12 +175,13 @@ interface NextRound {
   views: ReturnType<typeof holeViews>;
 }
 
-function nextRound(inp: GoalInputs, ctx: MetricContext, need: "par" | "putts" | "watch"): NextRound | null {
-  if (!inp.roundHistory) return null;
-  const inWeek = inp.roundHistory.rounds
+function roundsInSpan(inp: GoalInputs, ctx: MetricContext, need: "par" | "putts" | "watch"): NextRound[] {
+  if (!inp.roundHistory) return [];
+  const inSpan = inp.roundHistory.rounds
     .filter((r) => r.date >= ctx.weekOf && r.date < ctx.weekEnd && r.entry === "full" && r.holes === 18)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  for (const card of inWeek) {
+    .sort((a, b) => a.date.localeCompare(b.date) || a.roundId.localeCompare(b.roundId));
+  const out: NextRound[] = [];
+  for (const card of inSpan) {
     const pars = parsFor(inp.pars, card);
     let views: ReturnType<typeof holeViews> = [];
     if (inp.garminShots) {
@@ -170,9 +194,38 @@ function nextRound(inp: GoalInputs, ctx: MetricContext, need: "par" | "putts" | 
     if (need === "par" && (pars === null || card.holeStrokes === null)) continue;
     if (need === "putts" && card.holePutts === null) continue;
     if (need === "watch" && views.length === 0) continue;
-    return { card, pars, views };
+    out.push({ card, pars, views });
   }
-  return null;
+  return out;
+}
+
+/** A metric scored round by round. `score` returns null for a round it
+ *  cannot read (a par metric on a card without putts, say). */
+function roundMetric(
+  def: Pick<MetricDef, "label" | "unit" | "direction">,
+  need: "par" | "putts" | "watch",
+  sampleUnit: string,
+  score: (r: NextRound) => { value: number; n: number } | null,
+): MetricDef {
+  const perRound = (inp: GoalInputs, ctx: MetricContext): RoundResult[] =>
+    roundsInSpan(inp, ctx, need).flatMap((r) => {
+      const v = score(r);
+      return v === null
+        ? []
+        : [{ roundId: r.card.roundId, date: r.card.date, courseName: r.card.courseName, ...v, unit: sampleUnit }];
+    });
+  return {
+    ...def,
+    nextRound: true,
+    perRound,
+    compute: (inp, _club, ctx) => {
+      const rounds = perRound(inp, ctx);
+      const newest = rounds[rounds.length - 1];
+      return newest
+        ? { value: newest.value, n: newest.n, unit: sampleUnit }
+        : { value: null, n: 0, unit: sampleUnit };
+    },
+  };
 }
 
 export const METRICS: Record<string, MetricDef> = {
@@ -259,14 +312,11 @@ export const METRICS: Record<string, MetricDef> = {
       return { value: p?.n ?? 0, n: p?.n ?? 0, unit: "shots" };
     },
   },
-  "next-round-doubles": {
-    label: "doubles or worse in the week's first round",
-    unit: "holes",
-    direction: "down",
-    nextRound: true,
-    compute: (inp, _club, ctx) => {
-      const r = nextRound(inp, ctx, "par");
-      if (!r) return { value: null, n: 0, unit: "holes" };
+  "next-round-doubles": roundMetric(
+    { label: "doubles or worse, newest round since the targets were set", unit: "holes", direction: "down" },
+    "par",
+    "holes",
+    (r) => {
       const pars = r.pars as number[];
       let doubles = 0;
       let holes = 0;
@@ -275,19 +325,17 @@ export const METRICS: Record<string, MetricDef> = {
         holes++;
         if (s - pars[i] >= 2) doubles++;
       });
-      return { value: doubles, n: holes, unit: "holes" };
+      return { value: doubles, n: holes };
     },
-  },
-  "next-round-gir": {
-    label: "greens in regulation in the week's first round",
-    unit: "greens",
-    direction: "up",
-    nextRound: true,
-    compute: (inp, _club, ctx) => {
+  ),
+  "next-round-gir": roundMetric(
+    { label: "greens in regulation, newest round since the targets were set", unit: "greens", direction: "up" },
+    "par",
+    "holes",
+    (r) => {
       // Arithmetic GIR: strokes − putts ≤ par − 2. A holed chip counts as a
       // green; the definition is printed with the number.
-      const r = nextRound(inp, ctx, "par");
-      if (!r || r.card.holePutts === null) return { value: null, n: 0, unit: "holes" };
+      if (r.card.holePutts === null) return null;
       const pars = r.pars as number[];
       let gir = 0;
       let holes = 0;
@@ -297,17 +345,14 @@ export const METRICS: Record<string, MetricDef> = {
         holes++;
         if (s - p <= pars[i] - 2) gir++;
       });
-      return { value: gir, n: holes, unit: "holes" };
+      return { value: gir, n: holes };
     },
-  },
-  "next-round-three-putts": {
-    label: "three-putts in the week's first round",
-    unit: "holes",
-    direction: "down",
-    nextRound: true,
-    compute: (inp, _club, ctx) => {
-      const r = nextRound(inp, ctx, "putts");
-      if (!r) return { value: null, n: 0, unit: "holes" };
+  ),
+  "next-round-three-putts": roundMetric(
+    { label: "three-putts, newest round since the targets were set", unit: "holes", direction: "down" },
+    "putts",
+    "holes",
+    (r) => {
       let three = 0;
       let holes = 0;
       for (const p of r.card.holePutts as (number | null)[]) {
@@ -315,33 +360,27 @@ export const METRICS: Record<string, MetricDef> = {
         holes++;
         if (p >= 3) three++;
       }
-      return { value: three, n: holes, unit: "holes" };
+      return { value: three, n: holes };
     },
-  },
-  "next-round-up-and-downs": {
-    label: "up-and-downs in the week's first watch round",
-    unit: "holes",
-    direction: "up",
-    nextRound: true,
-    compute: (inp, _club, ctx) => {
-      const r = nextRound(inp, ctx, "watch");
-      if (!r) return { value: null, n: 0, unit: "chances" };
+  ),
+  "next-round-up-and-downs": roundMetric(
+    { label: "up-and-downs, newest watch round since the targets were set", unit: "holes", direction: "up" },
+    "watch",
+    "chances",
+    (r) => {
       const ud = upAndDowns(r.views);
-      return { value: ud.made, n: ud.chances, unit: "chances" };
+      return { value: ud.made, n: ud.chances };
     },
-  },
-  "next-round-troublesome-tees": {
-    label: "troublesome tee balls in the week's first watch round",
-    unit: "tee shots",
-    direction: "down",
-    nextRound: true,
-    compute: (inp, _club, ctx) => {
-      const r = nextRound(inp, ctx, "watch");
-      if (!r) return { value: null, n: 0, unit: "tee shots" };
+  ),
+  "next-round-troublesome-tees": roundMetric(
+    { label: "troublesome tee balls, newest watch round since the targets were set", unit: "tee shots", direction: "down" },
+    "watch",
+    "tee shots",
+    (r) => {
       const t = troublesomeTees(r.views);
-      return { value: t.troublesome, n: t.teeShots, unit: "tee shots" };
+      return { value: t.troublesome, n: t.teeShots };
     },
-  },
+  ),
   "measured-wedge-cells": {
     label: "partial-wedge cells measured as labeled blocks",
     unit: "cells",
@@ -505,10 +544,49 @@ export function proposalForPlan(plan: Break80): GoalProposal[] {
   return out;
 }
 
+/* ── rolling the targets ──────────────────────────────────────────────────
+ *
+ * Until 2026-12-21 a new set existed only when a person pasted one, and
+ * nobody did for twelve weeks. Now `pnpm refresh` rolls them: once at least
+ * one round has been scored against the standing set, and the plan's
+ * proposal no longer names the same metrics and targets, the engine opens a
+ * new set dated the day after the newest capture — record time, so the same
+ * record rolls the same way on any machine. A set no round has scored yet is
+ * never replaced, which is what keeps a hand-written set standing until it
+ * has been played. The file stays hand-editable; the engine only appends. */
+
+export function rollGoals(
+  progress: GoalsProgress,
+  plan: Break80 | null,
+): (GoalWeek & { setBy: "engine" }) | null {
+  if (!plan || progress.asOf === null) return null;
+  const proposals = proposalForPlan(plan);
+  if (proposals.length === 0) return null;
+  const latest = progress.latest;
+  const weekOf = daysAfter(progress.asOf, 1);
+  if (latest) {
+    if (weekOf <= latest.weekOf) return null;
+    if (!latest.goals.some((g) => g.rounds.length > 0)) return null;
+    const key = (m: string, t: number) => `${m}:${t}`;
+    const standing = latest.goals.map((g) => key(g.goal.metricId, g.goal.target)).sort().join("|");
+    const proposed = proposals.map((p) => key(p.metricId, p.target)).sort().join("|");
+    if (standing === proposed) return null;
+  }
+  return {
+    weekOf,
+    setBy: "engine",
+    goals: proposals.map((p, i) => {
+      const { why, ...goal } = p;
+      return { id: `${weekOf}-${i + 1}`, ...goal, note: why };
+    }),
+  };
+}
+
 /* ── progress, in record time ─────────────────────────────────────────────── */
 
-/** `unplayed`: a next-round goal whose week ended with no eligible round —
- *  neither achieved nor missed, and left out of the n/m tally. */
+/** `unplayed`: a next-round goal replaced by a newer set before any round
+ *  could score it — neither achieved nor missed, and left out of the n/m
+ *  tally. A next-round goal with rounds takes the newest round's verdict. */
 export type GoalStatus = "achieved" | "open" | "missed" | "unplayed" | "invalid";
 
 export interface GoalProgress {
@@ -521,6 +599,17 @@ export interface GoalProgress {
   value: number | null;
   /** Sample behind the value, with its own unit. */
   sample: { n: number; unit: string } | null;
+  /** Next-round metrics: every round scored against the target since it
+   *  was set, oldest first, each with its own verdict. Empty otherwise. */
+  rounds: (RoundResult & { met: boolean })[];
+  /** Next-round metrics: full 18-hole cards in the span this metric could
+   *  not score — no linked watch scorecard for par or shots, or no putts.
+   *  Named so a round's absence from `rounds` is never read as a miss. */
+  unscored: { roundId: string; date: string; courseName: string | null }[];
+  /** The plan's current wording for this target — today's numbers, where
+   *  `goal.note` froze the numbers of the day it was written. Set only on
+   *  the standing set, and only when the plan still proposes the metric. */
+  liveNote: string | null;
   /** Set when leakId/taskId no longer resolves — the reference retired or
    *  was renamed; the goal still measures, the join is just gone. */
   orphaned: string | null;
@@ -530,6 +619,9 @@ export interface WeekProgress {
   weekOf: string;
   /** First day the week no longer contains — weekOf + 7 days. */
   weekEnd: string;
+  /** The next set's weekOf — where this set's next-round targets stop
+   *  being scored. Null for the standing (newest) set. */
+  supersededOn: string | null;
   /** True once the record's asOf has reached weekEnd. */
   over: boolean;
   goals: GoalProgress[];
@@ -550,7 +642,13 @@ export function daysAfter(date: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
-function progressOf(goal: GoalEntry, inp: GoalInputs, over: boolean, ctx: MetricContext): GoalProgress {
+function progressOf(
+  goal: GoalEntry,
+  inp: GoalInputs,
+  over: boolean,
+  week: MetricContext,
+  supersededOn: string | null,
+): GoalProgress {
   const metric = typeof goal.metricId === "string" ? METRICS[goal.metricId] : undefined;
   if (!metric || typeof goal.target !== "number" || (metric.needsClub && !goal.club)) {
     return {
@@ -565,19 +663,51 @@ function progressOf(goal: GoalEntry, inp: GoalInputs, over: boolean, ctx: Metric
       direction: metric?.direction ?? "up",
       value: null,
       sample: null,
+      rounds: [],
+      unscored: [],
+      liveNote: null,
       orphaned: null,
     };
   }
+  const hits = (v: number) => (metric.direction === "up" ? v >= goal.target : v <= goal.target);
+  // A next-round target stands until the next set replaces it.
+  const ctx: MetricContext = metric.nextRound
+    ? { weekOf: week.weekOf, weekEnd: supersededOn ?? OPEN_END }
+    : week;
   const { value, n, unit } = metric.compute(inp, goal.club ?? null, ctx);
-  const met =
-    value !== null && (metric.direction === "up" ? value >= goal.target : value <= goal.target);
-  const status: GoalStatus = met
-    ? "achieved"
-    : !over
-      ? "open"
-      : metric.nextRound && value === null
-        ? "unplayed"
+  const rounds = (metric.perRound?.(inp, ctx) ?? []).map((r) => ({ ...r, met: hits(r.value) }));
+  const scoredIds = new Set(rounds.map((r) => r.roundId));
+  const unscored = metric.nextRound
+    ? (inp.roundHistory?.rounds ?? [])
+        .filter(
+          (r) =>
+            r.date >= ctx.weekOf &&
+            r.date < ctx.weekEnd &&
+            r.entry === "full" &&
+            r.holes === 18 &&
+            !scoredIds.has(r.roundId),
+        )
+        .sort((a, b) => a.date.localeCompare(b.date) || a.roundId.localeCompare(b.roundId))
+        .map((r) => ({ roundId: r.roundId, date: r.date, courseName: r.courseName }))
+    : [];
+  const met = value !== null && hits(value);
+  const status: GoalStatus = metric.nextRound
+    ? value === null
+      ? supersededOn === null
+        ? "open"
+        : "unplayed"
+      : met
+        ? "achieved"
+        : "missed"
+    : met
+      ? "achieved"
+      : !over
+        ? "open"
         : "missed";
+  const liveNote =
+    supersededOn === null && metric.nextRound && inp.plan
+      ? (proposalForPlan(inp.plan).find((p) => p.metricId === goal.metricId)?.why ?? null)
+      : null;
   const orphaned =
     goal.leakId && !inp.leaks.some((l) => l.id === goal.leakId)
       ? `leak "${goal.leakId}" is no longer on the list — retired, or renamed`
@@ -592,6 +722,9 @@ function progressOf(goal: GoalEntry, inp: GoalInputs, over: boolean, ctx: Metric
     direction: metric.direction,
     value,
     sample: { n, unit },
+    rounds,
+    unscored,
+    liveNote,
     orphaned,
   };
 }
@@ -605,14 +738,17 @@ export function buildGoalProgress(file: GoalsFile | null, inp: GoalInputs): Goal
     .sort()
     .pop() ?? null;
 
-  const weeks = (file?.weeks ?? []).map((w): WeekProgress => {
+  const filed = file?.weeks ?? [];
+  const weeks = filed.map((w, i): WeekProgress => {
     const weekEnd = daysAfter(w.weekOf, 7);
     const over = recordAsOf !== null && recordAsOf >= weekEnd;
+    const supersededOn = filed[i + 1]?.weekOf ?? null;
     return {
       weekOf: w.weekOf,
       weekEnd,
+      supersededOn,
       over,
-      goals: w.goals.map((g) => progressOf(g, inp, over, { weekOf: w.weekOf, weekEnd })),
+      goals: w.goals.map((g) => progressOf(g, inp, over, { weekOf: w.weekOf, weekEnd }, supersededOn)),
     };
   });
 

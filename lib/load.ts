@@ -56,7 +56,7 @@ export function loadGarmin(): GarminShots | null {
 }
 
 /** The one asserted-intent file — the week's goals, hand-committed after the
- *  engine proposes them (`pnpm goals:propose`). Absent or unreadable is a
+ *  engine proposes them (`pnpm goals:propose`) and rolls them (`pnpm goals:roll`). Absent or unreadable is a
  *  state the pages render, not a crash. */
 export function loadGoals(): GoalsFile | null {
   try {

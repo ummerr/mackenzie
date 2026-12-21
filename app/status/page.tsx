@@ -57,8 +57,8 @@ export default function StatusPage() {
             </p>
           </div>
           <div className="card p-4">
-            <dt className="stamp text-ink-3">Weekly Goals Proposal</dt>
-            <dd className="mt-2 font-mono text-[13px] text-ink-0">pnpm goals:propose</dd>
+            <dt className="stamp text-ink-3">Targets (rolled by refresh)</dt>
+            <dd className="mt-2 font-mono text-[13px] text-ink-0">pnpm goals:roll</dd>
             <p className="mt-1.5 text-[13px] leading-5 text-ink-2">
               Drafts next-round targets from the Break-80 ledger to commit into <code>data/goals.json</code>.
             </p>

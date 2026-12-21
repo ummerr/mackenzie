@@ -75,14 +75,15 @@ function render(p: GolferProfile): string {
     const wk = p.goals.latest;
     const fmt = (v: number | null, unit: string) =>
       v === null ? "—" : `${Number.isInteger(v) ? v : v.toFixed(1)}${unit === "%" ? "%" : ` ${unit}`}`;
-    out.push("## This week");
+    out.push("## Standing targets");
     out.push("");
     out.push(
-      `The week of ${wk.weekOf}, measured against the newest capture` +
-        `${p.goals.asOf ? ` (${p.goals.asOf})` : ""} — record time, not wall time:`,
-      "a goal is open until the record outruns its week, then achieved or missed",
-      "by what the record says. The engine proposes (`pnpm goals:propose`);",
-      "data/goals.json is the human's commit.",
+      `Set ${wk.weekOf}, measured against the newest capture` +
+        `${p.goals.asOf ? ` (${p.goals.asOf})` : ""} — record time, not wall time.`,
+      "A next-round target stands until a new set replaces it, and every round",
+      "since is scored on its own number; the status is the newest round's.",
+      "`pnpm refresh` writes a new set when a scored round has moved the plan's",
+      "targets (`pnpm goals:roll`); data/goals.json stays hand-editable.",
     );
     out.push("");
     for (const g of wk.goals) {
@@ -90,14 +91,22 @@ function render(p: GolferProfile): string {
       out.push(
         `- **${g.status}** — ${g.label}: ${fmt(g.value, g.unit)} ${arrow} ${fmt(g.goal.target, g.unit)}` +
           (g.sample ? ` (${g.sample.n} ${g.sample.unit})` : "") +
-          (g.goal.note ? ` — ${g.goal.note}` : "") +
+          ((g.liveNote ?? g.goal.note) ? ` — ${g.liveNote ?? g.goal.note}` : "") +
           (g.orphaned ? ` — ⚠ ${g.orphaned}` : ""),
       );
+      for (const r of g.rounds) {
+        out.push(
+          `  - ${r.date} ${r.courseName ?? "unnamed course"}: ${r.value} of ${r.n} ${r.unit} — ${r.met ? "hit" : "missed"}`,
+        );
+      }
+      for (const r of g.unscored) {
+        out.push(`  - ${r.date} ${r.courseName ?? "unnamed course"}: not scored — no linked watch scorecard`);
+      }
     }
     const past = p.goals.weeks.slice(0, -1);
     if (past.length > 0) {
       out.push("");
-      out.push("Past weeks: " +
+      out.push("Earlier sets: " +
         past
           .map((w) => {
             const done = w.goals.filter((g) => g.status === "achieved").length;

@@ -7,6 +7,7 @@ import {
   parseGoalsFile,
   proposalForLeak,
   proposalForPlan,
+  rollGoals,
   type GoalEntry,
   type GoalInputs,
 } from "../lib/goals";
@@ -274,10 +275,10 @@ describe("METRICS — the watch metrics", () => {
   });
 });
 
-/* The next-round metrics read the FIRST full card dated inside the goal's
- * week, need par through a link, and leave a week that ends without a
- * round "unplayed" — neither achieved nor missed. Proposals come from the
- * plan and are never range-data goals. */
+/* The next-round metrics score EVERY full card in the span the targets
+ * stand for, need par through a link, and report the newest round. A set
+ * replaced before any round could score it is "unplayed" — neither achieved
+ * nor missed. Proposals come from the plan and are never range-data goals. */
 
 describe("METRICS — the next round", () => {
   const pars = "444344534443544344".split("").map(Number);
@@ -298,14 +299,19 @@ describe("METRICS — the next round", () => {
     expect(METRICS["next-round-doubles"].compute(inp, null, week).value).toBeNull();
   });
 
-  it("reads the first round in the week, not the newest", () => {
+  it("scores every round in the span and reports the newest", () => {
     const inp = withPar([
       card("r1", "2026-09-22", strokes, putts),
       card("r2", "2026-09-26", pars.map((p) => p), putts),
     ]);
-    expect(METRICS["next-round-doubles"].compute(inp, null, week).value).toBe(4);
-    expect(METRICS["next-round-gir"].compute(inp, null, week).value).toBe(3);
+    expect(METRICS["next-round-doubles"].perRound!(inp, week).map((r) => [r.roundId, r.value])).toEqual([
+      ["r1", 4],
+      ["r2", 0],
+    ]);
+    expect(METRICS["next-round-doubles"].compute(inp, null, week).value).toBe(0);
     expect(METRICS["next-round-three-putts"].compute(inp, null, week).value).toBe(3);
+    const first = withPar([card("r1", "2026-09-22", strokes, putts)]);
+    expect(METRICS["next-round-gir"].compute(first, null, week).value).toBe(3);
   });
 
   it("skips a round without par for the par metrics but not for putts", () => {
@@ -315,18 +321,43 @@ describe("METRICS — the next round", () => {
     expect(METRICS["next-round-three-putts"].compute(inp, null, week).value).toBe(3);
   });
 
-  it("marks a week that ended with no eligible round unplayed, not missed", () => {
-    const inp = withPar([card("r9", "2026-10-05", strokes, putts)]);
-    const p = buildGoalProgress(
-      file("2026-09-21", [goal({ metricId: "next-round-doubles", target: 2 })]),
-      inp,
-    );
-    expect(p.latest!.over).toBe(true);
-    expect(p.latest!.goals[0].status).toBe("unplayed");
+  const doubles = (target: number) => goal({ id: `d${target}`, metricId: "next-round-doubles", target });
+
+  it("keeps a target standing past seven days and scores each later round", () => {
+    // Set 09-21; rounds on 09-22 (4 doubles), 10-05 (4) and 12-17 (0).
+    const inp = withPar([
+      card("r1", "2026-09-22", strokes, putts),
+      card("r2", "2026-10-05", strokes, putts),
+      card("r3", "2026-12-17", pars, putts),
+    ]);
+    const p = buildGoalProgress(file("2026-09-21", [doubles(2)]), inp);
+    const g = p.latest!.goals[0];
+    expect(g.rounds.map((r) => [r.date, r.value, r.met])).toEqual([
+      ["2026-09-22", 4, false],
+      ["2026-10-05", 4, false],
+      ["2026-12-17", 0, true],
+    ]);
+    expect(g.status).toBe("achieved");
+    expect(g.value).toBe(0);
   });
 
-  it("achieves and misses on the round's own number", () => {
-    const inp = withPar([card("r1", "2026-09-22", strokes, putts), card("r9", "2026-10-05", strokes, putts)]);
+  it("is open with no round yet, and unplayed once a newer set replaced it", () => {
+    const inp = withPar([card("r9", "2026-10-05", strokes, putts)]);
+    const two = {
+      weeks: [
+        { weekOf: "2026-09-01", goals: [doubles(2)] },
+        { weekOf: "2026-09-08", goals: [doubles(3)] },
+        { weekOf: "2026-10-06", goals: [doubles(4)] },
+      ],
+    };
+    const p = buildGoalProgress(two, inp);
+    // 09-01..09-08: no round → unplayed. 09-08..10-06: the 10-05 round, 4 > 3.
+    expect(p.weeks.map((w) => w.goals[0].status)).toEqual(["unplayed", "missed", "open"]);
+    expect(p.weeks.map((w) => w.supersededOn)).toEqual(["2026-09-08", "2026-10-06", null]);
+  });
+
+  it("achieves and misses on the newest round's own number", () => {
+    const inp = withPar([card("r1", "2026-09-22", strokes, putts)]);
     const p = buildGoalProgress(
       file("2026-09-21", [
         goal({ id: "a", metricId: "next-round-doubles", target: 4 }),
@@ -376,5 +407,51 @@ describe("proposalForPlan", () => {
       expect(METRICS[x.metricId]).toBeDefined();
       expect(["usable-shots", "measured-wedge-cells"]).not.toContain(x.metricId);
     }
+  });
+
+  /* rollGoals: the engine opens a new set only after a round has scored the
+   * standing one AND the plan's metrics or targets have moved. */
+  describe("rollGoals", () => {
+    const pars = "444344534443544344".split("").map(Number);
+    const round = played({ roundId: "r1", date: "2026-10-05", holeStrokes: pars, holePutts: pars.map(() => 2) });
+    const progress = (weekOf: string, goals: GoalEntry[]) =>
+      buildGoalProgress(
+        file(weekOf, goals),
+        inputs({
+          roundHistory: history({ rounds: [round] }),
+          pars: new Map([["r1", { pars, scorecardId: "s" }]]),
+          plan,
+        }),
+      );
+    const set = (doublesTarget: number) => [
+      goal({ id: "a", metricId: "next-round-up-and-downs", target: 3 }),
+      goal({ id: "b", metricId: "next-round-gir", target: 5 }),
+      goal({ id: "c", metricId: "next-round-doubles", target: doublesTarget }),
+    ];
+
+    it("leaves a set standing while the plan proposes the same targets", () => {
+      expect(rollGoals(progress("2026-09-29", set(2)), plan)).toBeNull();
+    });
+
+    it("opens a new set the day after the newest capture once a scored round moved the targets", () => {
+      const next = rollGoals(progress("2026-09-29", set(3)), plan);
+      expect(next?.weekOf).toBe("2026-10-06");
+      expect(next?.setBy).toBe("engine");
+      expect(next?.goals.map((g) => [g.metricId, g.target])).toEqual([
+        ["next-round-up-and-downs", 3],
+        ["next-round-gir", 5],
+        ["next-round-doubles", 2],
+      ]);
+    });
+
+    it("never replaces a set no round has scored yet", () => {
+      // Set the day after the only round: nothing in its span.
+      expect(rollGoals(progress("2026-10-06", set(3)), plan)).toBeNull();
+    });
+
+    it("carries the plan's current wording on the standing set", () => {
+      const g = progress("2026-09-29", set(2)).latest!.goals[2];
+      expect(g.liveNote).toMatch(/second dropped stroke/);
+    });
   });
 });

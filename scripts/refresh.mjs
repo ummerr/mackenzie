@@ -97,6 +97,7 @@ export function planRefresh({ rawFiles, roundsRawFile, garminRawFile, sessionCou
   // Always: links re-propose (diff-stable, never confirms), validate, derive.
   steps.push({ cmd: "pnpm data:links", why: "re-propose round links (the three-way rule confirms, a human does the rest)" });
   steps.push({ cmd: "pnpm data:validate", why: "the invariants" });
+  steps.push({ cmd: "pnpm goals:roll", why: "open a new set of targets if a scored round moved the plan's" });
   steps.push({ cmd: "pnpm run profile", why: "rewrite PROFILE.md from the new record" });
   steps.push({ cmd: "pnpm flight", why: "rewrite the ball-flight page" });
   return steps;

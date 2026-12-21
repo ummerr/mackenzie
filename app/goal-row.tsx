@@ -1,6 +1,6 @@
 import type { GoalProgress } from "@/lib/goals";
 
-/* One committed weekly target against the record — plus crisp NYT display
+/* One standing target against the record, with every round scored on it — plus crisp NYT display
  * formatters shared across the Home cover and /plan so raw metric IDs and
  * lowercase telemetry strings never leak into headlines. */
 
@@ -57,9 +57,9 @@ export function goalStatusBadge(status: GoalProgress["status"]): string {
     case "missed":
       return "Missed";
     case "open":
-      return "In play";
+      return "Awaiting a round";
     case "unplayed":
-      return "No round posted";
+      return "No round scored";
     default:
       return status;
   }
@@ -72,7 +72,19 @@ export function goalProgressLine(g: GoalProgress): string {
   }
   const sampleStr =
     g.sample && g.sample.n > 0 ? ` · ${g.sample.n} ${g.sample.unit}` : "";
+  if (g.rounds.length > 0) {
+    const hit = g.rounds.filter((r) => r.met).length;
+    const newest = g.rounds[g.rounds.length - 1];
+    return `Newest round ${newest.value} of ${newest.n} ${newest.unit} · Target: ${goalTarget(g)} · hit in ${hit} of ${g.rounds.length} rounds`;
+  }
   return `Recorded ${fmtVal(g.value, g.unit)} · Target: ${goalTarget(g)}${sampleStr}`;
+}
+
+/** "Pinnacle Course | Troon North Golf Course" → "Troon North Golf Course — Pinnacle Course". */
+export function roundCourse(name: string | null): string {
+  if (!name) return "Unnamed course";
+  const [layout, facility] = name.split("|").map((x) => x.trim());
+  return facility ? `${facility} — ${layout}` : layout;
 }
 
 export function GoalRow({ g }: { g: GoalProgress }) {
@@ -115,8 +127,37 @@ export function GoalRow({ g }: { g: GoalProgress }) {
           {goalProgressLine(g)}
         </p>
       )}
-      {g.goal.note && (
-        <p className="mt-2 max-w-3xl text-[13px] leading-5 text-ink-2">{g.goal.note}</p>
+      {g.rounds.length > 0 && (
+        <ol className="mt-3 max-w-3xl border-t rule font-mono text-[11.5px] tabular-nums leading-5">
+          {[...g.rounds].reverse().map((r) => (
+            <li key={r.roundId} className="flex items-baseline gap-3 border-b py-1 rule">
+              <span className="w-[4.5rem] shrink-0 text-ink-2">{r.date.slice(5)}</span>
+              <span className="min-w-0 flex-1 truncate text-ink-1">{roundCourse(r.courseName)}</span>
+              <span className="shrink-0 text-ink-0">
+                {r.value}
+                <span className="hidden sm:inline">
+                  {" "}
+                  of {r.n} {r.unit}
+                </span>
+              </span>
+              <span
+                className="w-12 shrink-0 text-right font-semibold uppercase tracking-[0.08em]"
+                style={{ color: r.met ? "var(--verdict-ok)" : "var(--accent-ink)" }}
+              >
+                {r.met ? "Hit" : "Miss"}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {g.unscored.length > 0 && (
+        <p className="mt-2 max-w-3xl font-mono text-[11px] leading-5 text-ink-3">
+          Not scored, no linked watch scorecard:{" "}
+          {g.unscored.map((r) => `${roundCourse(r.courseName)} ${r.date.slice(5)}`).join(" · ")}
+        </p>
+      )}
+      {(g.liveNote ?? g.goal.note) && (
+        <p className="mt-3 max-w-3xl text-[13px] leading-5 text-ink-2">{g.liveNote ?? g.goal.note}</p>
       )}
       {g.orphaned && (
         <p className="mt-1.5 font-mono text-[11px] text-accent-ink">⚠ {g.orphaned}</p>

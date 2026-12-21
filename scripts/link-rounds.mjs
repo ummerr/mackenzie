@@ -50,6 +50,28 @@ export const AUTO_CONFIRM_BASIS = "same facility, same date, same strokes";
 export const AUTO_CONFIRM_NOTE =
   "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)";
 
+/* The second machine rule (2026-12-21): the two sources spell a facility
+ * differently ("Troon North Golf Club" on the watch, "Troon North Golf
+ * Course" on the Grint), so the facility rule finds no candidate and the
+ * round waited on a hand-added alias — which nobody adds at 4 a.m. When no
+ * same-facility candidate exists, exactly one Grint card on the same date
+ * that agrees with the watch on all 18 hole scores is the same round: 18
+ * matching numbers is stronger evidence than a name and a total. */
+export const CARD_CONFIRM_BASIS = "same date, same card hole by hole";
+export const CARD_CONFIRM_NOTE =
+  "auto-confirmed: no facility match, but one card on the same date agrees on all 18 hole scores (DECISIONS.md 2026-12-21)";
+
+/** True when a Garmin round and a Grint round carry the same 18 hole scores. */
+export function sameCard(garminRound, grintRound) {
+  const g = (garminRound.holes ?? []).map((h) => h.strokes);
+  const c = (grintRound.perHole?.strokes ?? []).map((v) => (v === "" || v == null ? null : Number(v)));
+  return (
+    g.length === 18 &&
+    c.length === 18 &&
+    g.every((v, i) => Number.isFinite(v) && v > 0 && v === c[i])
+  );
+}
+
 export const GARMIN_FACILITY_ALIASES = {
   "harding-park-golf-course": "tpc-harding-park-golf-course",
   // Garmin "Meadow Club", Grint "Meadow Club Fairfax" (2026-10-06).
@@ -126,9 +148,24 @@ export function proposeLink(garminRound, grintRounds) {
   } else if (candidates.length > 1) {
     entry.note = `${candidates.length} Grint rounds match — pick the roundId by hand`;
   } else {
-    entry.note = garminRound.flags.includes("simulation")
-      ? "no Grint round matches — a simulator round is Garmin-only by nature"
-      : "no Grint round matches — a Garmin-only round is legitimate";
+    const simulation = garminRound.flags.includes("simulation");
+    const byCard = simulation
+      ? []
+      : grintRounds.filter((r) => r.date !== null && dates.has(r.date) && sameCard(garminRound, r));
+    if (byCard.length === 1) {
+      const c = byCard[0];
+      entry.candidates = [
+        { roundId: c.roundId, date: c.date, courseName: c.courseName, strokes: c.totals.strokes },
+      ];
+      entry.roundId = c.roundId;
+      entry.basis = CARD_CONFIRM_BASIS;
+      entry.status = "confirmed";
+      entry.note = CARD_CONFIRM_NOTE;
+    } else {
+      entry.note = simulation
+        ? "no Grint round matches — a simulator round is Garmin-only by nature"
+        : "no Grint round matches — a Garmin-only round is legitimate";
+    }
   }
   return entry;
 }
@@ -170,16 +207,18 @@ function main() {
   const out = {
     source: "link-rounds.mjs over data/garmin-rounds.json + data/rounds.json",
     policy:
-      "proposed by machine; confirmed by machine only on one candidate with the same facility, date and strokes, otherwise by hand — edit status to confirmed or rejected; reruns preserve those verbatim",
+      "proposed by machine; confirmed by machine only on one candidate with the same facility, date and strokes, or on one same-date card that agrees on all 18 hole scores, otherwise by hand — edit status to confirmed or rejected; reruns preserve those verbatim",
     links,
   };
   writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
 
   const by = (s) => links.filter((l) => l.status === s).length;
   const linked = links.filter((l) => l.roundId !== null).length;
-  const auto = links.filter((l) => l.status === "confirmed" && l.note === AUTO_CONFIRM_NOTE).length;
+  const auto = links.filter(
+    (l) => l.status === "confirmed" && (l.note === AUTO_CONFIRM_NOTE || l.note === CARD_CONFIRM_NOTE),
+  ).length;
   const pending = links.filter(needsHuman).length;
-  console.log(`links         ${links.length}  (${by("confirmed")} confirmed — ${auto} by the three-way rule, ${by("proposed")} proposed, ${by("rejected")} rejected)`);
+  console.log(`links         ${links.length}  (${by("confirmed")} confirmed — ${auto} by a machine rule, ${by("proposed")} proposed, ${by("rejected")} rejected)`);
   console.log(`with a match  ${linked}  ·  no candidate yet ${links.filter((l) => l.candidates.length === 0).length}  ·  needs a human ${pending}`);
   console.log(`wrote data/round-links.json`);
   return 0;

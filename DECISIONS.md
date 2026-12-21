@@ -6,6 +6,50 @@ a settled question or repeat a mistake that's already been paid for.
 
 ---
 
+## 2026-12-21 — Targets stand and every round is scored; nothing waits on a paste
+
+**Decided:** three changes, all so a nightly capture updates every surface
+without a person.
+
+1. **Next-round targets stand until replaced** (`lib/goals.ts`). A set runs
+   from its `weekOf` to the next set's `weekOf`; every full 18-hole card in
+   the span is scored on its own number and listed (`GoalProgress.rounds`);
+   the status is the newest round's. Cards a metric cannot read (no linked
+   watch scorecard, so no par) are named in `unscored`, never counted a miss.
+   The standing set prints the plan's current wording (`liveNote`), not the
+   numbers frozen in the note.
+2. **The engine rolls the targets** (`pnpm goals:roll`, a `pnpm refresh`
+   step). Once a round has scored the standing set and the plan proposes
+   different metrics or targets, it appends a set dated the day after the
+   newest capture, `"setBy": "engine"`. Append-only.
+3. **A second machine link rule** (`scripts/link-rounds.mjs`): with no
+   same-facility candidate, exactly one same-date Grint card agreeing with
+   the watch on all 18 hole scores is confirmed.
+
+**Why:** the targets set 2026-09-29 were judged once, by the 10-05 round
+(the first card inside a seven-day week), and then nothing — six linked
+rounds through 12-18 scored nothing, including Raven on 12-17, which hit
+all three (5 of 8 up-and-downs, 7 greens, 1 double). A new week existed only
+when someone pasted `goals:propose` output, and nobody did for twelve weeks.
+Separately the two Troon North rounds sat unlinked for want of a hand-added
+alias (watch "Troon North Golf Club", Grint "Troon North Golf Course"), so
+they had no par and no shots anywhere on the site, though both cards agree
+hole for hole.
+
+**Rejected:** one engine-written set per round (rolling after every judged
+round) — backfilling October's sets with December's plan numbers would
+invent history, and two rounds on one day have no honest order of targets.
+**Rejected:** "the first round, so a second cannot rescue the first" — kept
+as information (the full list is printed, misses included) rather than as
+the rule that froze the page. **Rejected:** lending par from the OSM hole
+tags so a watch-less card (Papago 12-19) could be scored: checked against
+the watch on six courses, OSM agreed on Presidio and disagreed on Raven,
+Lincoln Park and Troon North. **Left alone:** the California-100 join when a
+round lands at a new California course still stops the nightly for a person
+— choosing the layout is a judgement.
+
+---
+
 ## 2026-10-15 — The last ten rounds replace "Recent form"
 
 **Decided:** the "Recent form" section of `PROFILE.md` and `/rounds` (a

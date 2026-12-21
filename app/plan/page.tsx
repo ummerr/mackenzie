@@ -15,7 +15,7 @@ import { RangeCard, type RangeBlock } from "./range-card";
 export const metadata = {
   title: "Break 80 Playbook",
   description:
-    "How this golfer breaks 80: six zero-practice on-course rules, a 60-ball range card, every stroke gap priced against 5–7 index benchmarks, and weekly targets.",
+    "How this golfer breaks 80: six zero-practice on-course rules, a 60-ball range card, every stroke gap priced against 5–7 index benchmarks, and standing targets scored on every round.",
   openGraph: {
     title: "Break 80 Playbook — Mackenzie",
     description:
@@ -131,7 +131,7 @@ export default function Plan() {
           { href: "#range", label: "Range Card", native: true },
           { href: "#levers", label: "Stroke Levers", native: true },
           { href: "#trends", label: "Trends", native: true },
-          { href: "#week", label: "This Week", native: true },
+          { href: "#week", label: "Scorecard", native: true },
         ]}
         dateline={`As of ${d.goals.asOf ?? "—"} · ${p.yours.watchRounds} watch rounds`}
         right={
@@ -290,17 +290,27 @@ export default function Plan() {
       <section className="rule-broadsheet mt-12" id="week">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="kicker">05 / Weekly Scorecard</p>
+            <p className="kicker">05 / Scorecard</p>
             <h2 className="section-title mt-1">
-              {week ? `Week of ${week.weekOf}` : "This week"}
+              {week ? `Targets set ${week.weekOf}` : "Targets"}
             </h2>
           </div>
-          <span className="stamp text-ink-3">Next-round targets, judged by the scorecard</span>
+          <span className="stamp text-ink-3">
+            Standing targets · every round scored · record through {d.goals.asOf ?? "—"}
+          </span>
         </div>
+        {week && (
+          <p className="mt-3 max-w-3xl text-[13px] leading-5 text-ink-2">
+            The targets stand until a new set replaces them, and every round captured since is
+            scored on its own number; the badge is the newest round&rsquo;s verdict. Greens and
+            doubles need par, which only the watch records, so a round without a linked watch
+            scorecard is not scored on them.
+          </p>
+        )}
 
         {week === null ? (
           <p className="mt-4 text-[15px] text-ink-2">
-            No weekly targets committed yet. Manage weekly proposals from the{" "}
+            No targets set yet. The next refresh sets them from the plan; see the{" "}
             <Link href="/status" className="text-ink-0 underline underline-offset-2 hover:text-accent-ink">
               Data Desk
             </Link>
@@ -317,7 +327,7 @@ export default function Plan() {
         {pastWeeks.length > 1 && (
           <details className="colophon mt-5 border-t pt-3 rule">
             <summary className="flex cursor-pointer items-center justify-between py-1 text-ink-2 hover:text-ink-0">
-              <span className="stamp">Prior weeks ({pastWeeks.length - 1})</span>
+              <span className="stamp">Earlier targets ({pastWeeks.length - 1})</span>
               <span className="colophon-toggle stamp text-ink-3">Show</span>
             </summary>
             <ul className="mt-3 space-y-2 font-mono text-[11px] leading-5">

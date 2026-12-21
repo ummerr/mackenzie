@@ -1,6 +1,6 @@
 {
   "source": "link-rounds.mjs over data/garmin-rounds.json + data/rounds.json",
-  "policy": "proposed by machine; confirmed by machine only on one candidate with the same facility, date and strokes, otherwise by hand — edit status to confirmed or rejected; reruns preserve those verbatim",
+  "policy": "proposed by machine; confirmed by machine only on one candidate with the same facility, date and strokes, or on one same-date card that agrees on all 18 hole scores, otherwise by hand — edit status to confirmed or rejected; reruns preserve those verbatim",
   "links": [
     {
       "scorecardId": "370331965",
@@ -239,21 +239,35 @@
       "scorecardId": "395109601",
       "garminDate": "2026-12-18",
       "garminCourseName": "Troon North Golf Club ~ Pinnacle",
-      "roundId": null,
-      "status": "proposed",
-      "basis": null,
-      "candidates": [],
-      "note": "no Grint round matches — a Garmin-only round is legitimate"
+      "roundId": "65782433",
+      "status": "confirmed",
+      "basis": "same date, same card hole by hole",
+      "candidates": [
+        {
+          "roundId": "65782433",
+          "date": "2026-12-18",
+          "courseName": "Pinnacle Course | Troon North Golf Course",
+          "strokes": 90
+        }
+      ],
+      "note": "auto-confirmed: no facility match, but one card on the same date agrees on all 18 hole scores (DECISIONS.md 2026-12-21)"
     },
     {
       "scorecardId": "395109602",
       "garminDate": "2026-12-18",
       "garminCourseName": "Troon North Golf Club ~ Monument",
-      "roundId": null,
-      "status": "proposed",
-      "basis": null,
-      "candidates": [],
-      "note": "no Grint round matches — a Garmin-only round is legitimate"
+      "roundId": "65791226",
+      "status": "confirmed",
+      "basis": "same date, same card hole by hole",
+      "candidates": [
+        {
+          "roundId": "65791226",
+          "date": "2026-12-18",
+          "courseName": "Monument Course | Troon North Golf Course",
+          "strokes": 93
+        }
+      ],
+      "note": "auto-confirmed: no facility match, but one card on the same date agrees on all 18 hole scores (DECISIONS.md 2026-12-21)"
     }
   ]
 }

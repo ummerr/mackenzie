@@ -20,6 +20,7 @@ describe("planRefresh", () => {
     expect(cmds(base)).toEqual([
       "pnpm data:links",
       "pnpm data:validate",
+      "pnpm goals:roll",
       "pnpm run profile",
       "pnpm flight",
     ]);
