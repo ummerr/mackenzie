@@ -492,6 +492,17 @@ if (usFile) {
           }
         }
       }
+      const pts = (t?.courses ?? []).map((cs) => usGeo.points?.[cs]).filter((p) => p && p.lat != null);
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const r = (d) => (d * Math.PI) / 180;
+          const s =
+            Math.sin(r(pts[j].lat - pts[i].lat) / 2) ** 2 +
+            Math.cos(r(pts[i].lat)) * Math.cos(r(pts[j].lat)) * Math.sin(r(pts[j].lon - pts[i].lon) / 2) ** 2;
+          const mi = 2 * 3958.8 * Math.asin(Math.sqrt(s));
+          if (mi > 160) warn(`${tag} has courses ${Math.round(mi)} mi apart — check geocodes or split trip`);
+        }
+      }
     }
   }
 

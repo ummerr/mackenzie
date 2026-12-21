@@ -806,6 +806,16 @@
       "query": "Eagle Ridge Resort & Spa (The General), Galena, Illinois",
       "checked": "2026-12-21"
     },
+    "eagles-landing-md": {
+      "lat": 38.30388,
+      "lon": -75.130174,
+      "precision": "course_feature",
+      "display": "Eagle's Landing Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eagle’s Landing Golf Course, Berlin, Maryland",
+      "checked": "2026-12-21"
+    },
     "eastmoreland": {
       "lat": 45.4779844,
       "lon": -122.6385602,
@@ -824,6 +834,16 @@
       "osmId": "way/63521167",
       "source": "geocache:edgewood-tahoe-resort-golf",
       "query": null,
+      "checked": "2026-12-21"
+    },
+    "eisenhower-park-red": {
+      "lat": 40.732891,
+      "lon": -73.572318,
+      "precision": "course_feature",
+      "display": "Eisenhower County Park Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Eisenhower Park Red Course, East Meadow, New York",
       "checked": "2026-12-21"
     },
     "english-turn": {
@@ -874,6 +894,16 @@
       "osmId": null,
       "source": "arcgis",
       "query": "Fallen Oak, Saucier, Mississippi",
+      "checked": "2026-12-21"
+    },
+    "finkbine-golf-course": {
+      "lat": 41.66113,
+      "lon": -91.56684,
+      "precision": "course_feature",
+      "display": "Finkbine Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Finkbine Golf Course, Iowa City, Iowa",
       "checked": "2026-12-21"
     },
     "firekeeper-golf-course": {
@@ -1014,6 +1044,16 @@
       "osmId": null,
       "source": "arcgis",
       "query": "Golf Le Géant, Mont-Tremblant, Quebec, Canada",
+      "checked": "2026-12-21"
+    },
+    "granada-golf-club-ar": {
+      "lat": 34.6496,
+      "lon": -92.8625,
+      "precision": "course_feature",
+      "display": "Granada Golf Club",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Granada Golf Club, Hot Springs Village, Arkansas",
       "checked": "2026-12-21"
     },
     "grand-bear": {
@@ -1167,13 +1207,13 @@
       "checked": "2026-12-21"
     },
     "humber-valley-river-course": {
-      "lat": 48.428771,
-      "lon": -53.579672,
-      "precision": "course_feature",
-      "display": "The View Golf Resort",
+      "lat": 48.9998,
+      "lon": -57.7689,
+      "precision": "manual",
+      "display": "Humber Valley Resort River Course, Little Rapids, Newfoundland",
       "osmId": null,
-      "source": "arcgis",
-      "query": "Humber Valley Resort Golf Course, Little Rapids, Newfoundland and Labrador, Canada",
+      "source": "manual",
+      "query": null,
       "checked": "2026-12-21"
     },
     "incline-village-championship": {
@@ -1204,6 +1244,16 @@
       "osmId": null,
       "source": "arcgis",
       "query": "Ironhorse Golf Club, Leawood, Kansas",
+      "checked": "2026-12-21"
+    },
+    "isabella-golf-club-ar": {
+      "lat": 34.63451,
+      "lon": -92.862687,
+      "precision": "course_feature",
+      "display": "Isabella Golf Course",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "Isabella Golf Club, Hot Springs Village, Arkansas",
       "checked": "2026-12-21"
     },
     "jackson-hole-golf-tennis": {
@@ -1334,6 +1384,16 @@
       "osmId": null,
       "source": "arcgis",
       "query": "The Golf Courses of Lawsonia (Links Course), Green Lake, Wisconsin",
+      "checked": "2026-12-21"
+    },
+    "lawsonia-woodlands": {
+      "lat": 43.829127,
+      "lon": -89.012512,
+      "precision": "course_feature",
+      "display": "The Golf Courses of Lawsonia",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Golf Courses of Lawsonia (Woodlands Course), Green Lake, Wisconsin",
       "checked": "2026-12-21"
     },
     "legends-on-the-niagara-battlefield": {
@@ -1737,13 +1797,13 @@
       "checked": "2026-12-21"
     },
     "ozarks-national": {
-      "lat": 39.218736,
-      "lon": -94.712058,
-      "precision": "course_feature",
-      "display": "National Golf Club",
+      "lat": 36.5579,
+      "lon": -93.1995,
+      "precision": "manual",
+      "display": "Ozarks National Golf Course, Hollister, Missouri",
       "osmId": null,
-      "source": "arcgis",
-      "query": "Ozarks National Golf Course, Hollister, Missouri",
+      "source": "manual",
+      "query": null,
       "checked": "2026-12-21"
     },
     "paa-ko-ridge": {
@@ -1887,13 +1947,13 @@
       "checked": "2026-12-21"
     },
     "primland-highland": {
-      "lat": 37.563201,
-      "lon": -77.32302,
-      "precision": "course_feature",
-      "display": "Highland Springs Golf Course",
+      "lat": 36.6852,
+      "lon": -80.4272,
+      "precision": "manual",
+      "display": "Highland Course at Primland, Meadows of Dan, Virginia",
       "osmId": null,
-      "source": "arcgis",
-      "query": "The Highland Course at Primland, Virginia",
+      "source": "manual",
+      "query": null,
       "checked": "2026-12-21"
     },
     "pronghorn-nicklaus": {
@@ -2187,13 +2247,13 @@
       "checked": "2026-12-21"
     },
     "soldier-hollow-gold": {
-      "lat": 40.52523,
-      "lon": -111.48955,
-      "precision": "course_feature",
-      "display": "Watch Golf Course",
+      "lat": 40.4832,
+      "lon": -111.4918,
+      "precision": "manual",
+      "display": "Soldier Hollow Golf Course, Midway, Utah",
       "osmId": null,
-      "source": "arcgis",
-      "query": "Soldier Hollow Golf Course Golf Course, Midway, Utah",
+      "source": "manual",
+      "query": null,
       "checked": "2026-12-21"
     },
     "southern-pines-golf-club": {
@@ -2727,13 +2787,13 @@
       "checked": "2026-12-21"
     },
     "wolf-creek-nv": {
-      "lat": 36.822286,
-      "lon": -114.070892,
-      "precision": "course_feature",
-      "display": "Oasis Golf Club",
+      "lat": 36.8271,
+      "lon": -114.0598,
+      "precision": "manual",
+      "display": "Wolf Creek Golf Club, Mesquite, Nevada",
       "osmId": null,
-      "source": "arcgis",
-      "query": "Wolf Creek Golf Club, Mesquite, Nevada",
+      "source": "manual",
+      "query": null,
       "checked": "2026-12-21"
     },
     "world-golf-village-slammer-and-squire": {
@@ -2896,6 +2956,16 @@
       "osmId": null,
       "source": "arcgis",
       "query": "Charleston International Airport (CHS)",
+      "checked": "2026-12-21"
+    },
+    "CID": {
+      "lat": 41.884694,
+      "lon": -91.710806,
+      "precision": "aerodrome",
+      "display": "The Eastern Iowa Airport",
+      "osmId": null,
+      "source": "arcgis",
+      "query": "The Eastern Iowa Airport (Cedar Rapids) (CID)",
       "checked": "2026-12-21"
     },
     "CMH": {

@@ -46,37 +46,6 @@
       }
     },
     {
-      "slug": "ab-fairmont-jasper-park-lodge",
-      "name": "Fairmont Jasper Park Lodge Golf Club",
-      "state": "AB",
-      "locality": "Jasper",
-      "architect": "Stanley Thompson (Ian Andrew 2025 restoration)",
-      "access": [
-        "R",
-        "DF"
-      ],
-      "fee": {
-        "low": 200,
-        "high": 235,
-        "note": "approx. USD · seasonal late May–Sep; reopened June 2025 after 2024 wildfire (CAD $280+ w/ cart)"
-      },
-      "tee": {
-        "yards": 6663,
-        "slope": 130,
-        "rating": 71.6,
-        "name": "Black"
-      },
-      "highlight": "Stanley Thompson's 1925 classic reopened for its centennial in June 2025 after the 2024 wildfire — tree clearing restored original mountain sightlines to Pyramid Mountain and Signal Mountain, with Ian Andrew expanding greens back to historic edges.",
-      "url": "https://www.jasper-park-lodge.com/",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://www.jasper-park-lodge.com/press/jasper-park-lodge-golf-centennial-reopening/",
-        "note": null
-      }
-    },
-    {
       "slug": "ab-kananaskis-mt-kidd",
       "name": "Kananaskis Country Golf Course — Mt. Kidd",
       "state": "AB",
@@ -381,6 +350,36 @@
       }
     },
     {
+      "slug": "granada-golf-club-ar",
+      "name": "Granada Golf Club",
+      "state": "AR",
+      "locality": "Hot Springs Village",
+      "architect": "Tom Clark (Ault, Clark & Associates)",
+      "access": [
+        "SP"
+      ],
+      "fee": {
+        "low": 70,
+        "high": 115,
+        "note": "guest/stay-and-play with cart"
+      },
+      "tee": {
+        "yards": 7115,
+        "slope": 136,
+        "rating": 74.4,
+        "name": "Gold"
+      },
+      "highlight": "Hot Springs Village’s newest championship mountain routing, famous for its dramatic downhill par-5 18th framed by Ouachita ridges.",
+      "url": "https://explorethevillage.com/granada-golf-club",
+      "facilitySlug": null,
+      "layoutSlug": null,
+      "provenance": {
+        "checked": "2026-12-21",
+        "source": "https://explorethevillage.com/granada-golf-club",
+        "note": null
+      }
+    },
+    {
       "slug": "hot-springs-arlington",
       "name": "Hot Springs Country Club — Arlington Course",
       "state": "AR",
@@ -411,64 +410,32 @@
       }
     },
     {
-      "slug": "mountain-ranch-ar",
-      "name": "Mountain Ranch Golf Club",
+      "slug": "isabella-golf-club-ar",
+      "name": "Isabella Golf Club",
       "state": "AR",
-      "locality": "Fairfield Bay",
-      "architect": "Edmund Ault",
+      "locality": "Hot Springs Village",
+      "architect": "Tom Clark (Ault, Clark & Associates)",
       "access": [
-        "R",
-        "DF"
+        "SP"
       ],
       "fee": {
-        "low": 35,
-        "high": 75,
-        "note": "resort public rate; midweek/winter from $34, peak weekends higher"
+        "low": 70,
+        "high": 115,
+        "note": "guest/stay-and-play with cart"
       },
       "tee": {
-        "yards": 6780,
-        "slope": 139,
-        "rating": 72.7,
-        "name": "Black"
+        "yards": 7120,
+        "slope": 135,
+        "rating": 74.3,
+        "name": "Gold"
       },
-      "highlight": "Edmund Ault's rolling Ozark foothills layout above Greers Ferry Lake — steep ridge-to-valley elevation changes, tight tree corridors, and one of the best dollar-for-dollar resort rounds in the state.",
-      "url": "https://www.tboxgolf.net/mountain-ranch/",
+      "highlight": "27-hole flagship of Hot Springs Village winding through Ouachita pine ridges, consistently ranked among Arkansas’s finest public-access layouts.",
+      "url": "https://explorethevillage.com/isabella-golf-club",
       "facilitySlug": null,
       "layoutSlug": null,
       "provenance": {
         "checked": "2026-12-21",
-        "source": "https://www.tboxgolf.net/mountain-ranch/ & GolfPass",
-        "note": null
-      }
-    },
-    {
-      "slug": "mystic-creek",
-      "name": "Mystic Creek Golf Club",
-      "state": "AR",
-      "locality": "El Dorado",
-      "architect": "Ken Dye Jr.",
-      "access": [
-        "S",
-        "DF"
-      ],
-      "fee": {
-        "low": 95,
-        "high": 149,
-        "note": "public daily-fee; weekend peak ~$149; closed Mondays"
-      },
-      "tee": {
-        "yards": 7529,
-        "slope": 145,
-        "rating": 77.6,
-        "name": "Black"
-      },
-      "highlight": "Arkansas's consensus top public course, tucked into southern timberland — cathedral loblolly pines, flashed-face bunkers, and domed Champion Bermuda greens with Pinehurst-style runoffs.",
-      "url": "https://www.golfmysticcreek.com/",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://www.golfmysticcreek.com/ & GolfPass",
+        "source": "https://explorethevillage.com/isabella-golf-club",
         "note": null
       }
     },
@@ -2100,32 +2067,32 @@
       }
     },
     {
-      "slug": "tournament-club-of-iowa",
-      "name": "Tournament Club of Iowa",
+      "slug": "finkbine-golf-course",
+      "name": "Finkbine Golf Course",
       "state": "IA",
-      "locality": "Polk City",
-      "architect": "Arnold Palmer (Palmer Course Design)",
+      "locality": "Iowa City",
+      "architect": "Robert Bruce Harris",
       "access": [
         "DF"
       ],
       "fee": {
-        "low": 60,
-        "high": 110,
-        "note": "Twilight ~$60 to peak weekend with cart; 25 minutes north of downtown Des Moines"
+        "low": 65,
+        "high": 95,
+        "note": "seasonal public rate"
       },
       "tee": {
-        "yards": 7043,
-        "slope": 145,
-        "rating": 74,
-        "name": "King"
+        "yards": 7180,
+        "slope": 136,
+        "rating": 74.7,
+        "name": "Black"
       },
-      "highlight": "Iowa's only Arnold Palmer Signature course—surprisingly steep ravines, oak timber, and Big Creek wetlands just north of Des Moines.",
-      "url": "https://tcofiowa.com/just-the-facts/",
+      "highlight": "The University of Iowa’s classic daily-fee parkland test, just 15 miles north of Riverside and 20 miles east of Amana.",
+      "url": "https://www.finkbine.com/",
       "facilitySlug": null,
       "layoutSlug": null,
       "provenance": {
         "checked": "2026-12-21",
-        "source": "https://tcofiowa.com/just-the-facts/",
+        "source": "https://www.finkbine.com/",
         "note": null
       }
     },
@@ -2556,37 +2523,6 @@
       }
     },
     {
-      "slug": "ironhorse-golf-club",
-      "name": "Ironhorse Golf Club",
-      "state": "KS",
-      "locality": "Leawood",
-      "architect": "Michael Hurdzan",
-      "access": [
-        "M",
-        "DF"
-      ],
-      "fee": {
-        "low": 65,
-        "high": 95,
-        "note": "City of Leawood public course; busy Kansas City metro tee sheet—book a week ahead"
-      },
-      "tee": {
-        "yards": 6799,
-        "slope": 144,
-        "rating": 73.5,
-        "name": "Black"
-      },
-      "highlight": "A sharp Michael Hurdzan municipal layout in south Kansas City weaving through wooded limestone ravines, wetlands, and tight target landing zones.",
-      "url": "https://www.ironhorsegolf.com/",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://www.ironhorsegolf.com/",
-        "note": null
-      }
-    },
-    {
       "slug": "cherry-blossom-ky",
       "name": "Cherry Blossom Golf & Country Club",
       "state": "KY",
@@ -2982,36 +2918,6 @@
       }
     },
     {
-      "slug": "mb-clear-lake",
-      "name": "Clear Lake Golf Course",
-      "state": "MB",
-      "locality": "Wasagaming",
-      "architect": "Stanley Thompson (front 9, 1928) & Vic Creed (back 9, 1934)",
-      "access": [
-        "DF"
-      ],
-      "fee": {
-        "low": 55,
-        "high": 75,
-        "note": "approx. USD · seasonal May–Oct; Parks Canada pass required for Riding Mountain"
-      },
-      "tee": {
-        "yards": 6309,
-        "slope": 121,
-        "rating": 69.9,
-        "name": "Blue"
-      },
-      "highlight": "A 1928 Stanley Thompson national-park gem perched above Clear Lake in Riding Mountain — rolling aspen parkland, blind approaches, and small tilted greens that all seem to break toward the water.",
-      "url": "https://www.clearlakegolfcourse.com/",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://parks.canada.ca/voyage-travel/experiences/sports/golf",
-        "note": null
-      }
-    },
-    {
       "slug": "mb-falcon-lake",
       "name": "Falcon Lake Golf Course",
       "state": "MB",
@@ -3042,32 +2948,32 @@
       }
     },
     {
-      "slug": "bulle-rock",
-      "name": "Bulle Rock Golf Course",
+      "slug": "eagles-landing-md",
+      "name": "Eagle’s Landing Golf Course",
       "state": "MD",
-      "locality": "Havre de Grace",
-      "architect": "Pete Dye (1998)",
+      "locality": "Berlin",
+      "architect": "Michael Hurdzan",
       "access": [
-        "DF"
+        "M"
       ],
       "fee": {
-        "low": 85,
-        "high": 145,
-        "note": "approximate seasonal band (+5% Havre de Grace A&A tax); ~2h15m NW of Ocean City, ideal en route to/from BWI"
+        "low": 59,
+        "high": 115,
+        "note": "seasonal, cart included"
       },
       "tee": {
-        "yards": 7375,
-        "slope": 148,
-        "rating": 76.6,
-        "name": "Black"
+        "yards": 7003,
+        "slope": 130,
+        "rating": 74.1,
+        "name": "Championship"
       },
-      "highlight": "Maryland's perennial #1 daily-fee test: former LPGA Championship host with bold Pete Dye bunkering, fast greens, and rolling upper-Chesapeake terrain.",
-      "url": "https://bullerockgc.com/",
+      "highlight": "Ocean City’s scenic municipal course set along Sinepuxent Bay and salt marshes just minutes from Assateague Island.",
+      "url": "https://www.eagleslandinggolf.com/",
       "facilitySlug": null,
       "layoutSlug": null,
       "provenance": {
         "checked": "2026-12-21",
-        "source": "https://bullerockgc.com/",
+        "source": "https://www.eagleslandinggolf.com/",
         "note": null
       }
     },
@@ -5221,6 +5127,36 @@
       }
     },
     {
+      "slug": "eisenhower-park-red",
+      "name": "Eisenhower Park — Red Course",
+      "state": "NY",
+      "locality": "East Meadow",
+      "architect": "Devereux Emmet",
+      "access": [
+        "M"
+      ],
+      "fee": {
+        "low": 50,
+        "high": 110,
+        "note": "non-resident walking/riding"
+      },
+      "tee": {
+        "yards": 7114,
+        "slope": 131,
+        "rating": 74.2,
+        "name": "Blue"
+      },
+      "highlight": "1914 Devereux Emmet Golden Age municipal layout and former PGA Championship host, only 8 miles from Bethpage.",
+      "url": "https://www.nassaucountyny.gov/2795/Eisenhower-Park-Golf",
+      "facilitySlug": null,
+      "layoutSlug": null,
+      "provenance": {
+        "checked": "2026-12-21",
+        "source": "https://www.nassaucountyny.gov/2795/Eisenhower-Park-Golf",
+        "note": null
+      }
+    },
+    {
       "slug": "green-lakes-state-park",
       "name": "Green Lakes State Park Golf Course",
       "state": "NY",
@@ -5247,36 +5183,6 @@
       "provenance": {
         "checked": "2026-12-21",
         "source": "https://parks.ny.gov/visit/golf-courses/green-lakes-state-park-golf-course",
-        "note": null
-      }
-    },
-    {
-      "slug": "montauk-downs",
-      "name": "Montauk Downs State Park Golf Course",
-      "state": "NY",
-      "locality": "Montauk",
-      "architect": "Robert Trent Jones Sr. & Rees Jones (1968 redesign)",
-      "access": [
-        "M"
-      ],
-      "fee": {
-        "low": 95,
-        "high": 115,
-        "note": "approximate non-resident walking; NY residents pay roughly half"
-      },
-      "tee": {
-        "yards": 6988,
-        "slope": 135,
-        "rating": 73.3,
-        "name": "Black"
-      },
-      "highlight": "Wind-swept public golf at the literal end of Long Island: big rolling greens, ocean air off Block Island Sound, and a municipal price tag surrounded by Hamptons real estate.",
-      "url": "https://parks.ny.gov/golf/8/details.aspx",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://parks.ny.gov/golf/8/details.aspx",
         "note": null
       }
     },
@@ -6354,37 +6260,6 @@
       }
     },
     {
-      "slug": "club-de-golf-le-grand-portneuf",
-      "name": "Club de Golf Le Grand Portneuf",
-      "state": "QC",
-      "locality": "Pont-Rouge",
-      "architect": null,
-      "access": [
-        "DF",
-        "SP"
-      ],
-      "fee": {
-        "low": 50,
-        "high": 80,
-        "note": "approx. USD · seasonal May–Oct"
-      },
-      "tee": {
-        "yards": 6331,
-        "slope": 143,
-        "rating": 72.3,
-        "name": "Black"
-      },
-      "highlight": "Thirty-six forested holes thirty minutes west of Québec City — tight, tree-framed corridors, elevated greens, and an easy arrival-day or departure-day round on the way to or from YQB.",
-      "url": "https://www.chronogolf.ca/club/le-grand-portneuf",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://thegrint.com/golf-courses/canada/club-de-golf-le-grand-portneuf/blue-green",
-        "note": null
-      }
-    },
-    {
       "slug": "club-de-golf-murray-bay",
       "name": "Club de Golf Murray Bay",
       "state": "QC",
@@ -6991,37 +6866,6 @@
       "provenance": {
         "checked": "2026-12-21",
         "source": "https://www.golfclubatredrock.com/",
-        "note": null
-      }
-    },
-    {
-      "slug": "sk-dakota-dunes",
-      "name": "Dakota Dunes Golf Links",
-      "state": "SK",
-      "locality": "Whitecap",
-      "architect": "Graham Cooke & Wayne Carleton",
-      "access": [
-        "R",
-        "DF"
-      ],
-      "fee": {
-        "low": 70,
-        "high": 100,
-        "note": "approx. USD · seasonal May–Oct; cart extra (~$20–22 CAD)"
-      },
-      "tee": {
-        "yards": 7301,
-        "slope": 129,
-        "rating": 74.9,
-        "name": "Black"
-      },
-      "highlight": "Tumbling natural sand dunes twenty minutes south of Saskatoon on Whitecap Dakota First Nation land — wild native-grass bunkers, two 600-yard par 5s, and relentless South Saskatchewan River valley wind.",
-      "url": "https://golf.dakotadunesresort.com/",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://golf.dakotadunesresort.com/",
         "note": null
       }
     },
@@ -8096,6 +7940,36 @@
       }
     },
     {
+      "slug": "lawsonia-woodlands",
+      "name": "The Golf Courses of Lawsonia (Woodlands Course)",
+      "state": "WI",
+      "locality": "Green Lake",
+      "architect": "Rocky Roquemore",
+      "access": [
+        "DF"
+      ],
+      "fee": {
+        "low": 85,
+        "high": 130,
+        "note": "seasonal"
+      },
+      "tee": {
+        "yards": 6618,
+        "slope": 134,
+        "rating": 72.1,
+        "name": "Blue"
+      },
+      "highlight": "Dramatic forested sister course on the same Green Lake property as the Links, carved through oak, maple, and a limestone quarry.",
+      "url": "https://www.lawsonia.com/",
+      "facilitySlug": null,
+      "layoutSlug": null,
+      "provenance": {
+        "checked": "2026-12-21",
+        "source": "https://www.lawsonia.com/",
+        "note": null
+      }
+    },
+    {
       "slug": "mammoth-dunes",
       "name": "Mammoth Dunes",
       "state": "WI",
@@ -8185,37 +8059,6 @@
       "provenance": {
         "checked": "2026-12-21",
         "source": "https://www.sandvalley.com/golf-courses/sedge-valley",
-        "note": null
-      }
-    },
-    {
-      "slug": "sentryworld",
-      "name": "SentryWorld",
-      "state": "WI",
-      "locality": "Stevens Point",
-      "architect": "Robert Trent Jones Jr., Bruce Charlton & Jay Blasi",
-      "access": [
-        "DF",
-        "R"
-      ],
-      "fee": {
-        "low": 300,
-        "high": 350,
-        "note": "All-inclusive day-guest model (~$350) covers cart, range, on-course food and drink, and 20-minute tee-time spacing"
-      },
-      "tee": {
-        "yards": 7145,
-        "slope": null,
-        "rating": null,
-        "name": null
-      },
-      "highlight": "2023 U.S. Senior Open host and parkland showpiece, famous for the floral par-3 16th and an unhurried, 20-minute-interval all-inclusive day-guest model.",
-      "url": "https://www.sentryworld.com/golf",
-      "facilitySlug": null,
-      "layoutSlug": null,
-      "provenance": {
-        "checked": "2026-12-21",
-        "source": "https://www.sentryworld.com/golf",
         "note": null
       }
     },
@@ -8475,11 +8318,11 @@
         "summer",
         "fall"
       ],
-      "title": "Jasper & the Alberta sand belt",
-      "tagline": "Stanley Thompson's centennial comeback paired with Rod Whitman's prairie links",
+      "title": "Edmonton & the Alberta Sand Belt",
+      "tagline": "Rod Whitman’s Wolf Creek links and Jack Nicklaus’s Northern Bear out of Edmonton",
       "when": "June to mid-September; Jasper Park Lodge runs a tight late-May to late-September window. Wildfire recovery work in Jasper National Park is ongoing through 2028, so book lodging well ahead.",
-      "nights": 3,
-      "base": "Two nights in Jasper (Fairmont Jasper Park Lodge or town cabins) and one night in south Edmonton near the airport",
+      "nights": 2,
+      "base": "South Edmonton or Ponoka",
       "airport": {
         "code": "YEG",
         "name": "Edmonton International",
@@ -8487,15 +8330,13 @@
         "note": "west on Highway 16 to Jasper; Ponoka (Wolf Creek) is 55 minutes south of YEG and Sherwood Park (Northern Bear) is 35 minutes northeast"
       },
       "courses": [
-        "ab-fairmont-jasper-park-lodge",
         "ab-wolf-creek-old",
         "ab-northern-bear"
       ],
       "days": [
-        "Thu · land at YEG, pick up the car and make the four-hour run west on Highway 16 into Jasper National Park, dinner by Lac Beauvert",
-        "Fri · Fairmont Jasper Park Lodge Golf Club in the morning — play slowly, walk if your legs allow — then an afternoon hike or boat ride at Maligne Lake",
-        "Sat · drive east out of the Rockies to Ponoka for an afternoon round on Wolf Creek's Old Course, then push 55 minutes north to Edmonton for the night",
-        "Sun · morning round at Northern Bear in Sherwood Park, thirty-five minutes back to YEG for an afternoon departure"
+        "Fri · land at YEG, check in, evening dinner on Whyte Avenue in Edmonton",
+        "Sat · Wolf Creek Golf Resort’s Old Course (50 minutes south) — Rod Whitman’s sandy, links-inspired Alberta classic",
+        "Sun · Northern Bear Golf Course in Sherwood Park (30 minutes east) before flying home from YEG"
       ],
       "story": "The 2024 Jasper wildfire destroyed the course's maintenance barn and charred surrounding timber, yet the grounds crew and architect Ian Andrew brought Stanley Thompson's 1925 gem back in time for its June 2025 centennial reopening. The unexpected silver lining: selective tree clearing opened up mountain sightlines Thompson himself saw a century ago, and greens were expanded back to their original edges. Because Jasper sits four hours west of Edmonton, give this trip three nights and pair the Rockies with central Alberta's quiet architectural gems on the way back. Wolf Creek's Old Course in Ponoka is Rod Whitman's 1984 breakout — firm sandy soil, deep pot bunkers, and wind-scoured fescue that feels closer to Scotland than cowboy country. Finish Sunday at Northern Bear outside Edmonton, Jack Nicklaus's big, brawny parkland test where 7,352 yards and five lakes make you earn every par."
     },
@@ -8569,11 +8410,11 @@
         "spring",
         "fall"
       ],
-      "title": "Hot Springs & the Ozarks",
-      "tagline": "pine-cathedral championship golf, historic spa-town foothills, and Ozark ridges",
+      "title": "Hot Springs & the Ouachita Ridges",
+      "tagline": "Historic Hot Springs bathhouse town paired with Hot Springs Village’s mountain layouts",
       "when": "April–May and September–November are ideal; summer gets muggy, and winter can snap cold in the Ozarks. Both Mystic Creek and Hot Springs Country Club are closed Mondays — plan a Fri–Sun or Thu–Sat run.",
       "nights": 2,
-      "base": "Friday night in downtown El Dorado (The Haywood) for Mystic Creek, Saturday night in Hot Springs near Bathhouse Row",
+      "base": "Downtown Hot Springs (Arlington Hotel) or a lake house inside Hot Springs Village",
       "airport": {
         "code": "LIT",
         "name": "Bill and Hillary Clinton National (Little Rock)",
@@ -8581,14 +8422,14 @@
         "note": "1h southwest to Hot Springs, 1h 20m north to Mountain Ranch (Fairfield Bay), and 2h south to Mystic Creek (El Dorado)"
       },
       "courses": [
-        "mystic-creek",
         "hot-springs-arlington",
-        "mountain-ranch-ar"
+        "granada-golf-club-ar",
+        "isabella-golf-club-ar"
       ],
       "days": [
-        "Fri · land at LIT, drive south to El Dorado for Mystic Creek — Arkansas's undisputed public #1 — and have dinner on the timber-framed clubhouse deck",
-        "Sat · drive up to Hot Springs for the Arlington Course at Hot Springs Country Club (book ahead — semi-private), then soak in the historic mineral baths on Bathhouse Row",
-        "Sun · head north into the Ozark foothills to Mountain Ranch at Fairfield Bay above Greers Ferry Lake before swinging back down to LIT"
+        "Fri · land in Little Rock, drive an hour to Hot Springs, afternoon round on Hot Springs Country Club’s historic Arlington Course",
+        "Sat · Isabella Golf Club in the morning in Hot Springs Village, afternoon soak on Bathhouse Row",
+        "Sun · Granada Golf Club in the morning — finish on its dramatic downhill 18th — before returning to LIT"
       ],
       "story": "Arkansas requires a little highway time, and Mystic Creek is worth every mile of it. Built in 2013 in the loblolly pines outside El Dorado, Ken Dye Jr.'s layout combines Augusta-scale timber corridors, flashed-face bunkers, and domed Bermuda greens with runoffs that test your short game all day — all for under $150 on weekends. From there, swing north to Hot Springs for a complete change of era: the Arlington Course at Hot Springs Country Club dates to 1927 (with a 1994 Coore & Crenshaw touch-up) and sits minutes from the historic bathhouses. Wrap Sunday up at Mountain Ranch in Fairfield Bay, an Edmund Ault Ozark-ridge bargain overlooking Greers Ferry Lake that rarely tops $75. Just respect the Monday closures and confirm Hot Springs CC's public tee-time window before locking flights."
     },
@@ -9146,28 +8987,27 @@
         "summer",
         "fall"
       ],
-      "title": "Central Iowa & Des Moines",
-      "tagline": "An Arnold Palmer ravine test, a Rees Jones casino ridge, and white-oak Amana woodland.",
+      "title": "Eastern Iowa & Amana Corridor",
+      "tagline": "Riverside casino resort, Amana Colonies woods, and the Hawkeyes’ home track — all within 25 miles",
       "when": "May through October; June and September offer the best turf and mildest winds across the I-80 corridor.",
-      "nights": 3,
-      "base": "Des Moines (1 night) and Riverside or Iowa City (2 nights)",
+      "nights": 2,
+      "base": "Riverside Casino & Golf Resort or downtown Iowa City",
       "airport": {
-        "code": "DSM",
-        "name": "Des Moines International Airport",
-        "drive": "30 min to Tournament Club of Iowa, 1h 50m east to Amana and Riverside",
-        "note": "Cedar Rapids (CID) is just 25 minutes from Amana Colonies and 35 minutes from Blue Top Ridge if you prefer an eastern base."
+        "code": "CID",
+        "name": "The Eastern Iowa Airport (Cedar Rapids)",
+        "drive": "30m",
+        "note": "half an hour to Amana Colonies and Iowa City; DSM is 1h 45m west"
       },
       "courses": [
-        "tournament-club-of-iowa",
         "blue-top-ridge-at-riverside",
-        "amana-colonies-golf-club"
+        "amana-colonies-golf-club",
+        "finkbine-golf-course"
       ],
       "story": "Anyone who expects flat cornfield golf in Iowa gets corrected on the first tee at Polk City. Tournament Club of Iowa ($60–110) is Arnold Palmer's lone signature course in the state, weaving through steep wooded ravines and Big Creek wetlands just north of Des Moines. Head east down I-80 for two sharply different tests: Amana Colonies ($60–95) demands surgical iron play through dense white-oak hills beside historic German villages, while Rees Jones' Blue Top Ridge ($75–125) stretches out over 7,400 yards from a full-service casino resort south of Iowa City. Unpretentious, green-fee-friendly, and easy to book.",
       "days": [
-        "Land at DSM, drive 30 minutes north to Polk City for Tournament Club of Iowa, and spend the night in downtown Des Moines.",
-        "Drive 1h 45m east along I-80 to Amana Colonies Golf Club for a wooded afternoon round, followed by family-style German dinner in Amana and lodging in Iowa City or Riverside.",
-        "Play Blue Top Ridge at Riverside in the morning, with an afternoon to relax at the resort or explore Iowa City.",
-        "Drive 35 minutes north to CID or 2 hours west back to DSM for your flight home."
+        "Fri · land in Cedar Rapids, afternoon round at Finkbine Golf Course in Iowa City, dinner downtown",
+        "Sat · Blue Top Ridge at Riverside in the morning — Rees Jones’s rolling prairie showcase — dinner at the resort",
+        "Sun · Amana Colonies Golf Club through 300 acres of oak forest, German lunch in the Amana villages before flying out"
       ]
     },
     {
@@ -9309,11 +9149,11 @@
         "summer",
         "fall"
       ],
-      "title": "Flint Hills & Kansas City",
-      "tagline": "Tallgrass prairie ridges, collegiate championship teeth, and a sharp metro muni.",
+      "title": "The Flint Hills",
+      "tagline": "Colbert Hills and Firekeeper across Kansas’s tallgrass prairie",
       "when": "April through June and September through October; Kansas summer heat and wind peak in July–August, while autumn in the Flint Hills is golden.",
-      "nights": 3,
-      "base": "Kansas City / Overland Park (1 night) and Manhattan or Prairie Band Resort (2 nights)",
+      "nights": 2,
+      "base": "Manhattan, Kansas (Aggieville)",
       "airport": {
         "code": "MCI",
         "name": "Kansas City International Airport",
@@ -9322,15 +9162,13 @@
       },
       "courses": [
         "colbert-hills",
-        "firekeeper-golf-course",
-        "ironhorse-golf-club"
+        "firekeeper-golf-course"
       ],
       "story": "Kansas golf is far hillier and windier than its interstate reputation suggests, and the Flint Hills corridor west of Kansas City proves it on a modest budget. Start in south Kansas City at Michael Hurdzan's Ironhorse ($65–95), a tight, limestone-ravine municipal layout that demands crisp tee shots. Push northwest to Mayetta for Firekeeper ($75–125), Notah Begay III and Jeff Brauer's bold tallgrass-and-creek casino layout, before finishing in Manhattan at Colbert Hills ($45–85). Home to Kansas State golf, Colbert stretches across exposed Flint Hills limestone ridges where a 20-mph crosswind turns every par 4 into a chess match.",
       "days": [
-        "Land at MCI, drive 40 minutes south to Leawood for Ironhorse Golf Club, and spend the evening over Kansas City barbecue.",
-        "Head 1h 15m northwest to Mayetta for Firekeeper Golf Course, then continue 50 minutes west into Manhattan for the night.",
-        "Morning round at Colbert Hills in the Flint Hills—pick realistic tees against the wind—and explore Aggieville afterward.",
-        "Drive 2 hours east along I-70 back to MCI (or fly out of nearby MHK)."
+        "Fri · drive into Manhattan across the Flint Hills, evening stroll and dinner in Aggieville",
+        "Sat · Colbert Hills in the morning — wind-swept prairie ridges and limestone ledges — Konza Prairie sunset hike in the afternoon",
+        "Sun · Firekeeper Golf Course (45 minutes east near Topeka) on the way back toward MCI"
       ]
     },
     {
@@ -9469,11 +9307,11 @@
         "summer",
         "fall"
       ],
-      "title": "Riding Mountain & the Canadian Shield",
-      "tagline": "Stanley Thompson parkland, prairie river crossings, and $50 granite-ridge golf",
+      "title": "Winnipeg & the Canadian Shield",
+      "tagline": "Manitoba parkland outside Winnipeg paired with granite-lined Falcon Lake",
       "when": "June to mid-September; snow holds until May and mosquitoes peak in June — pack repellent for Falcon Lake. August and early September are dry, crisp, and uncrowded.",
-      "nights": 3,
-      "base": "One night in Wasagaming/Onanole beside Riding Mountain National Park, two nights in downtown Winnipeg (The Forks or Exchange District)",
+      "nights": 2,
+      "base": "Downtown Winnipeg (The Forks) or a cabin at Falcon Lake",
       "airport": {
         "code": "YWG",
         "name": "Winnipeg James Armstrong Richardson International",
@@ -9481,15 +9319,13 @@
         "note": "Bridges is 25 minutes southwest of YWG; Clear Lake is 3 hours northwest on the Yellowhead Highway, and Falcon Lake is 1h 45m east on the Trans-Canada"
       },
       "courses": [
-        "mb-clear-lake",
         "mb-bridges",
         "mb-falcon-lake"
       ],
       "days": [
-        "Thu · land at YWG, drive three hours northwest up the Manitoba Escarpment to Riding Mountain National Park, lakeside dinner in Wasagaming",
-        "Fri · morning round at Clear Lake Golf Course — trust that every putt breaks toward the lake — then drive back to Winnipeg for dinner in the Exchange District",
-        "Sat · drive 1h 45m east into Whiteshell Provincial Park for Falcon Lake Golf Course, afternoon swim or dock beer on Falcon Lake, back to Winnipeg",
-        "Sun · morning round at Bridges Golf Course in Starbuck, twenty-five minutes southwest of YWG, then straight to the terminal"
+        "Fri · land in Winnipeg, afternoon round at Bridges Golf Course on the La Salle River, dinner at The Forks",
+        "Sat · drive east into Whiteshell Provincial Park for Falcon Lake Golf Course — moose, granite outcrops, and pine corridors",
+        "Sun · morning lake walk or replay at Falcon Lake before returning to YWG"
       ],
       "story": "Manitoba is the bargain-hunter's secret in Western Canada: three completely distinct landscapes — national-park parkland, prairie river floodplain, and Canadian Shield granite — for under $200 USD total in green fees. You earn it with windshield time, so take three nights. Start northwest at Clear Lake in Riding Mountain National Park, where Stanley Thompson routed the original 1928 nine through rolling aspen hills above clear blue water; it is short, quirky, and deeply charming. Head back through Winnipeg to anchor two nights in town, then swing east Saturday to Falcon Lake in Whiteshell Provincial Park — a 1958 Thompson and Norman Woods design cut straight through jack pine and exposed Precambrian rock for $50 USD. Sunday's closer at Bridges in Starbuck is twenty-five minutes from the airport, crossing the meandering La Salle River four times with cart and tax already rolled into a $70 USD ticket."
     },
@@ -9514,15 +9350,15 @@
         "note": "SBY (Salisbury) is 30 min from Ocean City if you're skipping Bulle Rock; flying into BWI lets you play Bulle Rock cleanly on your way in or out."
       },
       "courses": [
-        "bulle-rock",
         "lighthouse-sound",
-        "rum-pointe"
+        "rum-pointe",
+        "eagles-landing-md"
       ],
       "story": "Maryland's public golf splits neatly between upper-Chesapeake championship rigor and Eastern Shore bay breezes. Kick off at Bulle Rock—Pete Dye's former LPGA major venue off I-95—then cross to Ocean City for two days of marsh-and-bay golf at Arthur Hills's Lighthouse Sound and the Dyes' wide-open Rum Pointe.",
       "days": [
-        "Fri · Land at BWI, drive 50 minutes north to Bulle Rock for a midday round, then head southeast to Ocean City",
-        "Sat · The Links at Lighthouse Sound — morning tee time across the 1,500-foot marsh bridge, crab cakes in Berlin after",
-        "Sun · Rum Pointe Seaside Golf Links — morning round overlooking Assateague Island before returning to BWI"
+        "Fri · arrive in Ocean City, afternoon warm-up at Eagle’s Landing along Sinepuxent Bay, crabcakes on the boardwalk",
+        "Sat · The Links at Lighthouse Sound in the morning across the bay bridge, afternoon on Assateague Island",
+        "Sun · Rum Pointe Seaside Golf Links overlooking Sinepuxent Bay before heading home"
       ]
     },
     {
@@ -10235,9 +10071,9 @@
         "fall"
       ],
       "title": "Long Island Public Legends",
-      "tagline": "municipal major golf and the end of the island",
+      "tagline": "Bethpage Black, Bethpage Red, and Devereux Emmet’s 1914 Eisenhower Red — all within 8 miles",
       "when": "May–June or September–October; July–August brings brutal Long Island traffic and Hamptons lodging rates",
-      "nights": 3,
+      "nights": 2,
       "base": "Farmingdale / Melville (2 nights), then Montauk (1 night)",
       "airport": {
         "code": "JFK",
@@ -10248,14 +10084,13 @@
       "courses": [
         "bethpage-black",
         "bethpage-red",
-        "montauk-downs"
+        "eisenhower-park-red"
       ],
       "story": "The most democratic major-championship weekend in America. Pair the Black and Red at Bethpage State Park—where non-residents still pay roughly $150 to walk a Ryder Cup and U.S. Open venue—then run east past the private Hamptons gates to Montauk Downs for windswept RTJ golf at the tip of the island. Getting on the Black is its own sport: non-residents book online five days out at 7 p.m. ET (one booking per 28 days, $5 fee) or sleep in the numbered lot for the morning walk-up block.",
       "days": [
-        "Thu · Land at JFK, drive to Farmingdale; if you didn't snag a Black online slot, check the overnight lot line by early evening",
-        "Fri · Bethpage Black — morning tee time, walking only; bring a push cart or hire a caddie and budget five hours",
-        "Sat · Bethpage Red — morning round on Tillinghast's other standout, then drive east on Route 27 to Montauk for dinner by the harbor",
-        "Sun · Montauk Downs — morning loop in the ocean breeze before the afternoon run back to JFK"
+        "Fri · land at JFK/ISP, afternoon round on Eisenhower Park’s historic Red Course (8 miles from Bethpage), Italian dinner in Farmingdale",
+        "Sat · Bethpage Black — walk it with a push cart or caddie and earn the warning sign on the first tee",
+        "Sun · Bethpage Red in the morning — A.W. Tillinghast’s overlooked gem — before heading to the airport"
       ]
     },
     {
@@ -10678,11 +10513,11 @@
         "summer",
         "fall"
       ],
-      "title": "Charlevoix & Old Québec",
-      "tagline": "cliffside St. Lawrence golf, a 150-year-old country club, and walled-city dinners",
+      "title": "Charlevoix & the St. Lawrence",
+      "tagline": "Fairmont Le Manoir Richelieu and 1876 Murray Bay perched above the river in La Malbaie",
       "when": "June through early October; Charlevoix sits two hours northeast of Québec City and cools quickly after dusk, so pack a wind layer even in July.",
       "nights": 2,
-      "base": "Friday night at Fairmont Le Manoir Richelieu in La Malbaie; Saturday night in Old Québec",
+      "base": "Fairmont Le Manoir Richelieu in La Malbaie",
       "airport": {
         "code": "YQB",
         "name": "Québec City Jean Lesage",
@@ -10691,13 +10526,12 @@
       },
       "courses": [
         "fairmont-le-manoir-richelieu",
-        "club-de-golf-murray-bay",
-        "club-de-golf-le-grand-portneuf"
+        "club-de-golf-murray-bay"
       ],
       "days": [
-        "Fri · land at YQB, drive the dramatic Route 138 coastal hills to La Malbaie, afternoon round at Fairmont Le Manoir Richelieu overlooking the St. Lawrence",
-        "Sat · morning walk at 1876-founded Club de Golf Murray Bay down the road, drive back west through Baie-Saint-Paul for cheeses and pastries, dinner inside the walls of Old Québec",
-        "Sun · 30-minute hop west to Club de Golf Le Grand Portneuf in Pont-Rouge for a morning round before returning to YQB"
+        "Fri · drive the scenic Route 362 cliff road from Québec City to La Malbaie, dinner overlooking the St. Lawrence",
+        "Sat · Fairmont Le Manoir Richelieu (27 holes of dramatic river bluffs) — take the funicular or cart up the ridge",
+        "Sun · Club de Golf Murray Bay (2 miles down the road, founded 1876) before the drive back to YQB"
       ],
       "story": "Charlevoix was carved by a meteorite impact 450 million years ago, which is why the St. Lawrence River suddenly widens into a twelve-mile-wide saltwater inland sea bordered by steep hills. Perched high above it is Fairmont Le Manoir Richelieu, where Herbert Strong built the original cliffside routing in 1925 and Darrell Huxham expanded it to 27 dramatic holes; you ride a shuttle up the ridge and spend four hours hitting shots that seem to hang over the water. Ten minutes away sits Club de Golf Murray Bay, founded in 1876 and open to the public — a short, quirky, walkable par-68 time capsule that balances the resort splurge. Drive back to Old Québec for Saturday night bistro dinners on cobblestone streets, then finish Sunday morning at Le Grand Portneuf's forested 36-hole complex half an hour from the airport."
     },
@@ -10869,11 +10703,11 @@
         "summer",
         "fall"
       ],
-      "title": "Prairie dunes to boreal forest",
-      "tagline": "Saskatchewan's wind-swept river links and a 1935 Stanley Thompson park classic",
+      "title": "Waskesiu & Boreal Saskatchewan",
+      "tagline": "Stanley Thompson’s 1935 Waskesiu classic and Elk Ridge Resort, 7 miles apart in the northern pines",
       "when": "June to mid-September; northern Saskatchewan's boreal courses wake up late and cool off fast. Late June brings 10 p.m. twilight; July and August are warm, busy around Waskesiu's Lobstick tournaments (check dates before booking).",
-      "nights": 3,
-      "base": "One night at Dakota Dunes Resort south of Saskatoon, two nights in Waskesiu Lake or at Elk Ridge Resort",
+      "nights": 2,
+      "base": "Elk Ridge Resort or a lakefront cabin in Waskesiu",
       "airport": {
         "code": "YXE",
         "name": "Saskatoon John G. Diefenbaker International",
@@ -10881,15 +10715,13 @@
         "note": "south to Dakota Dunes; the northern leg from Saskatoon to Waskesiu Lake is 2h 45m up Highway 11 and Highway 2 — Parks Canada pass required for Waskesiu"
       },
       "courses": [
-        "sk-dakota-dunes",
         "sk-waskesiu",
         "sk-elk-ridge"
       ],
       "days": [
-        "Thu · land at YXE, thirty minutes south to Whitecap for an afternoon round at Dakota Dunes Golf Links, bison ribs and sunset at the resort",
-        "Fri · drive 2h 45m north out of the prairie and into the boreal forest, afternoon round at Elk Ridge Resort (Birch & Tamarack), dinner at the Wyld",
-        "Sat · Waskesiu Golf Course in Prince Albert National Park — walk Stanley Thompson's rolling parkland, watch for elk on the fairways, lakeside evening in Waskesiu townsite",
-        "Sun · optional morning nine or replay at Elk Ridge before the straight three-hour cruise south back to YXE"
+        "Fri · land in Saskatoon, drive north into Prince Albert National Park, sunset on Waskesiu Lake",
+        "Sat · Waskesiu Golf Course — Stanley Thompson’s hand-carved 1935 boreal masterpiece with zero houses and elk in the pines",
+        "Sun · Elk Ridge Resort (7 miles east) before heading back to YXE"
       ],
       "story": "Nobody expects Saskatchewan to deliver two completely different worlds of golf in one long weekend, which is why the greens stay empty and the fees stay under $100 USD. Start thirty minutes south of Saskatoon at Dakota Dunes, built on natural white-capped sand hills along the South Saskatchewan River on Whitecap Dakota First Nation land: Graham Cooke and Wayne Carleton left the bunkers ragged, the fescue high, and the wind completely unobstructed. Then drive three hours north as flat wheat fields abruptly give way to spruce, birch, and northern lakes. Inside Prince Albert National Park sits Waskesiu, Stanley Thompson's 1935 boreal classic — only 6,301 yards on paper, with fiercely sloped greens, zero flat lies, and $64 USD walking rates. Ten minutes outside the park gate, Elk Ridge's 27 holes and timber lodge give you the modern resort counterpoint and the best bed in northern Saskatchewan."
     },
@@ -11285,9 +11117,9 @@
         "fall"
       ],
       "title": "Wisconsin Classics & Value",
-      "tagline": "Golden Age pedestal greens, Big Ten moraine golf, and an all-inclusive parkland showpiece.",
+      "tagline": "Lawsonia’s 36-hole Green Lake pairing plus Madison’s University Ridge",
       "when": "June through mid-October; early fall pairs crisp 65°F afternoons with prime northern hardwood foliage.",
-      "nights": 3,
+      "nights": 2,
       "base": "Madison (1 night) and Green Lake or Stevens Point (2 nights)",
       "airport": {
         "code": "MSN",
@@ -11297,15 +11129,14 @@
       },
       "courses": [
         "lawsonia-links",
-        "university-ridge-golf-course",
-        "sentryworld"
+        "lawsonia-woodlands",
+        "university-ridge-golf-course"
       ],
       "story": "Wisconsin's depth goes way past Kohler and Sand Valley. This loop pairs two of the smartest public values in the Midwest with one splurge: Lawsonia's 1930 Links Course ($45–95) delivers Langford & Moreau's audacious elevated greens for muni money, and Madison's University Ridge ($69–139) gives you a clean, playable Ice Age moraine test right outside a great college town. Then you swing north to Stevens Point for SentryWorld (~$350), where the sticker price looks steep until you factor in 20-minute tee intervals, immaculate U.S. Senior Open conditioning, and unlimited on-course food and drink.",
       "days": [
-        "Land in Madison (MSN), tee off at University Ridge in Verona, and spend the evening around the Capitol Square or State Street.",
-        "Drive 75 minutes north to Green Lake for 18 (or 36) at Lawsonia Links—don't skip the blind par-3 7th or a lakefront dinner in town.",
-        "Head 50 minutes northwest to Stevens Point for a full, unhurried all-inclusive day at SentryWorld with 20-minute intervals.",
-        "Morning coffee in Stevens Point, then a 1h 45m drive straight down I-39 back to MSN."
+        "Fri · land in Madison, afternoon round at University Ridge, dinner on the Capitol Square",
+        "Sat · drive an hour north to Green Lake for 36 holes at Lawsonia — the golden-age Links in the morning, the forested Woodlands in the afternoon",
+        "Sun · sunrise replay on the Links or lakeside breakfast in Green Lake before heading back to MSN"
       ]
     },
     {
