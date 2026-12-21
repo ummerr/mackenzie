@@ -10,6 +10,8 @@ import {
   type TripSeason,
   type UsRegion,
 } from "@/lib/us-trips";
+import { ShareTrip } from "../california/share";
+import { NorthAmericaMap } from "./north-america-map";
 
 export interface ExplorerState {
   code: string;
@@ -31,8 +33,10 @@ export interface ExplorerTrip {
   country: TripCountry;
   region: UsRegion;
   tier: "flagship" | "regional";
+  featuredRank: number;
   title: string;
   tagline: string;
+  story: string;
   nights: number;
   airportCode: string;
   airportDrive: string;
@@ -42,21 +46,40 @@ export interface ExplorerTrip {
   feeLabel: string;
   played: number;
   courseCount: number;
-  courses: { name: string; locality: string; architect: string | null; played: boolean }[];
+  courses: {
+    name: string;
+    locality: string;
+    architect: string | null;
+    feeLabel: string;
+    played: boolean;
+  }[];
   heroSrc: string | null;
   heroAlt: string;
   heroWidth: number;
   heroHeight: number;
+  lat: number | null;
+  lon: number | null;
+  directions: string | null;
+  pitch: string;
   searchText: string;
 }
 
 type BudgetFilter = "all" | "value" | "mid" | "splurge";
+type SortMode = "featured" | "alpha" | "budget-asc" | "budget-desc" | "played";
 
 const BUDGET_LABEL: Record<BudgetFilter, string> = {
   all: "Any budget",
   value: "Under $350",
   mid: "$350–$650",
   splurge: "$650+",
+};
+
+const SORT_LABEL: Record<SortMode, string> = {
+  featured: "Sort: Bucket List",
+  alpha: "Sort: A–Z State / Province",
+  "budget-asc": "Sort: Lowest Green Fees",
+  "budget-desc": "Sort: Highest Green Fees",
+  played: "Sort: Played First",
 };
 
 export function TripsExplorer({
@@ -73,22 +96,28 @@ export function TripsExplorer({
   const [region, setRegion] = useState<UsRegion | "all">("all");
   const [season, setSeason] = useState<TripSeason | "all">("all");
   const [budget, setBudget] = useState<BudgetFilter>("all");
+  const [sortBy, setSortBy] = useState<SortMode>("featured");
   const [onlyPlayed, setOnlyPlayed] = useState(false);
   const [query, setQuery] = useState("");
 
-  const stateByCode = useMemo(
-    () => new Map(states.map((s) => [s.code, s])),
-    [states],
-  );
+  const stateByCode = useMemo(() => new Map(states.map((s) => [s.code, s])), [states]);
   const usStates = useMemo(() => states.filter((s) => s.country === "US"), [states]);
   const caProvinces = useMemo(
     () => [...states.filter((s) => s.country === "CA")].sort((a, b) => a.col - b.col),
     [states],
   );
 
+  const bucketList = useMemo(
+    () =>
+      [...trips]
+        .filter((t) => t.featuredRank <= 12)
+        .sort((a, b) => a.featuredRank - b.featuredRank),
+    [trips],
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return trips.filter((t) => {
+    const list = trips.filter((t) => {
       if (selectedState && t.state !== selectedState) return false;
       if (country !== "all" && t.country !== country) return false;
       if (region !== "all" && t.region !== region) return false;
@@ -104,7 +133,37 @@ export function TripsExplorer({
       if (q && !t.searchText.includes(q)) return false;
       return true;
     });
-  }, [trips, selectedState, country, region, season, budget, onlyPlayed, query]);
+
+    const sorted = [...list];
+    sorted.sort((a, b) => {
+      if (sortBy === "featured") {
+        return (
+          a.featuredRank - b.featuredRank ||
+          a.stateName.localeCompare(b.stateName) ||
+          a.title.localeCompare(b.title)
+        );
+      }
+      if (sortBy === "budget-asc") {
+        const fa = a.feeLow ?? a.feeHigh ?? Number.POSITIVE_INFINITY;
+        const fb = b.feeLow ?? b.feeHigh ?? Number.POSITIVE_INFINITY;
+        return fa - fb || a.featuredRank - b.featuredRank;
+      }
+      if (sortBy === "budget-desc") {
+        const fa = a.feeHigh ?? a.feeLow ?? -1;
+        const fb = b.feeHigh ?? b.feeLow ?? -1;
+        return fb - fa || a.featuredRank - b.featuredRank;
+      }
+      if (sortBy === "played") {
+        return b.played - a.played || a.featuredRank - b.featuredRank;
+      }
+      return (
+        a.stateName.localeCompare(b.stateName) ||
+        (a.tier === "flagship" ? 0 : 1) - (b.tier === "flagship" ? 0 : 1) ||
+        a.title.localeCompare(b.title)
+      );
+    });
+    return sorted;
+  }, [trips, selectedState, country, region, season, budget, sortBy, onlyPlayed, query]);
 
   const hasFilters =
     selectedState !== null ||
@@ -125,142 +184,107 @@ export function TripsExplorer({
     setQuery("");
   }
 
-  function pickState(code: string) {
-    setSelectedState((prev) => (prev === code ? null : code));
-    setRegion("all");
-    setCountry("all");
+  function pickState(code: string | null) {
+    setSelectedState(code);
+    if (code) {
+      setRegion("all");
+      setCountry("all");
+    }
   }
 
   const activeStateObj = selectedState ? stateByCode.get(selectedState) ?? null : null;
 
   return (
     <div className="mt-10">
-      {/* ── 01: INTERACTIVE NORTH AMERICA CARTOGRAM (CANADA + 50 US STATES) ─ */}
-      <section className="rule-broadsheet">
+      {/* ── 01: BUCKET-LIST HORIZONTAL PHOTO STRIP ───────────────────────── */}
+      {bucketList.length > 0 && (
+        <section className="rule-broadsheet">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p className="kicker">01 / Bucket-List Pilgrimages</p>
+              <h2 className="section-title mt-1">Twelve weekends to build a year around</h2>
+            </div>
+            <span className="stamp text-ink-3">Scroll horizontally · click any weekend →</span>
+          </div>
+          <div className="pan-x mt-5 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0">
+            <ol className="flex gap-3.5">
+              {bucketList.map((t) => (
+                <li key={t.slug} className="w-[272px] shrink-0 sm:w-[296px]">
+                  <Link
+                    href={`/trips/${t.slug}`}
+                    className="group block overflow-hidden border bg-paper-1 transition-colors rule hover:border-ink-0"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--slab-bg)]">
+                      {t.heroSrc && (
+                        <img
+                          src={t.heroSrc}
+                          alt={t.heroAlt}
+                          width={t.heroWidth}
+                          height={t.heroHeight}
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      )}
+                      <div
+                        aria-hidden
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(to top, rgba(14,17,14,0.88) 0%, rgba(14,17,14,0.18) 58%, rgba(14,17,14,0.32) 100%)",
+                        }}
+                      />
+                      <span className="stamp absolute left-2.5 top-2 bg-[rgba(14,17,14,0.75)] px-2 py-0.5 text-[#f6f2e8]">
+                        {t.stateName} · {t.nights}N · {t.airportCode}
+                      </span>
+                      <span className="stamp absolute bottom-2 left-2.5 text-[#f6f2e8]">
+                        {t.feeLabel === "—" ? `${t.courseCount} rounds` : `${t.feeLabel}/player`}
+                      </span>
+                      {t.played > 0 && (
+                        <span className="stamp absolute bottom-2 right-2.5 bg-accent px-1.5 py-0.5 text-white">
+                          {t.played}/{t.courseCount} played
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-3.5">
+                      <h3 className="font-serif text-[23px] leading-tight text-ink-0 group-hover:text-accent-ink">
+                        {t.title}
+                      </h3>
+                      <p className="mt-1 truncate font-mono text-[10px] text-ink-2">
+                        {t.courses.map((c) => c.name).join(" · ")}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* ── 02: INTERACTIVE NORTH AMERICA NATIONAL GEOGRAPHIC ATLAS MAP ──── */}
+      <section className="rule-broadsheet mt-12">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="kicker">01 / US &amp; Canada</p>
-            <h2 className="section-title mt-1">Pick a state or province</h2>
+            <p className="kicker">02 / The Atlas</p>
+            <h2 className="section-title mt-1">Explore North America</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 rounded-full bg-accent" /> Played there
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 border border-ink-2 bg-paper-2" /> Multi-trip
-            </span>
-          </div>
-        </div>
-
-        {/* Canada 10-Province west-to-east band */}
-        {caProvinces.length > 0 && (
-          <div className="pan-x mt-5 pb-1">
-            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
-              Canada · 10 Provinces (West → East)
-            </p>
-            <div
-              className="grid min-w-[640px] gap-1.5"
-              style={{ gridTemplateColumns: "repeat(10, minmax(0, 1fr))" }}
-              role="group"
-              aria-label="10-province Canadian golf trip map"
+          {activeStateObj && (
+            <button
+              type="button"
+              onClick={() => pickState(null)}
+              className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink hover:underline"
             >
-              {caProvinces.map((s) => {
-                const on = selectedState === s.code;
-                const dimmed =
-                  (country === "US" || (region !== "all" && s.region !== region)) && !on;
-                const multi = s.tripCount > 1;
-                return (
-                  <button
-                    key={s.code}
-                    type="button"
-                    onClick={() => pickState(s.code)}
-                    title={`${s.name}: ${s.tripCount} trip${s.tripCount === 1 ? "" : "s"}, ${s.courseCount} courses${s.playedCount ? `, ${s.playedCount} played` : ""}`}
-                    className={`relative flex h-12 cursor-pointer flex-col items-center justify-center border transition-colors ${
-                      on
-                        ? "border-ink-0 bg-ink-0 text-paper-0"
-                        : multi
-                          ? "border-ink-2/60 bg-paper-2 text-ink-0 hover:border-ink-0 hover:bg-paper-1"
-                          : "rule bg-paper-1 text-ink-1 hover:border-ink-0 hover:text-ink-0"
-                    } ${dimmed ? "opacity-35" : ""}`}
-                  >
-                    <span className="font-mono text-[12px] font-semibold tracking-[0.06em]">
-                      {s.code}
-                    </span>
-                    <span
-                      className={`font-mono text-[9px] tabular-nums ${
-                        on ? "text-paper-0/75" : "text-ink-3"
-                      }`}
-                    >
-                      {s.tripCount}
-                    </span>
-                    {s.playedCount > 0 && (
-                      <span
-                        aria-hidden
-                        className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* United States 50-State tile-grid cartogram */}
-        <div className="pan-x mt-4 pb-2">
-          <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
-            United States · 50 States
-          </p>
-          <div
-            className="grid min-w-[640px] gap-1.5"
-            style={{
-              gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
-              gridTemplateRows: "repeat(8, minmax(0, 1fr))",
-            }}
-            role="group"
-            aria-label="50-state US golf trip map"
-          >
-            {usStates.map((s) => {
-              const on = selectedState === s.code;
-              const dimmed =
-                (country === "CA" || (region !== "all" && s.region !== region)) && !on;
-              const multi = s.tripCount > 1;
-              return (
-                <button
-                  key={s.code}
-                  type="button"
-                  onClick={() => pickState(s.code)}
-                  title={`${s.name}: ${s.tripCount} trip${s.tripCount === 1 ? "" : "s"}, ${s.courseCount} courses${s.playedCount ? `, ${s.playedCount} played` : ""}`}
-                  style={{ gridColumn: s.col + 1, gridRow: s.row + 1 }}
-                  className={`relative flex h-12 cursor-pointer flex-col items-center justify-center border transition-colors ${
-                    on
-                      ? "border-ink-0 bg-ink-0 text-paper-0"
-                      : multi
-                        ? "border-ink-2/60 bg-paper-2 text-ink-0 hover:border-ink-0 hover:bg-paper-1"
-                        : "rule bg-paper-1 text-ink-1 hover:border-ink-0 hover:text-ink-0"
-                  } ${dimmed ? "opacity-35" : ""}`}
-                >
-                  <span className="font-mono text-[12px] font-semibold tracking-[0.06em]">
-                    {s.code}
-                  </span>
-                  <span
-                    className={`font-mono text-[9px] tabular-nums ${
-                      on ? "text-paper-0/75" : "text-ink-3"
-                    }`}
-                  >
-                    {s.tripCount}
-                  </span>
-                  {s.playedCount > 0 && (
-                    <span
-                      aria-hidden
-                      className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-accent"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
+              Clear {activeStateObj.name} filter ×
+            </button>
+          )}
         </div>
+
+        <NorthAmericaMap
+          trips={trips}
+          selectedState={selectedState}
+          onSelectState={pickState}
+        />
 
         {activeStateObj && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-l-[3px] border-accent bg-paper-2 px-3.5 py-2">
@@ -272,7 +296,7 @@ export function TripsExplorer({
             </p>
             <button
               type="button"
-              onClick={() => setSelectedState(null)}
+              onClick={() => pickState(null)}
               className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink hover:underline"
             >
               Show all US &amp; Canada ×
@@ -281,11 +305,11 @@ export function TripsExplorer({
         )}
       </section>
 
-      {/* ── 02: FILTER BAR + TRIP CARDS ──────────────────────────────────── */}
-      <section className="rule-broadsheet mt-10">
+      {/* ── 03: FILTER BAR + RICH SHAREABLE TRIP CARDS ───────────────────── */}
+      <section className="rule-broadsheet mt-12" id="all-trips">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="kicker">02 / Ready-To-Send Itineraries</p>
+            <p className="kicker">03 / Ready-To-Send Itineraries</p>
             <h2 className="section-title mt-1">
               {activeStateObj
                 ? `${activeStateObj.name} golf trips`
@@ -309,19 +333,13 @@ export function TripsExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search state, province, course, city, architect, or airport (e.g. Cabot, Banff, Bandon, YYZ)…"
+              placeholder="Search state, province, course, city, architect, or airport (e.g. Cabot, Banff, Bandon, Ross)…"
               aria-label="Search golf trips"
               className="min-w-[240px] flex-1 border bg-paper-0 px-3 py-1.5 font-mono text-[12px] text-ink-0 placeholder:text-ink-3 rule focus:border-ink-0 focus:outline-none"
             />
             <select
               value={selectedState ?? ""}
-              onChange={(e) => {
-                setSelectedState(e.target.value || null);
-                if (e.target.value) {
-                  setCountry("all");
-                  setRegion("all");
-                }
-              }}
+              onChange={(e) => pickState(e.target.value || null)}
               aria-label="Filter by state or province"
               className="border bg-paper-0 px-2.5 py-1.5 font-mono text-[11px] text-ink-0 rule"
             >
@@ -350,6 +368,18 @@ export function TripsExplorer({
               {(Object.keys(BUDGET_LABEL) as BudgetFilter[]).map((k) => (
                 <option key={k} value={k}>
                   {BUDGET_LABEL[k]}
+                </option>
+              ))}
+            </select>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortMode)}
+              aria-label="Sort trips"
+              className="border bg-paper-0 px-2.5 py-1.5 font-mono text-[11px] text-ink-0 rule"
+            >
+              {(Object.keys(SORT_LABEL) as SortMode[]).map((k) => (
+                <option key={k} value={k}>
+                  {SORT_LABEL[k]}
                 </option>
               ))}
             </select>
@@ -382,8 +412,8 @@ export function TripsExplorer({
             {(
               [
                 ["all", "All"],
-                ["US", "United States"],
-                ["CA", "Canada"],
+                ["US", "United States (50)"],
+                ["CA", "Canada (10)"],
               ] as const
             ).map(([code, label]) => (
               <button
@@ -401,6 +431,35 @@ export function TripsExplorer({
                 }`}
               >
                 {label}
+              </button>
+            ))}
+            <span className="mx-1 text-ink-3">|</span>
+            <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
+              Season:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSeason("all")}
+              className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                season === "all"
+                  ? "border-ink-0 bg-ink-0 text-paper-0"
+                  : "rule bg-paper-0 text-ink-2 hover:text-ink-0"
+              }`}
+            >
+              Any
+            </button>
+            {TRIP_SEASONS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSeason(s)}
+                className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                  season === s
+                    ? "border-ink-0 bg-ink-0 text-paper-0"
+                    : "rule bg-paper-0 text-ink-2 hover:text-ink-0"
+                }`}
+              >
+                {s}
               </button>
             ))}
           </div>
@@ -439,37 +498,6 @@ export function TripsExplorer({
               </button>
             ))}
           </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-3">
-              Season:
-            </span>
-            <button
-              type="button"
-              onClick={() => setSeason("all")}
-              className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
-                season === "all"
-                  ? "border-ink-0 bg-ink-0 text-paper-0"
-                  : "rule bg-paper-0 text-ink-2 hover:text-ink-0"
-              }`}
-            >
-              Any
-            </button>
-            {TRIP_SEASONS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSeason(s)}
-                className={`cursor-pointer border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] ${
-                  season === s
-                    ? "border-ink-0 bg-ink-0 text-paper-0"
-                    : "rule bg-paper-0 text-ink-2 hover:text-ink-0"
-                }`}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
         </div>
 
         {filtered.length === 0 ? (
@@ -484,11 +512,11 @@ export function TripsExplorer({
             </button>
           </div>
         ) : (
-          <ol className="mt-6 grid gap-5 md:grid-cols-2">
+          <ol className="mt-6 grid gap-6 md:grid-cols-2">
             {filtered.map((t) => (
               <li
                 key={t.slug}
-                className="group overflow-hidden border bg-paper-1 transition-colors rule hover:border-ink-0"
+                className="group flex flex-col overflow-hidden border bg-paper-1 transition-colors rule hover:border-ink-0"
               >
                 <Link href={`/trips/${t.slug}`} className="block">
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--slab-bg)]">
@@ -508,19 +536,20 @@ export function TripsExplorer({
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(to top, rgba(14,17,14,0.9) 0%, rgba(14,17,14,0.22) 55%, rgba(14,17,14,0.35) 100%)",
+                          "linear-gradient(to top, rgba(14,17,14,0.92) 0%, rgba(14,17,14,0.24) 55%, rgba(14,17,14,0.38) 100%)",
                       }}
                     />
-                    <span className="stamp absolute left-3 top-2.5 bg-[rgba(14,17,14,0.75)] px-2 py-0.5 text-[#f6f2e8]">
+                    <span className="stamp absolute left-3 top-2.5 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#f6f2e8]">
                       {t.state} · {t.stateName}
                       {t.country === "CA" ? " · Canada" : ""}
                       {t.tier === "flagship" ? " · Flagship" : ""}
                     </span>
-                    <span className="stamp absolute right-3 top-2.5 bg-[rgba(14,17,14,0.75)] px-2 py-0.5 text-[#e5dfd0]">
-                      {t.nights}N · {t.airportCode}
+                    <span className="stamp absolute right-3 top-2.5 bg-[rgba(14,17,14,0.78)] px-2 py-0.5 text-[#e5dfd0]">
+                      {t.nights}N · {t.airportCode} ·{" "}
+                      {t.feeLabel === "—" ? `${t.courseCount} rds` : t.feeLabel}
                     </span>
-                    <div className="absolute inset-x-0 bottom-0 p-3.5 text-[#f7f4ec]">
-                      <h3 className="font-serif text-[28px] leading-[0.98] group-hover:text-[#ffd3bf]">
+                    <div className="absolute inset-x-0 bottom-0 p-4 text-[#f7f4ec]">
+                      <h3 className="font-serif text-[30px] leading-[0.96] group-hover:text-[#ffd3bf]">
                         {t.title}
                       </h3>
                       <p className="mt-1 line-clamp-1 font-mono text-[11px] text-[#e5dfd0]">
@@ -529,8 +558,9 @@ export function TripsExplorer({
                     </div>
                   </div>
                 </Link>
-                <div className="p-4">
-                  <ol className="space-y-1">
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="line-clamp-2 text-[14px] leading-6 text-ink-1">{t.story}</p>
+                  <ol className="mt-3.5 space-y-1 border-t pt-3 rule">
                     {t.courses.map((c, idx) => (
                       <li
                         key={c.name}
@@ -540,23 +570,28 @@ export function TripsExplorer({
                           <span className="text-ink-3">0{idx + 1}</span> {c.name}
                           <span className="text-ink-3"> · {c.locality}</span>
                         </span>
-                        {c.played && (
-                          <span className="shrink-0 text-[9px] uppercase tracking-[0.1em] text-accent-ink">
-                            Played
-                          </span>
-                        )}
+                        <span className="shrink-0 tabular-nums text-ink-2">
+                          {c.feeLabel}
+                          {c.played && (
+                            <span className="ml-2 text-[9px] uppercase tracking-[0.1em] text-accent-ink">
+                              Played
+                            </span>
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ol>
-                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 font-mono text-[10px] uppercase tracking-[0.12em] rule">
-                    <span className="text-ink-2">
-                      {t.feeLabel === "—" ? `${t.courseCount} rounds` : `Est. ${t.feeLabel}/player`}
-                      {" · "}
-                      {t.airportDrive} from {t.airportCode}
-                    </span>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 rule">
+                    <ShareTrip
+                      path={`/trips/${t.slug}`}
+                      title={`${t.title} — ${t.stateName} Golf Trip`}
+                      pitch={t.pitch}
+                      directions={t.directions}
+                      compact
+                    />
                     <Link
                       href={`/trips/${t.slug}`}
-                      className="text-ink-0 hover:text-accent-ink"
+                      className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-0 hover:text-accent-ink"
                     >
                       Full guide →
                     </Link>
@@ -568,10 +603,10 @@ export function TripsExplorer({
         )}
       </section>
 
-      {/* ── 03: ALL 60 JURISDICTIONS DIRECTORY (CANADA + US) ─────────────── */}
+      {/* ── 04: ALL 60 JURISDICTIONS DIRECTORY (CANADA + US) ─────────────── */}
       <section className="rule-broadsheet mt-12">
-        <p className="kicker">03 / Directory</p>
-        <h2 className="section-title mt-1">Every Canadian province &amp; US state</h2>
+        <p className="kicker">04 / Directory</p>
+        <h2 className="section-title mt-1">Jump to any Canadian province or US state</h2>
 
         {caProvinces.length > 0 && (
           <>
@@ -584,10 +619,8 @@ export function TripsExplorer({
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedState(s.code);
-                      setRegion("all");
-                      setCountry("all");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
+                      pickState(s.code);
+                      document.getElementById("all-trips")?.scrollIntoView({ behavior: "smooth" });
                     }}
                     className={`flex w-full cursor-pointer items-baseline justify-between border px-3 py-2 text-left transition-colors ${
                       selectedState === s.code
@@ -624,10 +657,8 @@ export function TripsExplorer({
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedState(s.code);
-                  setRegion("all");
-                  setCountry("all");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  pickState(s.code);
+                  document.getElementById("all-trips")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className={`flex w-full cursor-pointer items-baseline justify-between border px-3 py-2 text-left transition-colors ${
                   selectedState === s.code

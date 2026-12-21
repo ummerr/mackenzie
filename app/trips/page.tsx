@@ -1,23 +1,54 @@
 import type { Metadata } from "next";
-import { tripFeeLine } from "@/lib/california100";
+import { feeLine, tripFeeLine } from "@/lib/california100";
 import { loadHistory } from "@/lib/load";
 import { SectionBar } from "../section-bar";
 import { ShareButton } from "../share-button";
 import { StatTiles, type StatTile } from "../stat-tiles";
 import { loadAllTrips } from "./bits";
 import { TripsExplorer, type ExplorerState, type ExplorerTrip } from "./explorer";
-import { unifiedPhotoSrc } from "./trip-views";
+import { buildUnifiedPitch, unifiedDirectionsUrl, unifiedPhotoSrc } from "./trip-views";
 
 export const metadata: Metadata = {
   title: "US & Canada Golf Trips — Mackenzie",
   description:
-    "Ready-to-book weekend golf trips across all 50 US states and 10 Canadian provinces: public-access courses, airports, lodging, maps, green fees, and day-by-day plans.",
+    "Ready-to-book weekend golf trips across all 50 US states and 10 Canadian provinces: public-access courses, airports, lodging, atlas maps, green fees, and day-by-day plans.",
   openGraph: {
     title: "US & Canada Golf Trips — Mackenzie",
     description:
       "Ready-to-book public-access golf weekends across all 50 US states and 10 Canadian provinces — courses, airports, maps, and group-chat pitches.",
   },
 };
+
+/** Hand-ranked North American bucket-list order so the hub opens with true
+ *  pilgrimages rather than alphabetical Alabama -> Alaska -> Alberta. */
+const FEATURED_ORDER: readonly string[] = [
+  "bandon-dunes-pilgrimage",
+  "pebble-once",
+  "pinehurst-sandhills-flagship",
+  "ns-cabot-cape-breton",
+  "kohler-erin-hills",
+  "kiawah-charleston-coast-flagship",
+  "ab-banff-kananaskis-rockies",
+  "streamsong-central-florida-flagship",
+  "scottsdale-desert-classics",
+  "sand-valley-central-wisconsin",
+  "long-island-public-legends",
+  "northern-michigan-dunes",
+  "mackenzie-weekend",
+  "maui-kapalua-wailea",
+  "puget-sound-chambers-bay",
+  "st-george-red-rock",
+  "hilton-head-lowcountry",
+  "bc-whistler-sea-to-sky",
+  "southern-pines-ross-classics",
+  "chattanooga-cumberland-plateau",
+  "ozarks-big-cedar-lodge",
+  "french-lick-southern-indiana",
+  "sea-island-golden-isles-flagship",
+  "on-muskoka-canadian-shield",
+];
+
+const FEATURED_RANK = new Map(FEATURED_ORDER.map((slug, idx) => [slug, idx + 1]));
 
 export default async function UsTripsPage({
   searchParams,
@@ -75,48 +106,60 @@ export default async function UsTripsPage({
     flagshipSlug: s.flagshipSlug,
   }));
 
-  const explorerTrips: ExplorerTrip[] = all.trips.map((t) => ({
-    slug: t.trip.slug,
-    state: t.trip.state,
-    stateName: t.stateMeta.name,
-    country: t.stateMeta.country,
-    region: t.stateMeta.region,
-    tier: t.trip.tier,
-    title: t.trip.title,
-    tagline: t.trip.tagline,
-    nights: t.trip.nights,
-    airportCode: t.trip.airport.code,
-    airportDrive: t.trip.airport.drive,
-    seasons: t.trip.seasons,
-    feeLow: t.fee.low,
-    feeHigh: t.fee.high,
-    feeLabel: tripFeeLine(t.fee),
-    played: t.played,
-    courseCount: t.courses.length,
-    courses: t.courses.map((c) => ({
-      name: c.name,
-      locality: c.locality,
-      architect: c.architect,
-      played: c.statePlayed === "played",
-    })),
-    heroSrc: t.photos.hero ? unifiedPhotoSrc(t.photos.basePath, t.photos.hero) : null,
-    heroAlt: t.photos.hero?.caption ?? t.trip.title,
-    heroWidth: t.photos.hero?.width ?? 1100,
-    heroHeight: t.photos.hero?.height ?? 619,
-    searchText: [
-      t.trip.title,
-      t.trip.tagline,
-      t.trip.state,
-      t.stateMeta.name,
-      t.stateMeta.country === "CA" ? "canada canadian" : "usa united states",
-      t.trip.airport.code,
-      t.trip.airport.name,
-      t.trip.base,
-      ...t.courses.flatMap((c) => [c.name, c.locality, c.architect ?? ""]),
-    ]
-      .join(" ")
-      .toLowerCase(),
-  }));
+  const explorerTrips: ExplorerTrip[] = all.trips.map((t) => {
+    const firstCourseStop = t.stops.find((s) => s.kind === "course") ?? t.stops[0] ?? null;
+    const directions = unifiedDirectionsUrl(t.stops);
+    const pitch = buildUnifiedPitch(t, directions);
+    return {
+      slug: t.trip.slug,
+      state: t.trip.state,
+      stateName: t.stateMeta.name,
+      country: t.stateMeta.country,
+      region: t.stateMeta.region,
+      tier: t.trip.tier,
+      featuredRank: FEATURED_RANK.get(t.trip.slug) ?? (t.trip.tier === "flagship" ? 100 : 200),
+      title: t.trip.title,
+      tagline: t.trip.tagline,
+      story: t.trip.story,
+      nights: t.trip.nights,
+      airportCode: t.trip.airport.code,
+      airportDrive: t.trip.airport.drive,
+      seasons: t.trip.seasons,
+      feeLow: t.fee.low,
+      feeHigh: t.fee.high,
+      feeLabel: tripFeeLine(t.fee),
+      played: t.played,
+      courseCount: t.courses.length,
+      courses: t.courses.map((c) => ({
+        name: c.name,
+        locality: c.locality,
+        architect: c.architect,
+        feeLabel: feeLine(c.fee),
+        played: c.statePlayed === "played",
+      })),
+      heroSrc: t.photos.hero ? unifiedPhotoSrc(t.photos.basePath, t.photos.hero) : null,
+      heroAlt: t.photos.hero?.caption ?? t.trip.title,
+      heroWidth: t.photos.hero?.width ?? 1100,
+      heroHeight: t.photos.hero?.height ?? 619,
+      lat: firstCourseStop?.point.lat ?? null,
+      lon: firstCourseStop?.point.lon ?? null,
+      directions,
+      pitch,
+      searchText: [
+        t.trip.title,
+        t.trip.tagline,
+        t.trip.state,
+        t.stateMeta.name,
+        t.stateMeta.country === "CA" ? "canada canadian" : "usa united states",
+        t.trip.airport.code,
+        t.trip.airport.name,
+        t.trip.base,
+        ...t.courses.flatMap((c) => [c.name, c.locality, c.architect ?? ""]),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    };
+  });
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
@@ -147,7 +190,7 @@ export default async function UsTripsPage({
         <p className="deck mt-4 max-w-2xl">
           Every US state and every Canadian province, one ready-to-book weekend at a time — two or
           three verified public-access standouts anchored around one airport and one home base, with
-          atlas maps, estimated green fees (USD), and a day-by-day plan.
+          National Geographic atlas maps, estimated green fees (USD), and a day-by-day plan.
         </p>
 
         <div className="slab-ink mt-6 p-1">
