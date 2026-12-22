@@ -1,8 +1,8 @@
 {
   "_README": [
-    "Open-licensed Wikimedia Commons hero photographs for the 49-state national golf trips.",
-    "Every file lives in public/trips/photos/ at ~1100px width with full author, license,",
-    "and Commons page attribution. Only CC0, Public Domain, CC BY, and CC BY-SA are allowed."
+    "Open-licensed Wikimedia Commons photographs (hero, per-course, and off-the-course gallery)",
+    "for the 92 non-CA US & Canada golf trips. Every file lives in public/trips/photos/ with",
+    "full author, license, and Commons page attribution. Only CC0, Public Domain, CC BY, and CC BY-SA are allowed."
   ],
   "licenses": {
     "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -17,6 +17,46 @@
     "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "photos": [
+    {
+      "file": "ab-banff-kananaskis-rockies-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-banff-kananaskis-rockies"
+      },
+      "role": "gallery",
+      "caption": "Bow Valley Banff National Park Alberta · Alberta",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Welcome to the Bow Valley Parkway - Banff National Park (29565643202).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Welcome_to_the_Bow_Valley_Parkway_-_Banff_National_Park_(29565643202).jpg",
+        "author": "m01229 from USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2016-08-31",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "ab-banff-kananaskis-rockies-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-banff-kananaskis-rockies"
+      },
+      "role": "gallery",
+      "caption": "Kananaskis Country mountains Alberta · Alberta",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Kananaskis country Alberta Canada the long and winding road through the mountains (15834523346).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kananaskis_country_Alberta_Canada_the_long_and_winding_road_through_the_mountains_(15834523346).jpg",
+        "author": "Thank you for visiting my page from Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2014-11-22",
+        "fetched": "2026-12-22"
+      }
+    },
     {
       "file": "ab-banff-kananaskis-rockies.jpg",
       "of": {
@@ -35,6 +75,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ab-jasper-edmonton-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-jasper-edmonton"
+      },
+      "role": "gallery",
+      "caption": "Athabasca River Jasper National Park Alberta · Alberta",
+      "width": 960,
+      "height": 594,
+      "source": {
+        "title": "File:Mount Athabasca, Sunwapta River, and Glacier Skywalk -- Jasper National Park, Alberta September 2019 (49440407578).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mount_Athabasca,_Sunwapta_River,_and_Glacier_Skywalk_--_Jasper_National_Park,_Alberta_September_2019_(49440407578).jpg",
+        "author": "Ron Cogswell from Arlington, Virginia, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2019-09-06",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "ab-jasper-edmonton-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ab-jasper-edmonton"
+      },
+      "role": "gallery",
+      "caption": "Pyramid Lake Jasper Alberta · Alberta",
+      "width": 960,
+      "height": 600,
+      "source": {
+        "title": "File:Pyramid Mountain and Lake at dawn.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Pyramid_Mountain_and_Lake_at_dawn.jpg",
+        "author": "Florian Fuchs",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "2012-08-17",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -58,6 +138,46 @@
       }
     },
     {
+      "file": "anchorage-midnight-sun-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "anchorage-midnight-sun"
+      },
+      "role": "gallery",
+      "caption": "Portage Lake Alaska · Alaska",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Ferrocarril White Pass, Portage, Alaska, Estados Unidos, 2017-08-31, DD 39.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ferrocarril_White_Pass,_Portage,_Alaska,_Estados_Unidos,_2017-08-31,_DD_39.jpg",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2017-08-31",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "anchorage-midnight-sun-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "anchorage-midnight-sun"
+      },
+      "role": "gallery",
+      "caption": "Anchorage Alaska · Alaska",
+      "width": 960,
+      "height": 535,
+      "source": {
+        "title": "File:Lago Kenai, trayecto ferroviario escénico Seward-Anchorage, Alaska, Estados Unidos, 2017-08-21, DD 92.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lago_Kenai,_trayecto_ferroviario_esc%C3%A9nico_Seward-Anchorage,_Alaska,_Estados_Unidos,_2017-08-21,_DD_92.jpg",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2017-08-21",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "anchorage-midnight-sun.jpg",
       "of": {
         "kind": "trip",
@@ -75,6 +195,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ann-arbor-mackenzie-heartland-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ann-arbor-mackenzie-heartland"
+      },
+      "role": "gallery",
+      "caption": "Ann Arbor Michigan · Michigan",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Huron River Scenic Vista with Huron Parkway Bridge - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Huron_River_Scenic_Vista_with_Huron_Parkway_Bridge_-_panoramio.jpg",
+        "author": "Dwight Burdette",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "ann-arbor-mackenzie-heartland-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ann-arbor-mackenzie-heartland"
+      },
+      "role": "gallery",
+      "caption": "Michigan landscape · Michigan",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:The Indiana Landscape with Lake Michigan in the Distance at Dusk (7992992421).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Indiana_Landscape_with_Lake_Michigan_in_the_Distance_at_Dusk_(7992992421).jpg",
+        "author": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2012-09-15",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -98,6 +258,46 @@
       }
     },
     {
+      "file": "asheville-blue-ridge-mountains-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "asheville-blue-ridge-mountains"
+      },
+      "role": "gallery",
+      "caption": "Asheville North Carolina · North Carolina",
+      "width": 960,
+      "height": 740,
+      "source": {
+        "title": "File:Blue Ridge Parkway Tanabark Overlook.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_Parkway_Tanabark_Overlook.jpg",
+        "author": "Gary Stevens from Asheville NC",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2005-06-29",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "asheville-blue-ridge-mountains-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "asheville-blue-ridge-mountains"
+      },
+      "role": "gallery",
+      "caption": "North Carolina landscape · North Carolina",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Dormer, Grove Park Inn, Grove Park-Sunset, Asheville, NC.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dormer,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC.jpg",
+        "author": "w_lemay",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2021-11-26",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "asheville-blue-ridge-mountains.jpg",
       "of": {
         "kind": "trip",
@@ -115,6 +315,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "atlantic-city-jersey-shore-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "atlantic-city-jersey-shore"
+      },
+      "role": "gallery",
+      "caption": "New Jersey landscape · New Jersey",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:August Sunset - Flickr - David Oakill.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:August_Sunset_-_Flickr_-_David_Oakill.jpg",
+        "author": "David Oakill from Bucks County, PA, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -138,6 +358,46 @@
       }
     },
     {
+      "file": "austin-hill-country-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "austin-hill-country"
+      },
+      "role": "gallery",
+      "caption": "Mount Bonnell Austin Texas · Texas",
+      "width": 960,
+      "height": 722,
+      "source": {
+        "title": "File:Austin Texas from Mount Bonnell.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Austin_Texas_from_Mount_Bonnell.jpg",
+        "author": "Baytownbert",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "austin-hill-country-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "austin-hill-country"
+      },
+      "role": "gallery",
+      "caption": "Texas landscape · Texas",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Pedernales Sunset - Flickr - Corey Leopold.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Pedernales_Sunset_-_Flickr_-_Corey_Leopold.jpg",
+        "author": "Corey Leopold",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "austin-hill-country.jpg",
       "of": {
         "kind": "trip",
@@ -155,6 +415,26 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "badlands-prairie-links-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "badlands-prairie-links"
+      },
+      "role": "gallery",
+      "caption": "North Dakota landscape · North Dakota",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:May Rising Sun in North Dakota by Victoria Lee Croasdell.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:May_Rising_Sun_in_North_Dakota_by_Victoria_Lee_Croasdell.jpg",
+        "author": "Victoria.Lee.Croasdell",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2016-05-19",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -178,6 +458,26 @@
       }
     },
     {
+      "file": "bandon-dunes-pilgrimage-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bandon-dunes-pilgrimage"
+      },
+      "role": "gallery",
+      "caption": "Oregon landscape · Oregon",
+      "width": 960,
+      "height": 628,
+      "source": {
+        "title": "File:Face Rock at sunset, Oregon - Flickr - Bonnie Moreland (free images).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Face_Rock_at_sunset,_Oregon_-_Flickr_-_Bonnie_Moreland_(free_images).jpg",
+        "author": "Bonnie Moreland from Oregon, United States",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 7",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "bandon-dunes-pilgrimage.jpg",
       "of": {
         "kind": "trip",
@@ -195,6 +495,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": "2013-08-11",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bc-kootenay-rockies-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-kootenay-rockies"
+      },
+      "role": "gallery",
+      "caption": "British Columbia landscape · British Columbia",
+      "width": 960,
+      "height": 573,
+      "source": {
+        "title": "File:Sunset by Wapta Falls.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_by_Wapta_Falls.jpg",
+        "author": "Jakub Fryš",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2019-01-17",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -218,6 +538,26 @@
       }
     },
     {
+      "file": "bc-okanagan-kelowna-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-okanagan-kelowna"
+      },
+      "role": "gallery",
+      "caption": "Kalamalka Lake British Columbia · British Columbia",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Reflections on Kalamalka Lake near Oyama, BC (16032810838).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Reflections_on_Kalamalka_Lake_near_Oyama,_BC_(16032810838).jpg",
+        "author": "Murray Foubister",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2010-04-30",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "bc-okanagan-kelowna.jpg",
       "of": {
         "kind": "trip",
@@ -235,6 +575,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "bc-whistler-sea-to-sky-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bc-whistler-sea-to-sky"
+      },
+      "role": "gallery",
+      "caption": "British Columbia landscape · British Columbia",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Six Mile Lake in the evening.a few seconds before sunset. (20001305509).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Six_Mile_Lake_in_the_evening.a_few_seconds_before_sunset._(20001305509).jpg",
+        "author": "Murray Foubister",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2015-07-27",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -258,6 +618,46 @@
       }
     },
     {
+      "file": "bend-high-desert-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bend-high-desert"
+      },
+      "role": "gallery",
+      "caption": "Sparks Lake Three Sisters Oregon · Oregon",
+      "width": 960,
+      "height": 634,
+      "source": {
+        "title": "File:Fall color at Sparks Lake meadow, Oregon - Flickr - Bonnie Moreland (free images).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fall_color_at_Sparks_Lake_meadow,_Oregon_-_Flickr_-_Bonnie_Moreland_(free_images).jpg",
+        "author": "Bonnie Moreland from Oregon, United States",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "bend-high-desert-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "bend-high-desert"
+      },
+      "role": "gallery",
+      "caption": "Oregon landscape · Oregon",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Sunset at Pacific Coast in Oregon 2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Pacific_Coast_in_Oregon_2.jpg",
+        "author": "Jeffhollett",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-12-30",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "bend-high-desert.jpg",
       "of": {
         "kind": "trip",
@@ -275,6 +675,46 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "berkshires-pioneer-valley-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "berkshires-pioneer-valley"
+      },
+      "role": "gallery",
+      "caption": "Mount Greylock Berkshires Massachusetts · Massachusetts",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:2018-09-09 15 28 19 View west from the top of the Veterans War Memorial Tower on the summit of Mount Greylock in Adams, Berkshire County, Massachusetts.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2018-09-09_15_28_19_View_west_from_the_top_of_the_Veterans_War_Memorial_Tower_on_the_summit_of_Mount_Greylock_in_Adams,_Berkshire_County,_Massachusetts.jpg",
+        "author": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-09-09",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "berkshires-pioneer-valley-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "berkshires-pioneer-valley"
+      },
+      "role": "gallery",
+      "caption": "Massachusetts landscape · Massachusetts",
+      "width": 960,
+      "height": 578,
+      "source": {
+        "title": "File:Gloucester Harbor at Sunset - Fitz Henry Lane (Harvard Business School).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gloucester_Harbor_at_Sunset_-_Fitz_Henry_Lane_(Harvard_Business_School).jpg",
+        "author": "Fitz Henry Lane",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1850s date",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -298,6 +738,26 @@
       }
     },
     {
+      "file": "big-island-kohala-coast-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "big-island-kohala-coast"
+      },
+      "role": "gallery",
+      "caption": "Hawaii landscape · Hawaii",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:The Kalaupapa Peninsula at Sunset (6719c638-6028-4822-af78-89a8fbbe4794).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Kalaupapa_Peninsula_at_Sunset_(6719c638-6028-4822-af78-89a8fbbe4794).JPG",
+        "author": "NPS Photo",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "big-island-kohala-coast.jpg",
       "of": {
         "kind": "trip",
@@ -318,6 +778,26 @@
       }
     },
     {
+      "file": "black-hills-rapid-city-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "black-hills-rapid-city"
+      },
+      "role": "gallery",
+      "caption": "South Dakota landscape · South Dakota",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Sandhill Cranes at Sunset Huron Wetland Management District South Dakota (52905084378).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sandhill_Cranes_at_Sunset_Huron_Wetland_Management_District_South_Dakota_(52905084378).jpg",
+        "author": "USFWS Mountain Prairie",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "black-hills-rapid-city.jpg",
       "of": {
         "kind": "trip",
@@ -335,6 +815,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "taken": "2017-05-01",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "blue-ridge-virginia-highlands-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "blue-ridge-virginia-highlands"
+      },
+      "role": "gallery",
+      "caption": "Blue Ridge Parkway autumn Virginia · Virginia",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Autumn Twilight Trail - Peaks of Otter (52994314136).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Autumn_Twilight_Trail_-_Peaks_of_Otter_(52994314136).jpg",
+        "author": "Nicolas Raymond from Bethesda, Maryland, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2017-10-18",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "blue-ridge-virginia-highlands-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "blue-ridge-virginia-highlands"
+      },
+      "role": "gallery",
+      "caption": "Virginia landscape · Virginia",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Autumn-sunset-across-mountains - West Virginia - ForestWander.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Autumn-sunset-across-mountains_-_West_Virginia_-_ForestWander.jpg",
+        "author": "ForestWander",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2009-10-10",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -378,6 +898,26 @@
       }
     },
     {
+      "file": "central-iowa-des-moines-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-iowa-des-moines"
+      },
+      "role": "gallery",
+      "caption": "Ledges State Park Iowa · Iowa",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Ledges State Park, Madrid, United States (Unsplash).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ledges_State_Park,_Madrid,_United_States_(Unsplash).jpg",
+        "author": "Lexi Ruskell lexir703",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2017-03-04",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "central-iowa-des-moines.jpg",
       "of": {
         "kind": "trip",
@@ -395,6 +935,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "central-ohio-public-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-ohio-public-classics"
+      },
+      "role": "gallery",
+      "caption": "Old Man's Cave Hocking Hills Ohio · Ohio",
+      "width": 960,
+      "height": 603,
+      "source": {
+        "title": "File:Old Man's Cave (23041).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Old_Man%27s_Cave_(23041).jpg",
+        "author": "Rhododendrites",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-10-22",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "central-ohio-public-classics-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "central-ohio-public-classics"
+      },
+      "role": "gallery",
+      "caption": "Ohio landscape · Ohio",
+      "width": 960,
+      "height": 598,
+      "source": {
+        "title": "File:Twilight in the Wilderness by Frederic Edwin Church (3).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Twilight_in_the_Wilderness_by_Frederic_Edwin_Church_(3).jpg",
+        "author": "Frederic Edwin Church",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1860 date ",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -438,6 +1018,26 @@
       }
     },
     {
+      "file": "chattanooga-cumberland-plateau-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "chattanooga-cumberland-plateau"
+      },
+      "role": "gallery",
+      "caption": "Tennessee River Gorge Chattanooga · Tennessee",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:U.S. 64, Polk County, Tennessee.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:U.S._64,_Polk_County,_Tennessee.jpg",
+        "author": "Ken Lund from Las Vegas, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2011-09-04",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "chattanooga-cumberland-plateau.jpg",
       "of": {
         "kind": "trip",
@@ -455,6 +1055,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "taken": "2026-03-21",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "chicagoland-public-gems-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "chicagoland-public-gems"
+      },
+      "role": "gallery",
+      "caption": "Chicago skyline Lake Michigan · Illinois",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Chicago Skyline and Lake Michigan.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Chicago_Skyline_and_Lake_Michigan.JPG",
+        "author": "Raidarmax",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2012-06-06",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "chicagoland-public-gems-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "chicagoland-public-gems"
+      },
+      "role": "gallery",
+      "caption": "Illinois landscape · Illinois",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Illinois - Flickr - SG Hayes Imagery.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Illinois_-_Flickr_-_SG_Hayes_Imagery.jpg",
+        "author": "SG Hayes Imagery",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "Taken on 3",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -478,6 +1118,26 @@
       }
     },
     {
+      "file": "coeur-dalene-north-idaho-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "coeur-dalene-north-idaho"
+      },
+      "role": "gallery",
+      "caption": "Coeur d'Alene Idaho · Idaho",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Beauty Bay (35087004440).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Beauty_Bay_(35087004440).jpg",
+        "author": "BLMIdaho",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "coeur-dalene-north-idaho.jpg",
       "of": {
         "kind": "trip",
@@ -495,6 +1155,46 @@
         "licenseUrl": null,
         "taken": "2011-06-28",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "colorado-front-range-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "colorado-front-range"
+      },
+      "role": "gallery",
+      "caption": "Pikes Peak Garden of the Gods Colorado · Colorado",
+      "width": 960,
+      "height": 540,
+      "source": {
+        "title": "File:Visitor Center View Garden of the Gods Colorado 2024.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Visitor_Center_View_Garden_of_the_Gods_Colorado_2024.jpg",
+        "author": "Larry D. Moore",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "colorado-front-range-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "colorado-front-range"
+      },
+      "role": "gallery",
+      "caption": "Colorado Springs Colorado · Colorado",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Colorado River Headwaters Byway.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Colorado_River_Headwaters_Byway.JPG",
+        "author": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "2016-07-06",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -518,6 +1218,446 @@
       }
     },
     {
+      "file": "course-arcadia-bluffs-bluffs.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "arcadia-bluffs-bluffs"
+      },
+      "role": "course",
+      "caption": "Arcadia Bluffs (Bluffs Course), Arcadia, Michigan",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Arcadia Bluffs Golf Course, Arcadia, Michigan (2575981326).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Arcadia_Bluffs_Golf_Course,_Arcadia,_Michigan_(2575981326).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2008-06-12",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-arthur-hills-at-the-highlands.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "arthur-hills-at-the-highlands"
+      },
+      "role": "course",
+      "caption": "Arthur Hills at The Highlands, Harbor Springs, Michigan",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Arthur Hills Course, Boyne Highlands, Michigan (2575152905).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Arthur_Hills_Course,_Boyne_Highlands,_Michigan_(2575152905).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2008-06-12",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-bandon-dunes.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "bandon-dunes"
+      },
+      "role": "course",
+      "caption": "Bandon Dunes, Bandon, Oregon",
+      "width": 900,
+      "height": 600,
+      "source": {
+        "title": "File:Bandon Dunes Resort-7.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-7.jpg",
+        "author": "Visitor7",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2013-08-11",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-belgrade-lakes.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "belgrade-lakes"
+      },
+      "role": "course",
+      "caption": "Belgrade Lakes Golf Club, Belgrade Lakes, Maine",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Belgrade Lakes 2nd hole.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Belgrade_Lakes_2nd_hole.jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2012-09-15",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-brackenridge-park.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "brackenridge-park"
+      },
+      "role": "course",
+      "caption": "Brackenridge Park Golf Course, San Antonio, Texas",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Brackenridge Park Golf Course Club House.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Brackenridge_Park_Golf_Course_Club_House.jpg",
+        "author": "Pauliedigi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2012-10-15",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-chambers-bay.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "chambers-bay"
+      },
+      "role": "course",
+      "caption": "Chambers Bay, University Place, Washington",
+      "width": 900,
+      "height": 506,
+      "source": {
+        "title": "File:Chambers Bay Golf Course (17998597488).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chambers_Bay_Golf_Course_(17998597488).jpg",
+        "author": "Atomic Taco from Seattle, WA, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2015-05-26",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-dundarave-golf-course.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "dundarave-golf-course"
+      },
+      "role": "course",
+      "caption": "Dundarave Golf Course, Cardigan, Prince Edward Island",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Cycling the Dundarave paved golf cart path, Brudenell, PEI (25605358943).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cycling_the_Dundarave_paved_golf_cart_path,_Brudenell,_PEI_(25605358943).jpg",
+        "author": "Larry from Charlottetown, PEI, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2016-04-02",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-eastmoreland.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "eastmoreland"
+      },
+      "role": "course",
+      "caption": "Eastmoreland, Portland, Oregon",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Eastmoreland Golf Clubhouse - Portland Oregon.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Eastmoreland_Golf_Clubhouse_-_Portland_Oregon.jpg",
+        "author": "Ian Poellet",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2017-05-23",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-edgewood-tahoe.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "edgewood-tahoe"
+      },
+      "role": "course",
+      "caption": "Edgewood Tahoe Golf Course, Stateline, Nevada",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Tahoe Edgewood Green HUE.jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tahoe_Edgewood_Green_HUE.jpeg",
+        "author": "Ycluff80",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2013-07-14",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-erin-hills.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "erin-hills"
+      },
+      "role": "course",
+      "caption": "Erin Hills, Erin, Wisconsin",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Erin Hills Golf - Erin, Wisconsin.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Erin_Hills_Golf_-_Erin,_Wisconsin.jpg",
+        "author": "Dan Perry",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2009-09-03",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-fairmont-le-manoir-richelieu.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "fairmont-le-manoir-richelieu"
+      },
+      "role": "course",
+      "caption": "Fairmont Le Manoir Richelieu, La Malbaie, Quebec",
+      "width": 900,
+      "height": 555,
+      "source": {
+        "title": "File:Fairmont Le Manoir Richelieu -1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fairmont_Le_Manoir_Richelieu_-1.jpg",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2006-06-04",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-green-lakes-state-park.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "green-lakes-state-park"
+      },
+      "role": "course",
+      "caption": "Green Lakes State Park Golf Course, Fayetteville, New York",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Golf course - Green Lakes State Park.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Golf_course_-_Green_Lakes_State_Park.jpg",
+        "author": "Easchiff",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-harbour-town-golf-links.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "harbour-town-golf-links"
+      },
+      "role": "course",
+      "caption": "Harbour Town Golf Links, Hilton Head Island, South Carolina",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Harbour Town Golf Links.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Harbour_Town_Golf_Links.jpg",
+        "author": "danperry.com",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2010-10-17",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-keystone-river.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "keystone-river"
+      },
+      "role": "course",
+      "caption": "The River Course at Keystone, Keystone, Colorado",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:The River Course at Keystone, Keystone, Colorado (2575104617).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:The_River_Course_at_Keystone,_Keystone,_Colorado_(2575104617).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2008-06-12",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-leslie-park-golf-course.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "leslie-park-golf-course"
+      },
+      "role": "course",
+      "caption": "Leslie Park Golf Course, Ann Arbor, Michigan",
+      "width": 900,
+      "height": 600,
+      "source": {
+        "title": "File:Leslie Park Golf Course Viewed from Leslie Park, Ann Arbor, Michigan.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Leslie_Park_Golf_Course_Viewed_from_Leslie_Park,_Ann_Arbor,_Michigan.JPG",
+        "author": "Dwight Burdette",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "2013-07-13",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-lions-municipal.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "lions-municipal"
+      },
+      "role": "course",
+      "caption": "Lions Municipal Golf Course, Austin, Texas",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Lions Municipal Golf Course - 16th hole.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lions_Municipal_Golf_Course_-_16th_hole.jpg",
+        "author": "Magnushopium",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2025-08-28",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-mactaquac-golf-course.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "mactaquac-golf-course"
+      },
+      "role": "course",
+      "caption": "Mactaquac Golf Course, Mactaquac, New Brunswick",
+      "width": 900,
+      "height": 598,
+      "source": {
+        "title": "File:Canada new brunswick jon pedersen july 2020 - mactaquac golf 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Canada_new_brunswick_jon_pedersen_july_2020_-_mactaquac_golf_1.jpg",
+        "author": "Jon Pedersen (Jonp75)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2020-07-23",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-meadowbrook-golf-course.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "meadowbrook-golf-course"
+      },
+      "role": "course",
+      "caption": "Meadowbrook Golf Course, Rapid City, South Dakota",
+      "width": 900,
+      "height": 506,
+      "source": {
+        "title": "File:Meadowbrookgc.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Meadowbrookgc.jpg",
+        "author": "DragonZamasu",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "2026-09-11",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-pinehurst-no-4.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "pinehurst-no-4"
+      },
+      "role": "course",
+      "caption": "Pinehurst No. 4, Pinehurst, North Carolina",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Pinehurst No. 4 (4599083949).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Pinehurst_No._4_(4599083949).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2010-05-10",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-university-of-michigan-golf-course.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "university-of-michigan-golf-course"
+      },
+      "role": "course",
+      "caption": "University of Michigan Golf Course, Ann Arbor, Michigan",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:University of Michigan August 2013 258 (Golf Course).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:University_of_Michigan_August_2013_258_(Golf_Course).jpg",
+        "author": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2013-08-16",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "course-world-golf-village-slammer-and-squire.jpg",
+      "of": {
+        "kind": "course",
+        "slug": "world-golf-village-slammer-and-squire"
+      },
+      "role": "course",
+      "caption": "World Golf Village — Slammer & Squire, St. Augustine, Florida",
+      "width": 900,
+      "height": 675,
+      "source": {
+        "title": "File:Slammer and Squire, World Golf Village, St. Augustine, Florida (2575129335).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Slammer_and_Squire,_World_Golf_Village,_St._Augustine,_Florida_(2575129335).jpg",
+        "author": "Dan Perry from Atlanta, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2008-06-12",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "delaware-beaches-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "delaware-beaches"
+      },
+      "role": "gallery",
+      "caption": "Delaware landscape · Delaware",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Delaware Seashore Lightning Strike - Flickr - aparlette.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Delaware_Seashore_Lightning_Strike_-_Flickr_-_aparlette.jpg",
+        "author": "Andrew Parlette from Elkridge,MD, US",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "delaware-beaches.jpg",
       "of": {
         "kind": "trip",
@@ -535,6 +1675,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "flathead-valley-glacier-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "flathead-valley-glacier"
+      },
+      "role": "gallery",
+      "caption": "Going-to-the-Sun Road Glacier National Park · Montana",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Going to the Sun Road - Glacier National Park - Sept 2016 (28882222794).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Going_to_the_Sun_Road_-_Glacier_National_Park_-_Sept_2016_(28882222794).jpg",
+        "author": "m01229 from USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2016-09-03",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -558,6 +1718,26 @@
       }
     },
     {
+      "file": "flint-hills-kansas-city-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "flint-hills-kansas-city"
+      },
+      "role": "gallery",
+      "caption": "Konza Prairie Kansas · Kansas",
+      "width": 960,
+      "height": 645,
+      "source": {
+        "title": "File:Konza Prairie, Geary County, (Ashland) Kansas 2005 (6550734169).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Konza_Prairie,_Geary_County,_(Ashland)_Kansas_2005_(6550734169).jpg",
+        "author": "inkknife_2000 (7.5 million views +)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "Taken in S",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "flint-hills-kansas-city.jpg",
       "of": {
         "kind": "trip",
@@ -575,6 +1755,46 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "french-lick-southern-indiana-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "french-lick-southern-indiana"
+      },
+      "role": "gallery",
+      "caption": "French Lick Springs Hotel Indiana · Indiana",
+      "width": 960,
+      "height": 540,
+      "source": {
+        "title": "File:French Lick Springs Hotel.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:French_Lick_Springs_Hotel.jpg",
+        "author": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 5",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "french-lick-southern-indiana-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "french-lick-southern-indiana"
+      },
+      "role": "gallery",
+      "caption": "Hoosier National Forest autumn Indiana · Indiana",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Trees along H'ville-B'ville Road.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Trees_along_H%27ville-B%27ville_Road.jpg",
+        "author": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 8",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -598,6 +1818,46 @@
       }
     },
     {
+      "file": "greenbrier-mountain-state-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "greenbrier-mountain-state"
+      },
+      "role": "gallery",
+      "caption": "New River Gorge West Virginia · West Virginia",
+      "width": 960,
+      "height": 626,
+      "source": {
+        "title": "File:Fayetteville, West Virginia. New River Gorge National Park and Preserve.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fayetteville,_West_Virginia._New_River_Gorge_National_Park_and_Preserve.jpg",
+        "author": "Janusz Sobolewski",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "greenbrier-mountain-state-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "greenbrier-mountain-state"
+      },
+      "role": "gallery",
+      "caption": "Allegheny Mountains West Virginia autumn · West Virginia",
+      "width": 960,
+      "height": 660,
+      "source": {
+        "title": "File:Fall Colors in the Appalachian Mountains (MODIS).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fall_Colors_in_the_Appalachian_Mountains_(MODIS).jpg",
+        "author": "MODIS Land Rapid Response Team, NASA GSFC",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "greenbrier-mountain-state.jpg",
       "of": {
         "kind": "trip",
@@ -615,6 +1875,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": "2006-03-17",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "hilton-head-lowcountry-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "hilton-head-lowcountry"
+      },
+      "role": "gallery",
+      "caption": "Hilton Head Island South Carolina · South Carolina",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:St. Helena's Episcopal Church, Beaufort, South Carolina - 5811260220.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:St._Helena%27s_Episcopal_Church,_Beaufort,_South_Carolina_-_5811260220.jpg",
+        "author": "Ken Lund",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "Taken on 6",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "hilton-head-lowcountry-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "hilton-head-lowcountry"
+      },
+      "role": "gallery",
+      "caption": "South Carolina landscape · South Carolina",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:South Carolina sunset on road.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:South_Carolina_sunset_on_road.jpg",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Not given ",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -638,6 +1938,26 @@
       }
     },
     {
+      "file": "hot-springs-ozarks-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "hot-springs-ozarks"
+      },
+      "role": "gallery",
+      "caption": "Lake Ouachita Arkansas · Arkansas",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Lake Ouachita State Park, Arkansas, United States 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Ouachita_State_Park,_Arkansas,_United_States_03.jpg",
+        "author": "Timothy Holdiness",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2021-05-26",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "hot-springs-ozarks.jpg",
       "of": {
         "kind": "trip",
@@ -655,6 +1975,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "iron-range-northwoods-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "iron-range-northwoods"
+      },
+      "role": "gallery",
+      "caption": "North Shore Lake Superior Minnesota · Minnesota",
+      "width": 960,
+      "height": 626,
+      "source": {
+        "title": "File:Grand Portage in Winter - Lake Superior, Minnesota North Shore (26012010807).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Grand_Portage_in_Winter_-_Lake_Superior,_Minnesota_North_Shore_(26012010807).jpg",
+        "author": "Tony Webster from Minneapolis, Minnesota, United States",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2018-03-10",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -698,6 +2038,26 @@
       }
     },
     {
+      "file": "jacksonville-ponte-vedra-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "jacksonville-ponte-vedra"
+      },
+      "role": "gallery",
+      "caption": "Jacksonville Florida coast",
+      "width": 960,
+      "height": 609,
+      "source": {
+        "title": "File:Atlantic Coast Line R.R. Building, Jacksonville, Florida.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Atlantic_Coast_Line_R.R._Building,_Jacksonville,_Florida.jpg",
+        "author": "Boston Public Library",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "jacksonville-ponte-vedra.jpg",
       "of": {
         "kind": "trip",
@@ -715,6 +2075,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "kiawah-charleston-coast-flagship-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "kiawah-charleston-coast-flagship"
+      },
+      "role": "gallery",
+      "caption": "South Carolina landscape · South Carolina",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Chandelier, Great Hall, Grove Park Inn, Grove Park-Sunset, Asheville, NC.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chandelier,_Great_Hall,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC.jpg",
+        "author": "w_lemay",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2021-11-26",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -738,6 +2118,46 @@
       }
     },
     {
+      "file": "kohler-erin-hills-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "kohler-erin-hills"
+      },
+      "role": "gallery",
+      "caption": "Kettle Moraine Wisconsin hills · Wisconsin",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Church Steeples Rising Above Kettle Moraine - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Church_Steeples_Rising_Above_Kettle_Moraine_-_panoramio.jpg",
+        "author": "Corey Coyle",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "Taken on 4",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "kohler-erin-hills-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "kohler-erin-hills"
+      },
+      "role": "gallery",
+      "caption": "Wisconsin landscape · Wisconsin",
+      "width": 960,
+      "height": 631,
+      "source": {
+        "title": "File:Wisconsin-sunset-over-the-hiking-trail.jpg - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Wisconsin-sunset-over-the-hiking-trail.jpg_-_panoramio.jpg",
+        "author": "Good Free Photos",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "kohler-erin-hills.jpg",
       "of": {
         "kind": "trip",
@@ -755,6 +2175,26 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "lake-oconee-atlanta-public-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lake-oconee-atlanta-public"
+      },
+      "role": "gallery",
+      "caption": "Georgia landscape · Georgia",
+      "width": 960,
+      "height": 717,
+      "source": {
+        "title": "File:Georgia, Abkhasia - New Gagra (Gagra) WMID5013748.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Georgia,_Abkhasia_-_New_Gagra_(Gagra)_WMID5013748.jpg",
+        "author": "vbifyzcegth",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2015-08-09",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -778,6 +2218,26 @@
       }
     },
     {
+      "file": "lake-tahoe-south-shore-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lake-tahoe-south-shore"
+      },
+      "role": "gallery",
+      "caption": "Nevada landscape · Nevada",
+      "width": 960,
+      "height": 641,
+      "source": {
+        "title": "File:Desert Sunset (21349949193).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Desert_Sunset_(21349949193).jpg",
+        "author": "BLM Nevada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2015-08-28",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "lake-tahoe-south-shore.jpg",
       "of": {
         "kind": "trip",
@@ -795,6 +2255,26 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
         "taken": "2015-07-04",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "lancaster-eastern-pa-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "lancaster-eastern-pa"
+      },
+      "role": "gallery",
+      "caption": "Susquehanna River Valley Pennsylvania · Pennsylvania",
+      "width": 960,
+      "height": 556,
+      "source": {
+        "title": "File:West Branch Susquehanna River (2) (7993679263).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:West_Branch_Susquehanna_River_(2)_(7993679263).jpg",
+        "author": "Nicholas A. Tonelli from Northeast Pennsylvania, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2012-09-15",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -818,6 +2298,46 @@
       }
     },
     {
+      "file": "las-vegas-desert-drama-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "las-vegas-desert-drama"
+      },
+      "role": "gallery",
+      "caption": "Red Rock Canyon Nevada · Nevada",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Visit to Red Rock Canyon in Nevada on April 7, 2026 - 19.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Visit_to_Red_Rock_Canyon_in_Nevada_on_April_7,_2026_-_19.jpg",
+        "author": "U.S. Department of the Interior",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2026-04-07",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "las-vegas-desert-drama-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "las-vegas-desert-drama"
+      },
+      "role": "gallery",
+      "caption": "Nevada landscape · Nevada",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Sunset at Grandview Campground (55467128475).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Grandview_Campground_(55467128475).jpg",
+        "author": "bgwashburn",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "las-vegas-desert-drama.jpg",
       "of": {
         "kind": "trip",
@@ -835,6 +2355,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": "2008-06-12",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "laurel-highlands-western-pa-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "laurel-highlands-western-pa"
+      },
+      "role": "gallery",
+      "caption": "Ohiopyle Falls Laurel Highlands Pennsylvania · Pennsylvania",
+      "width": 960,
+      "height": 751,
+      "source": {
+        "title": "File:Frozen Waterfall Ohiopyle State Park.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Frozen_Waterfall_Ohiopyle_State_Park.jpg",
+        "author": "Pennsylvania's Laurel Highlands",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2009-01-27",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "laurel-highlands-western-pa-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "laurel-highlands-western-pa"
+      },
+      "role": "gallery",
+      "caption": "Laurel Highlands autumn Pennsylvania · Pennsylvania",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Old Route 22 and Allegheny Portage Railroad - panoramio (6).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Old_Route_22_and_Allegheny_Portage_Railroad_-_panoramio_(6).jpg",
+        "author": "Ron Shawley",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -858,6 +2418,26 @@
       }
     },
     {
+      "file": "long-island-public-legends-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "long-island-public-legends"
+      },
+      "role": "gallery",
+      "caption": "Montauk Point Lighthouse",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Montauk Point Lighthouse.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Montauk_Point_Lighthouse.jpg",
+        "author": "Wolfgang Wander",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "long-island-public-legends.jpg",
       "of": {
         "kind": "trip",
@@ -875,6 +2455,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "maine-mountains-lakes-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "maine-mountains-lakes"
+      },
+      "role": "gallery",
+      "caption": "Maine lake mountains",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Tumbledown Mountain Maine Summit.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Tumbledown_Mountain_Maine_Summit.jpg",
+        "author": "Tim Pierce",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -898,6 +2498,26 @@
       }
     },
     {
+      "file": "maui-kapalua-wailea-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "maui-kapalua-wailea"
+      },
+      "role": "gallery",
+      "caption": "Hawaii landscape · Hawaii",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Awaiting the Sunset. (35082594534).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Awaiting_the_Sunset._(35082594534).jpg",
+        "author": "Jason Jacobs from Honolulu, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2017-07-09",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "maui-kapalua-wailea.jpg",
       "of": {
         "kind": "trip",
@@ -915,6 +2535,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": "2013-04-17",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "mb-riding-mountain-winnipeg-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "mb-riding-mountain-winnipeg"
+      },
+      "role": "gallery",
+      "caption": "Manitoba landscape · Manitoba",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Tundra landscape on Cape Merry.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Tundra_landscape_on_Cape_Merry.JPG",
+        "author": "Ian Stewart",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2012-11-14",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -938,6 +2578,26 @@
       }
     },
     {
+      "file": "mississippi-gulf-coast-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "mississippi-gulf-coast"
+      },
+      "role": "gallery",
+      "caption": "Mississippi landscape · Mississippi",
+      "width": 960,
+      "height": 569,
+      "source": {
+        "title": "File:Cannon at Sunset .jpg (6998122a-5641-440c-a43f-3bdc523a1f30).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cannon_at_Sunset_.jpg_(6998122a-5641-440c-a43f-3bdc523a1f30).jpg",
+        "author": "NPS",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 3",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "mississippi-gulf-coast.jpg",
       "of": {
         "kind": "trip",
@@ -955,6 +2615,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "myrtle-beach-pawleys-island-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "myrtle-beach-pawleys-island-classics"
+      },
+      "role": "gallery",
+      "caption": "Huntington Beach State Park South Carolina · South Carolina",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Driftwood at the Huntington Beach State Park beach 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Driftwood_at_the_Huntington_Beach_State_Park_beach_1.jpg",
+        "author": "DogsRNice",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2021-11-27",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -978,6 +2658,26 @@
       }
     },
     {
+      "file": "nb-st-andrews-fundy-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nb-st-andrews-fundy"
+      },
+      "role": "gallery",
+      "caption": "New Brunswick coast",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Heron Island in New Brunswick (Canada).JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Heron_Island_in_New_Brunswick_(Canada).JPG",
+        "author": "Gordalmighty",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "nb-st-andrews-fundy.jpg",
       "of": {
         "kind": "trip",
@@ -995,6 +2695,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": "2012-10-07",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "nebraska-sandhills-public-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nebraska-sandhills-public"
+      },
+      "role": "gallery",
+      "caption": "Niobrara River Nebraska · Nebraska",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Niobrara River as it flows under the former Burlington Northern Trestle just east of Valentine Nebraska.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Niobrara_River_as_it_flows_under_the_former_Burlington_Northern_Trestle_just_east_of_Valentine_Nebraska.JPG",
+        "author": "Gayinspandex",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2014-09-02",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1018,6 +2738,46 @@
       }
     },
     {
+      "file": "new-orleans-bayou-oaks-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "new-orleans-bayou-oaks"
+      },
+      "role": "gallery",
+      "caption": "French Quarter New Orleans architecture · Louisiana",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Orleans Street French Quarter New Orleans Jan 2019 09.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Orleans_Street_French_Quarter_New_Orleans_Jan_2019_09.jpg",
+        "author": "Infrogmation of New Orleans",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2019-01-28",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "new-orleans-bayou-oaks-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "new-orleans-bayou-oaks"
+      },
+      "role": "gallery",
+      "caption": "Louisiana landscape · Louisiana",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Louisiana Coastline (220023673).jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:Louisiana_Coastline_(220023673).jpeg",
+        "author": "Benjamin Eunice",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "27 May 201",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "new-orleans-bayou-oaks.jpg",
       "of": {
         "kind": "trip",
@@ -1035,6 +2795,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": "2010-06-18",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "newport-narragansett-bay-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "newport-narragansett-bay"
+      },
+      "role": "gallery",
+      "caption": "RI landscape",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Landscape of Songjeong-ri, Jinrye-myeon, Gimhae.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Songjeong-ri,_Jinrye-myeon,_Gimhae.JPG",
+        "author": "HappyMidnight",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1058,6 +2838,46 @@
       }
     },
     {
+      "file": "nl-humber-valley-newfoundland-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nl-humber-valley-newfoundland"
+      },
+      "role": "gallery",
+      "caption": "Western Brook Pond Gros Morne Newfoundland · Newfoundland and Labrador",
+      "width": 960,
+      "height": 540,
+      "source": {
+        "title": "File:Western Brook Pond - Gros Morne National Park, Newfoundland 2019-08-20 (01).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Western_Brook_Pond_-_Gros_Morne_National_Park,_Newfoundland_2019-08-20_(01).jpg",
+        "author": "Ryan Hodnett",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2019-08-20",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "nl-humber-valley-newfoundland-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "nl-humber-valley-newfoundland"
+      },
+      "role": "gallery",
+      "caption": "Bay of Islands Corner Brook Newfoundland · Newfoundland and Labrador",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Humber River Cornerbrook Newfoundland (41321408602).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Humber_River_Cornerbrook_Newfoundland_(41321408602).jpg",
+        "author": "Michel Rathwell from Cornwall, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2006-07-02",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "nl-humber-valley-newfoundland.jpg",
       "of": {
         "kind": "trip",
@@ -1078,6 +2898,46 @@
       }
     },
     {
+      "file": "northern-michigan-dunes-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "northern-michigan-dunes"
+      },
+      "role": "gallery",
+      "caption": "Traverse City Grand Traverse Bay Michigan · Michigan",
+      "width": 960,
+      "height": 636,
+      "source": {
+        "title": "File:West Arm Grand Traverse Bay (24351405273).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:West_Arm_Grand_Traverse_Bay_(24351405273).jpg",
+        "author": "U.S. Fish and Wildlife Service - Midwest Region",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 4",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "northern-michigan-dunes-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "northern-michigan-dunes"
+      },
+      "role": "gallery",
+      "caption": "Michigan landscape · Michigan",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:2012 Photo Contest - Landscape Category (7944758866).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2012_Photo_Contest_-_Landscape_Category_(7944758866).jpg",
+        "author": "Seney Natural History Association",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2012-07-01",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "northern-michigan-dunes.jpg",
       "of": {
         "kind": "trip",
@@ -1095,6 +2955,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": "2005-10-15",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "northwest-illinois-mississippi-river-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "northwest-illinois-mississippi-river"
+      },
+      "role": "gallery",
+      "caption": "Illinois landscape · Illinois",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Illinois - Flickr - SG Hayes Imagery (1).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Illinois_-_Flickr_-_SG_Hayes_Imagery_(1).jpg",
+        "author": "SG Hayes Imagery",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1138,6 +3018,26 @@
       }
     },
     {
+      "file": "ns-halifax-northumberland-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ns-halifax-northumberland"
+      },
+      "role": "gallery",
+      "caption": "Nova Scotia landscape · Nova Scotia",
+      "width": 960,
+      "height": 643,
+      "source": {
+        "title": "File:From Peggy's Cove (42026509601).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:From_Peggy%27s_Cove_(42026509601).jpg",
+        "author": "Paul from Hacketts Cove, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2010-11-30",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "ns-halifax-northumberland.jpg",
       "of": {
         "kind": "trip",
@@ -1155,6 +3055,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ocean-city-chesapeake-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ocean-city-chesapeake"
+      },
+      "role": "gallery",
+      "caption": "Assateague Island Maryland",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Assateague rabbit MD1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Assateague_rabbit_MD1.jpg",
+        "author": "Acroterion",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1178,6 +3098,26 @@
       }
     },
     {
+      "file": "on-caledon-niagara-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-caledon-niagara"
+      },
+      "role": "gallery",
+      "caption": "Ontario landscape · Ontario",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Sunset over Detroit from Windsor, Ontario, 2025-06-23.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_over_Detroit_from_Windsor,_Ontario,_2025-06-23.jpg",
+        "author": "Crisco 1492",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2025-06-23",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "on-caledon-niagara.jpg",
       "of": {
         "kind": "trip",
@@ -1195,6 +3135,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": "2010-10-10",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "on-georgian-bay-cobble-beach-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-georgian-bay-cobble-beach"
+      },
+      "role": "gallery",
+      "caption": "Tobermory Georgian Bay Ontario · Ontario",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Flowerpot Island, Ontario - Laslovarga (23).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flowerpot_Island,_Ontario_-_Laslovarga_(23).jpg",
+        "author": "Laslovarga",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2017-07-29",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "on-georgian-bay-cobble-beach-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-georgian-bay-cobble-beach"
+      },
+      "role": "gallery",
+      "caption": "Ontario landscape · Ontario",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Finch Corridor Recreational Trail - Powerline Towers Sunset.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Finch_Corridor_Recreational_Trail_-_Powerline_Towers_Sunset.jpg",
+        "author": "Christine Hogenkamp",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1218,6 +3198,26 @@
       }
     },
     {
+      "file": "on-muskoka-canadian-shield-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "on-muskoka-canadian-shield"
+      },
+      "role": "gallery",
+      "caption": "Algonquin Park autumn lake Ontario · Ontario",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Fall Colors at Algonquin Provincial Park, Canada - Autumn on Lake of Two Rivers (29648245373).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fall_Colors_at_Algonquin_Provincial_Park,_Canada_-_Autumn_on_Lake_of_Two_Rivers_(29648245373).jpg",
+        "author": "Tony Webster from Minneapolis, Minnesota, United States",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2016-10-11",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "on-muskoka-canadian-shield.jpg",
       "of": {
         "kind": "trip",
@@ -1238,6 +3238,46 @@
       }
     },
     {
+      "file": "orlando-winter-park-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "orlando-winter-park-classics"
+      },
+      "role": "gallery",
+      "caption": "Park Avenue Winter Park Florida · Florida",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Winter Park Interlachen Avenue HD 231 bldg01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Winter_Park_Interlachen_Avenue_HD_231_bldg01.jpg",
+        "author": "Ebyabe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "orlando-winter-park-classics-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "orlando-winter-park-classics"
+      },
+      "role": "gallery",
+      "caption": "Chain of Lakes Winter Park Florida · Florida",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:NB US 17-EB FL 540; Chain of Lakes Park, Winter Haven.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:NB_US_17-EB_FL_540;_Chain_of_Lakes_Park,_Winter_Haven.jpg",
+        "author": "DanTD",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2021-08-24",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "orlando-winter-park-classics.jpg",
       "of": {
         "kind": "trip",
@@ -1255,6 +3295,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "ozarks-big-cedar-lodge-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "ozarks-big-cedar-lodge"
+      },
+      "role": "gallery",
+      "caption": "Missouri landscape · Missouri",
+      "width": 960,
+      "height": 609,
+      "source": {
+        "title": "File:Little Missouri in Theodore Roosevelt NP ND1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Little_Missouri_in_Theodore_Roosevelt_NP_ND1.jpg",
+        "author": "Acroterion",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-09-25",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1298,6 +3358,46 @@
       }
     },
     {
+      "file": "petoskey-bay-harbor-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "petoskey-bay-harbor"
+      },
+      "role": "gallery",
+      "caption": "Tunnel of Trees Harbor Springs Michigan · Michigan",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Road curve in the autumn (Unsplash).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Road_curve_in_the_autumn_(Unsplash).jpg",
+        "author": "Aaron Burden aaronburden",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "taken": "17 October",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "petoskey-bay-harbor-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "petoskey-bay-harbor"
+      },
+      "role": "gallery",
+      "caption": "Michigan landscape · Michigan",
+      "width": 960,
+      "height": 643,
+      "source": {
+        "title": "File:2012 Photo Contest - Landscape Category (7944748612).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2012_Photo_Contest_-_Landscape_Category_(7944748612).jpg",
+        "author": "Seney Natural History Association",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2012-08-08",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "petoskey-bay-harbor.jpg",
       "of": {
         "kind": "trip",
@@ -1315,6 +3415,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "phoenix-value-tour-stops-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "phoenix-value-tour-stops"
+      },
+      "role": "gallery",
+      "caption": "Phoenix Arizona · Arizona",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:U.S. 93 Junction with I-40, 19 Miles East of Kingman, Arizona (3437339010).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:U.S._93_Junction_with_I-40,_19_Miles_East_of_Kingman,_Arizona_(3437339010).jpg",
+        "author": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2009-04-10",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "phoenix-value-tour-stops-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "phoenix-value-tour-stops"
+      },
+      "role": "gallery",
+      "caption": "Arizona landscape · Arizona",
+      "width": 960,
+      "height": 688,
+      "source": {
+        "title": "File:Grand Canyon (Arizona, USA), South Rim nahe Tusayan -- 2012 -- 6042.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_(Arizona,_USA),_South_Rim_nahe_Tusayan_--_2012_--_6042.jpg",
+        "author": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1338,6 +3478,26 @@
       }
     },
     {
+      "file": "pinehurst-sandhills-flagship-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "pinehurst-sandhills-flagship"
+      },
+      "role": "gallery",
+      "caption": "Pinehurst Village North Carolina · North Carolina",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Sandhills Horticultural Gardens entrance.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sandhills_Horticultural_Gardens_entrance.jpg",
+        "author": "Donald Lee Pardue",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2014-04-11",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "pinehurst-sandhills-flagship.jpg",
       "of": {
         "kind": "trip",
@@ -1355,6 +3515,46 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "plymouth-cape-cod-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "plymouth-cape-cod"
+      },
+      "role": "gallery",
+      "caption": "Chatham Lighthouse Cape Cod · Massachusetts",
+      "width": 960,
+      "height": 622,
+      "source": {
+        "title": "File:Nauset Light, Cape Cod, Mass (76244).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Nauset_Light,_Cape_Cod,_Mass_(76244).jpg",
+        "author": "(Photo by Hicks) Pub. by H. L. Moore Co., West Yarmouth, Mass. Tichnor Bros. Inc., Boston, Mass.",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "between ci",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "plymouth-cape-cod-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "plymouth-cape-cod"
+      },
+      "role": "gallery",
+      "caption": "Nauset Beach Cape Cod Massachusetts · Massachusetts",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Red knot cannon-netting on Cape Cod (9955104736).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_knot_cannon-netting_on_Cape_Cod_(9955104736).jpg",
+        "author": "U. S. Fish and Wildlife Service - Northeast Region",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2013-09-17",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1378,6 +3578,26 @@
       }
     },
     {
+      "file": "portland-public-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "portland-public-classics"
+      },
+      "role": "gallery",
+      "caption": "Oregon landscape · Oregon",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Sunset at Pacific Coast in Oregon 1.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Pacific_Coast_in_Oregon_1.jpg",
+        "author": "Jeffhollett",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-12-30",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "portland-public-classics.jpg",
       "of": {
         "kind": "trip",
@@ -1395,6 +3615,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": "2016-01-10",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "puget-sound-chambers-bay-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "puget-sound-chambers-bay"
+      },
+      "role": "gallery",
+      "caption": "Puget Sound Mount Rainier Tacoma · Washington",
+      "width": 960,
+      "height": 647,
+      "source": {
+        "title": "File:View of new Tacoma and Mount Rainier, Puget Sound, Washington Territory. LOC 75696667.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:View_of_new_Tacoma_and_Mount_Rainier,_Puget_Sound,_Washington_Territory._LOC_75696667.jpg",
+        "author": "Glover, E. S. (Eli Sheldon); A.L. Bancroft & Company; Glover, E. S.",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1878",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "puget-sound-chambers-bay-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "puget-sound-chambers-bay"
+      },
+      "role": "gallery",
+      "caption": "Tacoma Narrows Puget Sound Washington · Washington",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Fox Island and Tacoma Narrows 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fox_Island_and_Tacoma_Narrows_01.jpg",
+        "author": "Joe Mabel",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2010-03-24",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1418,6 +3678,26 @@
       }
     },
     {
+      "file": "qc-charlevoix-quebec-city-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "qc-charlevoix-quebec-city"
+      },
+      "role": "gallery",
+      "caption": "Quebec landscape · Quebec",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:2016-12 Monts Valin winter - sunset 11.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2016-12_Monts_Valin_winter_-_sunset_11.jpg",
+        "author": "0x010C",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2016-12-28",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "qc-charlevoix-quebec-city.jpg",
       "of": {
         "kind": "trip",
@@ -1435,6 +3715,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": "2006-06-04",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "qc-mont-tremblant-laurentians-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "qc-mont-tremblant-laurentians"
+      },
+      "role": "gallery",
+      "caption": "Lac Tremblant village Quebec · Quebec",
+      "width": 960,
+      "height": 717,
+      "source": {
+        "title": "File:Mont-Tremblant Village.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Mont-Tremblant_Village.JPG",
+        "author": "P199",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2010-02",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1458,6 +3758,26 @@
       }
     },
     {
+      "file": "rocky-mountain-altitude-vail-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "rocky-mountain-altitude-vail"
+      },
+      "role": "gallery",
+      "caption": "Wolcott Colorado · Colorado",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Antler Cafe & Bar (30672955942).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Antler_Cafe_%26_Bar_(30672955942).jpg",
+        "author": "Jeffrey Beall from Colorado, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "2016-09-03",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "rocky-mountain-altitude-vail.jpg",
       "of": {
         "kind": "trip",
@@ -1475,6 +3795,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
         "taken": "2009-05-11",
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "rtj-birmingham-prattville-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "rtj-birmingham-prattville"
+      },
+      "role": "gallery",
+      "caption": "Oak Mountain Alabama lake",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Oak Mountain Lake.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Oak_Mountain_Lake.jpg",
+        "author": "Tyler Lahti",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1498,6 +3838,46 @@
       }
     },
     {
+      "file": "san-antonio-hill-country-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "san-antonio-hill-country"
+      },
+      "role": "gallery",
+      "caption": "San Antonio River Walk Texas · Texas",
+      "width": 960,
+      "height": 681,
+      "source": {
+        "title": "File:River Walk Reflections.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:River_Walk_Reflections.jpg",
+        "author": "Corey Leopold",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2021-11-04",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "san-antonio-hill-country-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "san-antonio-hill-country"
+      },
+      "role": "gallery",
+      "caption": "Texas landscape · Texas",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Trinity Sunset - Flickr - Corey Leopold.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Trinity_Sunset_-_Flickr_-_Corey_Leopold.jpg",
+        "author": "Corey Leopold",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "san-antonio-hill-country.jpg",
       "of": {
         "kind": "trip",
@@ -1515,6 +3895,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sand-valley-central-wisconsin-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sand-valley-central-wisconsin"
+      },
+      "role": "gallery",
+      "caption": "Wisconsin landscape · Wisconsin",
+      "width": 960,
+      "height": 651,
+      "source": {
+        "title": "File:Gfp-sunset-ice-lake-landscape-scenic-dusk-skies.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gfp-sunset-ice-lake-landscape-scenic-dusk-skies.jpg",
+        "author": "Yinan Chen",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2013-12-14",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1538,6 +3938,26 @@
       }
     },
     {
+      "file": "santa-fe-albuquerque-high-desert-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "santa-fe-albuquerque-high-desert"
+      },
+      "role": "gallery",
+      "caption": "Santa Fe adobe plaza New Mexico · New Mexico",
+      "width": 960,
+      "height": 543,
+      "source": {
+        "title": "File:Santa Fe 2 (15528352405).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Santa_Fe_2_(15528352405).jpg",
+        "author": "Tony Hisgett from Birmingham, UK",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "21 Septemb",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "santa-fe-albuquerque-high-desert.jpg",
       "of": {
         "kind": "trip",
@@ -1555,6 +3975,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "scottsdale-desert-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "scottsdale-desert-classics"
+      },
+      "role": "gallery",
+      "caption": "Arizona landscape · Arizona",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Grand Canyon (Arizona, USA), South Rim nahe Tusayan -- 2012 -- 6041.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_(Arizona,_USA),_South_Rim_nahe_Tusayan_--_2012_--_6041.jpg",
+        "author": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1578,6 +4018,46 @@
       }
     },
     {
+      "file": "sea-island-golden-isles-flagship-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sea-island-golden-isles-flagship"
+      },
+      "role": "gallery",
+      "caption": "St. Simons Lighthouse Georgia · Georgia",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:GA St Simons Lighthouse and Keepers Bldg02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:GA_St_Simons_Lighthouse_and_Keepers_Bldg02.jpg",
+        "author": "Ebyabe",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2011-08-19",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "sea-island-golden-isles-flagship-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sea-island-golden-isles-flagship"
+      },
+      "role": "gallery",
+      "caption": "Georgia landscape · Georgia",
+      "width": 960,
+      "height": 718,
+      "source": {
+        "title": "File:Unnamed Canal in Orkhevi at Sunset.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Unnamed_Canal_in_Orkhevi_at_Sunset.jpg",
+        "author": "David Osipov 0000 0005 1802 960X 0009-0005-2713-9242 📱 This photograph was taken with a Xiaomi Redmi Note 9 Pro .",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "sea-island-golden-isles-flagship.jpg",
       "of": {
         "kind": "trip",
@@ -1595,6 +4075,46 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "sedona-red-rocks-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sedona-red-rocks"
+      },
+      "role": "gallery",
+      "caption": "Bell Rock Sedona Arizona · Arizona",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Sedona, Bell Rock, Arizona, USA 2024-5 9.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sedona,_Bell_Rock,_Arizona,_USA_2024-5_9.jpg",
+        "author": "dconvertini",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "sedona-red-rocks-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sedona-red-rocks"
+      },
+      "role": "gallery",
+      "caption": "Oak Creek Canyon Sedona Arizona · Arizona",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Snow At Oak Creek Canyon Sedona Arizona.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Snow_At_Oak_Creek_Canyon_Sedona_Arizona.jpg",
+        "author": "Janet Ward, NOAA.",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "2010-11-15",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1618,6 +4138,26 @@
       }
     },
     {
+      "file": "sk-saskatoon-prairie-boreal-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "sk-saskatoon-prairie-boreal"
+      },
+      "role": "gallery",
+      "caption": "Meewasin Valley Saskatoon Saskatchewan · Saskatchewan",
+      "width": 960,
+      "height": 643,
+      "source": {
+        "title": "File:Peturrsons-Ravine.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Peturrsons-Ravine.JPG",
+        "author": "SriMesh",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "sk-saskatoon-prairie-boreal.jpg",
       "of": {
         "kind": "trip",
@@ -1635,6 +4175,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "southeastern-connecticut-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "southeastern-connecticut"
+      },
+      "role": "gallery",
+      "caption": "Mystic Seaport Connecticut · Connecticut",
+      "width": 960,
+      "height": 638,
+      "source": {
+        "title": "File:Mystic, Connecticut 9.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mystic,_Connecticut_9.jpg",
+        "author": "boboroshi's buddy icon boboroshi",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2007-06-22",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1658,6 +4218,46 @@
       }
     },
     {
+      "file": "southern-pines-ross-classics-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "southern-pines-ross-classics"
+      },
+      "role": "gallery",
+      "caption": "Weymouth Woods Sandhills North Carolina · North Carolina",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Plants red pitcher plant ncwetlands KG.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Plants_red_pitcher_plant_ncwetlands_KG.jpg",
+        "author": "ncwetlands.org",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2017-05-17",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "southern-pines-ross-classics-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "southern-pines-ross-classics"
+      },
+      "role": "gallery",
+      "caption": "North Carolina landscape · North Carolina",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Sunset of Pea island national wildlife refuge.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunset_of_Pea_island_national_wildlife_refuge.jpg",
+        "author": "Hillebrand Steve, U.S. Fish and Wildlife Service",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Not given ",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "southern-pines-ross-classics.jpg",
       "of": {
         "kind": "trip",
@@ -1678,6 +4278,46 @@
       }
     },
     {
+      "file": "st-george-red-rock-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "st-george-red-rock"
+      },
+      "role": "gallery",
+      "caption": "Snow Canyon State Park Utah red rocks · Utah",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Southern Utah (MODIS 2019-05-24).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Southern_Utah_(MODIS_2019-05-24).jpg",
+        "author": "MODIS Land Rapid Response Team, NASA GSFC",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 3",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "st-george-red-rock-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "st-george-red-rock"
+      },
+      "role": "gallery",
+      "caption": "Hurricane Utah · Utah",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Gunsmoke (40890638733).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gunsmoke_(40890638733).jpg",
+        "author": "John Fowler from Placitas, NM, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "Taken on 5",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "st-george-red-rock.jpg",
       "of": {
         "kind": "trip",
@@ -1695,6 +4335,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "streamsong-central-florida-flagship-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "streamsong-central-florida-flagship"
+      },
+      "role": "gallery",
+      "caption": "Bok Tower Gardens Florida",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:The Singing Tower at Bok Tower Garden in Lake Wales, FL.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Singing_Tower_at_Bok_Tower_Garden_in_Lake_Wales,_FL.jpg",
+        "author": "Donovan Evans aka Foto Dono",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": null,
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "streamsong-central-florida-flagship-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "streamsong-central-florida-flagship"
+      },
+      "role": "gallery",
+      "caption": "Central Florida lake sunset",
+      "width": 960,
+      "height": 671,
+      "source": {
+        "title": "File:Crofutt's new overland tourist and Pacific coast guide - containing a condensed and authentic description of over one thousand two hundred cities, towns, villages, stations, government fort and camps, (14571740220).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Crofutt%27s_new_overland_tourist_and_Pacific_coast_guide_-_containing_a_condensed_and_authentic_description_of_over_one_thousand_two_hundred_cities,_towns,_villages,_stations,_government_fort_and_camps,_(14571740220).jpg",
+        "author": "Crofutt, George A",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": null,
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1738,6 +4418,46 @@
       }
     },
     {
+      "file": "upstate-central-ny-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "upstate-central-ny"
+      },
+      "role": "gallery",
+      "caption": "Watkins Glen State Park New York · New York",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Watkins Glen State Park, Watkins Glen NY 2415.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Watkins_Glen_State_Park,_Watkins_Glen_NY_2415.jpg",
+        "author": "bobistraveling",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "taken": "2009-09-19",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "upstate-central-ny-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "upstate-central-ny"
+      },
+      "role": "gallery",
+      "caption": "Verona New York · New York",
+      "width": 960,
+      "height": 678,
+      "source": {
+        "title": "File:Francesco Galli Bibiena - Teatro Filarmonico, Accademia Filarmonica, Verona, Italy- Section and Ceiling - Google Art Project.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Francesco_Galli_Bibiena_-_Teatro_Filarmonico,_Accademia_Filarmonica,_Verona,_Italy-_Section_and_Ceiling_-_Google_Art_Project.jpg",
+        "author": "Francesco Galli Bibiena (1659 - 1739) Details on Google Art Project",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "1715–20",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "upstate-central-ny.jpg",
       "of": {
         "kind": "trip",
@@ -1755,6 +4475,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "vermont-green-mountains-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "vermont-green-mountains"
+      },
+      "role": "gallery",
+      "caption": "Vermont landscape · Vermont",
+      "width": 960,
+      "height": 773,
+      "source": {
+        "title": "File:James Hope - e2a42a48f9.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:James_Hope_-_e2a42a48f9.jpg",
+        "author": "James Hope",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "created be",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1778,6 +4518,26 @@
       }
     },
     {
+      "file": "wasatch-park-city-mountain-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "wasatch-park-city-mountain"
+      },
+      "role": "gallery",
+      "caption": "Utah landscape · Utah",
+      "width": 960,
+      "height": 532,
+      "source": {
+        "title": "File:Balanced Rock sunset.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Balanced_Rock_sunset.jpg",
+        "author": "Thomas Wolf , www.foto-tw.de",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "Taken on 8",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "wasatch-park-city-mountain.jpg",
       "of": {
         "kind": "trip",
@@ -1795,6 +4555,46 @@
         "licenseUrl": null,
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "white-mountains-lakes-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "white-mountains-lakes"
+      },
+      "role": "gallery",
+      "caption": "Lake Winnipesaukee New Hampshire · New Hampshire",
+      "width": 960,
+      "height": 701,
+      "source": {
+        "title": "File:Lake Winnipesaukee New Hampshire Belknap County.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Lake_Winnipesaukee_New_Hampshire_Belknap_County.jpg",
+        "author": "EgorovaSvetlana",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2008-12-25",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "white-mountains-lakes-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "white-mountains-lakes"
+      },
+      "role": "gallery",
+      "caption": "New Hampshire landscape · New Hampshire",
+      "width": 960,
+      "height": 639,
+      "source": {
+        "title": "File:Sunrise to Sunset at New Boston SFS (7563101).jpeg",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunrise_to_Sunset_at_New_Boston_SFS_(7563101).jpeg",
+        "author": "U.S. Space Force photo by Paul Honnick",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "taken": "Taken on 1",
+        "fetched": "2026-12-22"
       }
     },
     {
@@ -1818,6 +4618,26 @@
       }
     },
     {
+      "file": "williamsburg-tidewater-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "williamsburg-tidewater"
+      },
+      "role": "gallery",
+      "caption": "Virginia landscape · Virginia",
+      "width": 960,
+      "height": 640,
+      "source": {
+        "title": "File:Autumn-red-sky-mountain-sunset - West Virginia - ForestWander.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Autumn-red-sky-mountain-sunset_-_West_Virginia_-_ForestWander.jpg",
+        "author": "ForestWander",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "taken": "2009-10-10",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
       "file": "williamsburg-tidewater.jpg",
       "of": {
         "kind": "trip",
@@ -1835,6 +4655,46 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "taken": null,
         "fetched": "2026-12-21"
+      }
+    },
+    {
+      "file": "wisconsin-classics-value-gallery-1.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "wisconsin-classics-value"
+      },
+      "role": "gallery",
+      "caption": "Wisconsin State Capitol Lake Mendota · Wisconsin",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:State Capitol seen across Lake Mendota - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:State_Capitol_seen_across_Lake_Mendota_-_panoramio.jpg",
+        "author": "Corey Coyle",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "taken": "Taken on 2",
+        "fetched": "2026-12-22"
+      }
+    },
+    {
+      "file": "wisconsin-classics-value-gallery-2.jpg",
+      "of": {
+        "kind": "trip",
+        "slug": "wisconsin-classics-value"
+      },
+      "role": "gallery",
+      "caption": "Green Lake Wisconsin shoreline · Wisconsin",
+      "width": 960,
+      "height": 720,
+      "source": {
+        "title": "File:Green Lake Shoreline.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Green_Lake_Shoreline.jpg",
+        "author": "Wideshpan6",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "taken": "2018-04-29",
+        "fetched": "2026-12-22"
       }
     },
     {
