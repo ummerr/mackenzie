@@ -529,7 +529,28 @@ if (usFile) {
     for (const t of usTrips) if ((heroes[t.slug] ?? 0) !== 1) err(`us-trips.trips[${t.slug}] has ${heroes[t.slug] ?? 0} hero photos, not 1`);
   } else if (usTrips.length) warn("us-trips has trips but no us-trips-photos.json — run `pnpm data:photos:us`");
 
-  console.log(`  us-trips ${usTrips.length} trips (+${caFile?._trips?.trips?.length ?? 0} CA = ${usTrips.length + (caFile?._trips?.trips?.length ?? 0)}) · ${coveredStates.size}/60 states & provinces · ${usCourses.length} courses · linked ${usLinked} · photos ${usPhotoCount}`);
+  const tripScorecards = readJson("trip-scorecards.json", null);
+  let scorecardCount = 0;
+  if (tripScorecards && tripScorecards.scorecards) {
+    for (const [slug, sc] of Object.entries(tripScorecards.scorecards)) {
+      const tag = `trip-scorecards[${slug}]`;
+      const holes = sc?.holes;
+      if (holes !== 9 && holes !== 18) { err(`${tag} invalid holes=${holes}`); continue; }
+      if (!Array.isArray(sc.par) || sc.par.length !== holes) { err(`${tag} par length mismatch`); continue; }
+      const parSum = sc.par.reduce((a, b) => a + b, 0);
+      if (sc.parTotal !== parSum) err(`${tag} parTotal ${sc.parTotal} !== sum ${parSum}`);
+      if (!Array.isArray(sc.tees) || sc.tees.length === 0) { err(`${tag} has no tees`); continue; }
+      for (const tee of sc.tees) {
+        if (!Array.isArray(tee.yards) || tee.yards.length !== holes) { err(`${tag} tee "${tee.name}" yards length mismatch`); continue; }
+        const ySum = tee.yards.reduce((a, b) => a + b, 0);
+        if (tee.total !== ySum) err(`${tag} tee "${tee.name}" total ${tee.total} !== sum ${ySum}`);
+      }
+      if (!CA_URL.test(sc.sourceUrl ?? "")) err(`${tag} missing sourceUrl`);
+      scorecardCount++;
+    }
+  }
+
+  console.log(`  us-trips ${usTrips.length} trips (+${caFile?._trips?.trips?.length ?? 0} CA = ${usTrips.length + (caFile?._trips?.trips?.length ?? 0)}) · ${coveredStates.size}/60 states & provinces · ${usCourses.length} courses · linked ${usLinked} · photos ${usPhotoCount} · scorecards ${scorecardCount}`);
 }
 
 const builtPath = resolve(PUB, "courses.json");

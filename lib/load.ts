@@ -25,6 +25,10 @@ import {
   type SourceRounds,
 } from "@/lib/round-history";
 import {
+  parseTripScorecards,
+  type TripScorecardsFile,
+} from "@/lib/trip-scorecards";
+import {
   parseUsTrips,
   parseUsTripsGeo,
   parseUsTripsPhotos,
@@ -185,6 +189,14 @@ export function loadUsTripsGeo(): UsTripsGeo | null {
 export function loadUsTripsPhotos(): UsTripsPhotos | null {
   try {
     return parseUsTripsPhotos(loadJson<unknown>("us-trips-photos.json"));
+  } catch {
+    return null;
+  }
+}
+
+export function loadTripScorecards(): TripScorecardsFile | null {
+  try {
+    return parseTripScorecards(loadJson<unknown>("trip-scorecards.json"));
   } catch {
     return null;
   }

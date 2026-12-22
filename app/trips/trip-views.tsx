@@ -5,6 +5,7 @@ import {
   tripCourseSpread,
   type TripScoreBreakdown,
 } from "@/lib/trip-ranking";
+import type { CourseScorecard } from "@/lib/trip-scorecards";
 import {
   US_REGION_LABEL,
   type UnifiedCourseRow,
@@ -13,6 +14,7 @@ import {
 } from "@/lib/us-trips";
 import { ShareTrip } from "../california/share";
 import { WeekendBudgetEstimator } from "./budget-estimator";
+import { CourseScorecardPanel } from "./course-scorecard";
 import { TripTravelBadge } from "./travel-badge";
 import { UnifiedFromAbove, UnifiedTripMap } from "./trip-map";
 
@@ -163,12 +165,14 @@ export function UsTripFull({
   t,
   score = null,
   totalTrips = 101,
+  scorecards = {},
   moreInState,
   nearbyTrips,
 }: {
   t: UnifiedTripView;
   score?: TripScoreBreakdown | null;
   totalTrips?: number;
+  scorecards?: Record<string, CourseScorecard>;
   moreInState: UnifiedTripView[];
   nearbyTrips: UnifiedTripView[];
 }) {
@@ -211,10 +215,12 @@ export function UsTripFull({
     c,
     ph: photos.byCourse[c.slug]?.[0] ?? null,
     stop: stops[i + 1] ?? null,
+    hasScorecard: Boolean(scorecards[c.slug]),
   }));
-  const showCoursePictures = courseCells.some(
-    (x) => x.ph || (x.stop && x.stop.precision === "course_feature"),
+  const fallbackVisualCells = courseCells.filter(
+    (x) => x.ph || (!x.hasScorecard && x.stop && x.stop.precision === "course_feature"),
   );
+  const showCoursePictures = fallbackVisualCells.length > 0;
 
   return (
     <article>
@@ -328,33 +334,56 @@ export function UsTripFull({
             {c.highlight && (
               <p className="mt-1.5 pl-10 text-[13px] leading-5 text-ink-2">{c.highlight}</p>
             )}
+            {scorecards[c.slug] && (
+              <div className="pl-0 sm:pl-10">
+                <CourseScorecardPanel
+                  name={c.name}
+                  scorecard={scorecards[c.slug]}
+                  expectedYards={c.tee.yards}
+                  mapPoint={stops[i + 1]?.point ?? null}
+                  mapPrecision={stops[i + 1]?.precision ?? null}
+                />
+              </div>
+            )}
           </li>
         ))}
       </ol>
 
       {showCoursePictures && (
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {courseCells.map(({ c, ph, stop }, i) => (
-            <div key={c.slug}>
-              {ph ? (
-                <UnifiedPicture basePath={photos.basePath} ph={ph} />
-              ) : stop && stop.precision === "course_feature" ? (
-                <UnifiedFromAbove
-                  point={stop.point}
-                  name={c.name}
-                  precision={stop.precision}
-                />
-              ) : (
-                <div className="flex aspect-[4/3] items-end border bg-paper-2 p-3 font-mono text-[10px] leading-4 text-ink-3 rule">
-                  {c.locality}, {c.state}
-                </div>
-              )}
-              <p className="mt-1.5 font-mono text-[11px] text-ink-1">
-                <span className="text-ink-3">{c.caRank ? `#${c.caRank}` : `0${i + 1}`}</span>{" "}
-                {c.name}
-              </p>
-            </div>
-          ))}
+        <div
+          className={`mt-4 grid grid-cols-1 gap-3 ${
+            fallbackVisualCells.length === 1
+              ? "max-w-sm"
+              : fallbackVisualCells.length === 2
+                ? "sm:grid-cols-2"
+                : "sm:grid-cols-3"
+          }`}
+        >
+          {fallbackVisualCells.map(({ c, ph, stop }) => {
+            const idx = t.courses.findIndex((x) => x.slug === c.slug);
+            return (
+              <div key={c.slug}>
+                {ph ? (
+                  <UnifiedPicture basePath={photos.basePath} ph={ph} />
+                ) : stop && stop.precision === "course_feature" ? (
+                  <UnifiedFromAbove
+                    point={stop.point}
+                    name={c.name}
+                    precision={stop.precision}
+                  />
+                ) : (
+                  <div className="flex aspect-[4/3] items-end border bg-paper-2 p-3 font-mono text-[10px] leading-4 text-ink-3 rule">
+                    {c.locality}, {c.state}
+                  </div>
+                )}
+                <p className="mt-1.5 font-mono text-[11px] text-ink-1">
+                  <span className="text-ink-3">{c.caRank ? `#${c.caRank}` : `0${idx + 1}`}</span>{" "}
+                  {c.name}
+                  {!ph && " · Aerial GPS (no published scorecard)"}
+                </p>
+              </div>
+            );
+          })}
         </div>
       )}
 

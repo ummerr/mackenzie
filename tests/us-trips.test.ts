@@ -289,5 +289,26 @@ describe("trip power ranking & location tailoring", async () => {
       expect(validSeasons.has(m.season)).toBe(true);
     });
   });
+
+  it("loads mathematically validated, grounded scorecards for trip courses", async () => {
+    const { loadTripScorecards } = await import("../lib/load");
+    const scFile = loadTripScorecards();
+    expect(scFile).not.toBeNull();
+    expect(scFile!.count).toBeGreaterThanOrEqual(280);
+    const bandon = scFile!.scorecards["bandon-dunes"];
+    expect(bandon).toBeDefined();
+    expect(bandon.holes).toBe(18);
+    expect(bandon.parTotal).toBe(72);
+    expect(bandon.tees[0].total).toBeGreaterThan(6500);
+    for (const sc of Object.values(scFile!.scorecards)) {
+      expect(sc.par.reduce((a, b) => a + b, 0)).toBe(sc.parTotal);
+      expect(sc.tees.length).toBeGreaterThanOrEqual(1);
+      for (const tee of sc.tees) {
+        expect(tee.yards.reduce((a, b) => a + b, 0)).toBe(tee.total);
+      }
+      expect(sc.sourceUrl.startsWith("https://")).toBe(true);
+    }
+  });
 });
+
 
