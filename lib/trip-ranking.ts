@@ -2,10 +2,10 @@
  *
  * Every North American trip is ranked against every other trip on four
  * transparent 0–10 pillars:
- *   - pedigree (45%): course architecture, championship heritage, and drama
- *   - value (20%):    quality-to-green-fee ratio
- *   - logistics (20%): airport drive + tight inter-course routing
- *   - season (15%):   playable months + 3-course weekend completeness
+ *   - pedigree (65%):  course architecture, championship heritage, and drama
+ *   - value (12%):     quality-to-peak-green-fee ratio
+ *   - logistics (13%): airport drive + tight inter-course routing
+ *   - season (10%):    playable months + 3-course weekend completeness
  *
  * When a visitor sets their own home location (lat/lon), we compute great-circle
  * distance, realistic drive vs flight time, travel bucket ("drivable" | "quick-flight"
@@ -72,7 +72,6 @@ const PEDIGREE_BY_SLUG: Record<string, number> = {
 
   // Tier A+: Iconic destination weekends (8.8 – 9.3)
   "ab-banff-kananaskis-rockies": 9.3,
-  "scottsdale-desert-classics": 9.2,
   "northern-michigan-dunes": 9.2,
   "mackenzie-weekend": 9.1,
   "long-island-public-legends": 9.1,
@@ -93,6 +92,7 @@ const PEDIGREE_BY_SLUG: Record<string, number> = {
   "jacksonville-ponte-vedra": 8.7,
   "myrtle-beach-pawleys-island-classics": 8.7,
   "on-muskoka-canadian-shield": 8.7,
+  "scottsdale-desert-classics": 8.6,
   "bend-high-desert": 8.6,
   "central-washington-gamble-sands": 8.6,
   "wisconsin-classics-value": 8.6,
@@ -183,11 +183,11 @@ function clamp(v: number, lo: number, hi: number): number {
 }
 
 function tierForScore(score: number): TripScoreBreakdown["tier"] {
-  if (score >= 88) return "S";
-  if (score >= 83) return "A+";
-  if (score >= 78) return "A";
-  if (score >= 74) return "A-";
-  if (score >= 70) return "B+";
+  if (score >= 89) return "S";
+  if (score >= 84) return "A+";
+  if (score >= 79) return "A";
+  if (score >= 75) return "A-";
+  if (score >= 71) return "B+";
   return "B";
 }
 
@@ -197,33 +197,33 @@ export function rankAllTrips(trips: UnifiedTripView[]): Map<string, TripScoreBre
     const pedigree =
       PEDIGREE_BY_SLUG[t.trip.slug] ?? (t.trip.tier === "flagship" ? 7.8 : 7.3);
 
-    // Value: quality per dollar of per-round green fee
-    const avgFee =
+    // Value: quality per dollar of peak-weighted green fee (35% low + 65% high)
+    // so 115°F off-season desert rates don't disguise true peak-season cost.
+    const effFee =
       t.fee.low !== null && t.fee.high !== null
-        ? (t.fee.low + t.fee.high) / 2
-        : (t.fee.low ?? t.fee.high ?? 450);
-    const perRound = avgFee / Math.max(1, t.courses.length);
-    // $75/rd -> ~9.5 value, $180/rd -> ~8.0, $350/rd -> ~6.2, $550+/rd -> ~4.5
-    const rawValue = 10.2 - (perRound / 100) * 1.1 + (pedigree - 8.0) * 0.45;
-    const value = Number(clamp(rawValue, 4.0, 9.8).toFixed(1));
+        ? t.fee.low * 0.35 + t.fee.high * 0.65
+        : (t.fee.high ?? t.fee.low ?? 450);
+    const perRound = effFee / Math.max(1, t.courses.length);
+    const rawValue = 10.0 - (perRound / 100) * 1.0 + (pedigree - 8.0) * 0.4;
+    const value = Number(clamp(rawValue, 4.5, 9.8).toFixed(1));
 
     // Logistics: airport drive + inter-course hops
     const airportMin = parseDriveMinutes(t.trip.airport.drive);
     const courseHops = t.stops
       .slice(2)
       .reduce((sum, s) => sum + (s.milesFromPrev ?? 0), 0);
-    const airportScore = clamp(10 - (airportMin - 15) / 18, 4.5, 9.8);
-    const clusterScore = clamp(10 - courseHops / 28, 4.5, 9.8);
+    const airportScore = clamp(10 - (airportMin - 15) / 22, 5.5, 9.8);
+    const clusterScore = clamp(10 - courseHops / 30, 5.5, 9.8);
     const logistics = Number((airportScore * 0.55 + clusterScore * 0.45).toFixed(1));
 
     // Seasonality + 3-course completeness
     const seasonCount = t.trip.seasons.length;
-    const seasonBase = seasonCount >= 4 ? 9.6 : seasonCount === 3 ? 8.5 : seasonCount === 2 ? 7.2 : 5.8;
-    const completeness = t.courses.length >= 3 ? 0.4 : -0.4;
-    const season = Number(clamp(seasonBase + completeness, 5.0, 10.0).toFixed(1));
+    const seasonBase = seasonCount >= 4 ? 9.5 : seasonCount === 3 ? 8.7 : seasonCount === 2 ? 7.8 : 6.6;
+    const completeness = t.courses.length >= 3 ? 0.3 : -0.3;
+    const season = Number(clamp(seasonBase + completeness, 6.0, 9.8).toFixed(1));
 
     const total = Number(
-      ((pedigree * 0.48 + value * 0.18 + logistics * 0.18 + season * 0.16) * 10).toFixed(1),
+      ((pedigree * 0.65 + value * 0.12 + logistics * 0.13 + season * 0.10) * 10).toFixed(1),
     );
 
     return {
