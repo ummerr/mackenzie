@@ -21,28 +21,42 @@ export interface OgStat {
   accent?: boolean;
 }
 
-async function loadSerif(): Promise<ArrayBuffer | null> {
-  try {
-    /* Legacy Safari UA causes Google Fonts CSS2 to emit a .ttf URL, which
-     * Satori / next/og parses reliably (woff2 is rejected by Satori). */
-    const css = await fetch("https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap", {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8) AppleWebKit/533.21.1",
-      },
-    }).then((r) => r.text());
-    const url = css.match(/src: url\(([^)]+)\) format\('(?:truetype|opentype)'\)/)?.[1];
-    if (!url) return null;
-    return await fetch(url).then((r) => r.arrayBuffer());
-  } catch {
-    return null;
+let cachedSerifPromise: Promise<ArrayBuffer | null> | null = null;
+
+/** Fetch and cache Instrument Serif TTF bytes once per build/process for Satori / next/og. */
+export function loadInstrumentSerif(): Promise<ArrayBuffer | null> {
+  if (!cachedSerifPromise) {
+    cachedSerifPromise = (async () => {
+      try {
+        /* Legacy Safari UA causes Google Fonts CSS2 to emit a .ttf URL, which
+         * Satori / next/og parses reliably (woff2 is rejected by Satori). */
+        const css = await fetch(
+          "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap",
+          {
+            headers: {
+              "User-Agent":
+                "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8) AppleWebKit/533.21.1",
+            },
+          },
+        ).then((r) => r.text());
+        const url = css.match(/src: url\(([^)]+)\) format\('(?:truetype|opentype)'\)/)?.[1];
+        if (!url) return null;
+        return await fetch(url).then((r) => r.arrayBuffer());
+      } catch {
+        return null;
+      }
+    })();
   }
+  return cachedSerifPromise;
 }
 
-function photoDataUrl(file: string | null | undefined): string | null {
+function photoDataUrl(
+  file: string | null | undefined,
+  photoDir: "california" | "trips" = "california",
+): string | null {
   if (!file) return null;
   try {
-    const bytes = readFileSync(join(process.cwd(), "public", "california", "photos", file));
+    const bytes = readFileSync(join(process.cwd(), "public", photoDir, "photos", file));
     return `data:image/jpeg;base64,${bytes.toString("base64")}`;
   } catch {
     return null;
@@ -55,6 +69,7 @@ export async function posterOgImage({
   deck,
   stats,
   photoFile,
+  photoDir = "california",
   footer = "courses.ummerr.com",
 }: {
   kicker: string;
@@ -62,11 +77,12 @@ export async function posterOgImage({
   deck: string;
   stats: OgStat[];
   photoFile?: string | null;
+  photoDir?: "california" | "trips";
   footer?: string;
 }) {
-  const font = await loadSerif();
+  const font = await loadInstrumentSerif();
   const serifFace = font ? "Instrument Serif" : "serif";
-  const bgSrc = photoDataUrl(photoFile);
+  const bgSrc = photoDataUrl(photoFile, photoDir);
   const shownStats = stats.slice(0, 4);
 
   return new ImageResponse(

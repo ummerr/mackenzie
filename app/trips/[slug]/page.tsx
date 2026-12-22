@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { tripFeeLine } from "@/lib/california100";
 import { loadHistory } from "@/lib/load";
-import { rankAllTrips } from "@/lib/trip-ranking";
+import { rankAllTrips, tripCourseSpread } from "@/lib/trip-ranking";
 import { SectionBar } from "../../section-bar";
 import { loadAllTrips } from "../bits";
 import { UsTripFull } from "../trip-views";
@@ -23,13 +23,33 @@ export async function generateMetadata({
   const { all } = loadAllTrips();
   const t = all.bySlug.get(slug);
   if (!t) return { title: "Golf Trip" };
+
+  const rankings = rankAllTrips(all.trips);
+  const score = rankings.get(t.trip.slug);
+  const spread = tripCourseSpread(t.stops);
   const courses = t.courses.map((c) => c.name).join(", ");
-  const description = `${t.trip.tagline}. ${courses}. Fly ${t.trip.airport.code}, ${t.trip.nights} nights, green fees ${tripFeeLine(t.fee)} a head.`;
+  const fee = tripFeeLine(t.fee);
+  const rankPrefix = score ? `#${score.rank} ` : "";
+  const tierBit = score ? `${score.tier}-Tier (${score.total.toFixed(1)}/100) · ` : "";
+  const description = `${tierBit}${spread.label} · ${t.trip.nights} nights · Fly ${t.trip.airport.code} (${t.trip.airport.drive})${fee === "—" ? "" : ` · ${fee} green fees`}. ${courses}.`;
+  const ogTitle = `${rankPrefix}${t.trip.title} — ${t.stateMeta.name} Golf Trip`;
+
   return {
-    title: `${t.trip.title} — ${t.stateMeta.name} Golf Trip`,
+    title: ogTitle,
     description,
-    openGraph: { title: `${t.trip.title} (${t.stateMeta.name})`, description, type: "article" },
-    twitter: { card: "summary_large_image", title: t.trip.title, description },
+    alternates: { canonical: `/trips/${t.trip.slug}` },
+    openGraph: {
+      title: ogTitle,
+      description,
+      type: "article",
+      url: `/trips/${t.trip.slug}`,
+      siteName: "Mackenzie",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
+    },
   };
 }
 

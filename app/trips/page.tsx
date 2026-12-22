@@ -13,8 +13,18 @@ import { buildUnifiedPitch, unifiedDirectionsUrl, unifiedPhotoSrc } from "./trip
 export const metadata: Metadata = {
   title: "US & Canada Golf Trips — Ranked #1–#101 — Mackenzie",
   description:
-    "Every weekend golf trip across all 50 US states and 10 Canadian provinces ranked #1–#101, with personalized travel times and rankings from your home city.",
+    "Every weekend golf trip across all 50 US states and 10 Canadian provinces ranked #1–#101, with personalized travel times, course loops, and weekend budgets from your home city.",
+  alternates: { canonical: "/trips" },
   openGraph: {
+    title: "US & Canada Golf Trips — Ranked #1–#101 — Mackenzie",
+    description:
+      "101 ready-to-book public golf weekends across all 50 US states and 10 Canadian provinces, ranked and tailored to your location.",
+    url: "/trips",
+    siteName: "Mackenzie",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "US & Canada Golf Trips — Ranked #1–#101 — Mackenzie",
     description:
       "101 ready-to-book public golf weekends across all 50 US states and 10 Canadian provinces, ranked and tailored to your location.",
