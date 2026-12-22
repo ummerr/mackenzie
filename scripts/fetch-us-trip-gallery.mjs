@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 /**
- * Add open-licensed Wikimedia Commons course photographs (role: "course") and
- * scenic "Off the Course" gallery photographs (role: "gallery") to
- * data/us-trips-photos.json while preserving all existing hero photos.
+ * Fetch strictly GOLF-RELATED, open-licensed Wikimedia Commons photographs
+ * (role: "course") for courses in data/us-trips.json, preserving all existing
+ * hero photos and NEVER adding non-golf scenic/city/landscape filler.
  *
- * Strict rules:
- *   - Only CC0, Public Domain, CC BY (2.0–4.0), and CC BY-SA (2.0–4.0)
- *   - Landscape JPEGs only (width >= 900, 1.22 <= aspect <= 2.4)
+ * Discovery sources (both strictly golf-verified):
+ *   1. English Wikipedia articles about the actual golf course (human-curated
+ *      course photography, verified open-licensed on Wikimedia Commons).
+ *   2. Wikimedia Commons search strictly requiring the course's distinctive
+ *      name AND golf/hole/fairway/green/links in the filename itself.
+ *
+ * Strict filters:
+ *   - Open licenses only (CC0, Public domain, CC BY 2.0–4.0, CC BY-SA 2.0–4.0)
+ *   - Landscape JPEGs only (width >= 900, 1.25 <= aspect <= 2.3)
+ *   - Rejects portraits, players, signs, logos, maps, cycling, animals,
+ *     construction, scorecards, trophies, and non-golf exteriors
  *   - Zero duplicate Commons titles across the entire dataset
- *   - Course photos require a strict name-token match in the Commons filename
- *     so we never attach an unrelated course
- *   - Every trip receives up to 2 scenic gallery photos ("Off the Course")
- *     in addition to any matched per-course photos
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +27,7 @@ const DATA = resolve(__dirname, "../data");
 const PUB_PHOTOS = resolve(__dirname, "../public/trips/photos");
 const OUT = resolve(DATA, "us-trips-photos.json");
 const COMMONS_API = "https://commons.wikimedia.org/w/api.php";
+const WIKI_API = "https://en.wikipedia.org/w/api.php";
 const UA = "mackenzie/0.1 (https://github.com/ummerr; personal golf trip atlas; ummerr@gmail.com)";
 const today = new Date().toISOString().slice(0, 10);
 
@@ -54,103 +59,11 @@ const STATE_NAMES = {
   QC: "Quebec", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador",
 };
 
-const GALLERY_QUERIES = {
-  "bandon-dunes-pilgrimage": ["Bandon Beach Oregon coast rocks", "Coquille River Lighthouse Bandon Oregon"],
-  "pinehurst-sandhills-flagship": ["Pinehurst Village North Carolina", "Longleaf pine forest Sandhills North Carolina"],
-  "ns-cabot-cape-breton": ["Cape Breton Highlands Nova Scotia coast", "Cabot Trail ocean cliffs Nova Scotia"],
-  "kohler-erin-hills": ["Lake Michigan shoreline Sheboygan Wisconsin", "Kettle Moraine Wisconsin hills"],
-  "sand-valley-central-wisconsin": ["Wisconsin River Dells sandstone", "Devil's Lake Wisconsin bluffs"],
-  "kiawah-charleston-coast-flagship": ["Historic Charleston South Carolina", "Kiawah Island beach South Carolina"],
-  "streamsong-central-florida-flagship": ["Central Florida cypress lake sunset", "Bok Tower Gardens Lake Wales Florida"],
-  "ab-banff-kananaskis-rockies": ["Bow Valley Banff National Park Alberta", "Kananaskis Country mountains Alberta"],
-  "northern-michigan-dunes": ["Sleeping Bear Dunes Lake Michigan", "Traverse City Grand Traverse Bay Michigan"],
-  "long-island-public-legends": ["Montauk Point Lighthouse Long Island", "Long Island Atlantic beach New York"],
-  "southern-pines-ross-classics": ["Southern Pines North Carolina historic", "Weymouth Woods Sandhills North Carolina"],
-  "maui-kapalua-wailea": ["Makena Beach Maui Hawaii", "West Maui Mountains Kapalua"],
-  "puget-sound-chambers-bay": ["Puget Sound Mount Rainier Tacoma", "Tacoma Narrows Puget Sound Washington"],
-  "st-george-red-rock": ["Snow Canyon State Park Utah red rocks", "Zion National Park Utah canyon"],
-  "hilton-head-lowcountry": ["Lowcountry salt marsh Hilton Head South Carolina", "Calibogue Sound Hilton Head"],
-  "sea-island-golden-isles-flagship": ["St. Simons Lighthouse Georgia", "Jekyll Island marsh sunset Georgia"],
-  "bc-whistler-sea-to-sky": ["Sea to Sky Highway Howe Sound British Columbia", "Alta Lake Whistler British Columbia"],
-  "ozarks-big-cedar-lodge": ["Table Rock Lake Branson Missouri", "Ozark hills autumn Missouri"],
-  "chattanooga-cumberland-plateau": ["Tennessee River Gorge Chattanooga", "Sewanee Cumberland Plateau Tennessee"],
-  "french-lick-southern-indiana": ["French Lick Springs Hotel Indiana", "Hoosier National Forest autumn Indiana"],
-  "scottsdale-desert-classics": ["McDowell Sonoran Preserve Scottsdale Arizona", "Saguaro desert sunset Scottsdale"],
-  "jacksonville-ponte-vedra": ["St. Augustine historic coast Florida", "Ponte Vedra Atlantic sunrise Florida"],
-  "myrtle-beach-pawleys-island-classics": ["Pawleys Island marsh South Carolina", "Huntington Beach State Park South Carolina"],
-  "on-muskoka-canadian-shield": ["Muskoka Lakes granite shoreline Ontario", "Algonquin Park autumn lake Ontario"],
-  "bend-high-desert": ["Smith Rock State Park Oregon", "Sparks Lake Three Sisters Oregon"],
-  "central-washington-gamble-sands": ["Lake Chelan Washington mountains", "Columbia River Brewster Washington"],
-  "wisconsin-classics-value": ["Wisconsin State Capitol Lake Mendota", "Green Lake Wisconsin shoreline"],
-  "big-island-kohala-coast": ["Hapuna Beach Kohala Coast Hawaii", "Mauna Kea sunset Big Island Hawaii"],
-  "las-vegas-desert-drama": ["Red Rock Canyon Nevada", "Valley of Fire State Park Nevada"],
-  "lake-tahoe-south-shore": ["Sand Harbor Lake Tahoe Nevada", "Cave Rock Lake Tahoe sunset"],
-  "colorado-front-range": ["Red Rocks Park Colorado", "Pikes Peak Garden of the Gods Colorado"],
-  "greenbrier-mountain-state": ["New River Gorge West Virginia", "Allegheny Mountains West Virginia autumn"],
-  "blue-ridge-virginia-highlands": ["Blue Ridge Parkway autumn Virginia", "Shenandoah Valley Virginia mountains"],
-  "pe-prince-edward-island": ["Greenwich Dunes Prince Edward Island", "North Shore red cliffs Prince Edward Island"],
-  "petoskey-bay-harbor": ["Mackinac Bridge Lake Michigan", "Tunnel of Trees Harbor Springs Michigan"],
-  "laurel-highlands-western-pa": ["Ohiopyle Falls Laurel Highlands Pennsylvania", "Laurel Highlands autumn Pennsylvania"],
-  "ab-jasper-edmonton": ["Athabasca River Jasper National Park Alberta", "Pyramid Lake Jasper Alberta"],
-  "bc-kootenay-rockies": ["Windermere Lake Invermere British Columbia", "Purcell Mountains British Columbia"],
-  "bc-okanagan-kelowna": ["Okanagan Valley vineyards Kelowna", "Kalamalka Lake British Columbia"],
-  "nebraska-sandhills-public": ["Nebraska Sandhills prairie sunset", "Niobrara River Nebraska"],
-  "rtj-birmingham-prattville": ["Alabama River Montgomery", "Red Mountain Birmingham Alabama"],
-  "rocky-mountain-altitude-vail": ["Maroon Bells Colorado Rockies", "Vail Pass Colorado mountains"],
-  "coeur-dalene-north-idaho": ["Lake Coeur d'Alene Idaho", "Lake Pend Oreille Sandpoint Idaho"],
-  "santa-fe-albuquerque-high-desert": ["Santa Fe adobe plaza New Mexico", "Sandia Crest sunset New Mexico"],
-  "iron-range-northwoods": ["North Shore Lake Superior Minnesota", "Vermilion Lake Minnesota"],
-  "on-caledon-niagara": ["Niagara-on-the-Lake vineyards Ontario", "Cheltenham Badlands Caledon Ontario"],
-  "qc-mont-tremblant-laurentians": ["Lac Tremblant village Quebec", "Laurentian mountains autumn Quebec"],
-  "williamsburg-tidewater": ["Yorktown Beach Virginia", "Colonial Williamsburg autumn Virginia"],
-  "atlantic-city-jersey-shore": ["Cape May Victorian beach New Jersey", "Barnegat Lighthouse New Jersey"],
-  "berkshires-pioneer-valley": ["Mount Greylock Berkshires Massachusetts", "Berkshire Hills autumn Massachusetts"],
-  "austin-hill-country": ["Mount Bonnell Austin Texas", "Pedernales Falls Texas Hill Country"],
-  "san-antonio-hill-country": ["San Antonio River Walk Texas", "Guadalupe River Texas Hill Country"],
-  "lake-oconee-atlanta-public": ["Lake Lanier Georgia sunset", "Piedmont Park Atlanta skyline"],
-  "chicagoland-public-gems": ["Chicago skyline Lake Michigan", "Lake Michigan sunrise Illinois"],
-  "mississippi-gulf-coast": ["Ocean Springs beach Mississippi", "Ship Island Mississippi Gulf Coast"],
-  "ocean-city-chesapeake": ["Chesapeake Bay Bridge Maryland sunset", "Assateague wild ponies beach Maryland"],
-  "plymouth-cape-cod": ["Chatham Lighthouse Cape Cod", "Nauset Beach Cape Cod Massachusetts"],
-  "wasatch-park-city-mountain": ["Park City Main Street Utah", "Wasatch Mountains Utah autumn"],
-  "phoenix-value-tour-stops": ["Camelback Mountain Phoenix sunrise", "Desert Botanical Garden Phoenix"],
-  "sedona-red-rocks": ["Bell Rock Sedona Arizona", "Oak Creek Canyon Sedona Arizona"],
-  "flathead-valley-glacier": ["Going-to-the-Sun Road Glacier National Park", "Whitefish Lake Montana"],
-  "jackson-hole-tetons": ["Grand Teton Snake River Overlook Wyoming", "Jenny Lake Grand Teton Wyoming"],
-  "central-ohio-public-classics": ["Old Man's Cave Hocking Hills Ohio", "Scioto River Columbus Ohio"],
-  "badlands-prairie-links": ["Theodore Roosevelt National Park Medora North Dakota", "Little Missouri River Badlands North Dakota"],
-  "asheville-blue-ridge-mountains": ["Craggy Gardens Blue Ridge Parkway", "Biltmore Estate Asheville mountains"],
-  "orlando-winter-park-classics": ["Park Avenue Winter Park Florida", "Chain of Lakes Winter Park Florida"],
-  "new-orleans-bayou-oaks": ["French Quarter New Orleans architecture", "Louisiana bayou cypress trees"],
-  "maine-mountains-lakes": ["Acadia National Park Maine coast", "Moosehead Lake Maine mountains"],
-  "qc-charlevoix-quebec-city": ["Old Quebec Chateau Frontenac", "Baie-Saint-Paul Charlevoix Quebec"],
-  "ns-halifax-northumberland": ["Halifax Waterfront Nova Scotia", "Lunenburg Harbour Nova Scotia"],
-  "on-georgian-bay-cobble-beach": ["Tobermory Georgian Bay Ontario", "Collingwood Georgian Bay shoreline"],
-  "sk-saskatoon-prairie-boreal": ["Waskesiu Lake Saskatchewan", "Meewasin Valley Saskatoon Saskatchewan"],
-  "portland-public-classics": ["Multnomah Falls Columbia River Gorge", "Mount Hood Portland Oregon"],
-  "ann-arbor-mackenzie-heartland": ["Huron River Ann Arbor Michigan", "University of Michigan campus Ann Arbor"],
-  "northwest-illinois-mississippi-river": ["Galena historic downtown Illinois", "Mississippi Palisades State Park Illinois"],
-  "upstate-central-ny": ["Finger Lakes Seneca Lake New York", "Watkins Glen State Park New York"],
-  "white-mountains-lakes": ["Mount Washington White Mountains New Hampshire", "Lake Winnipesaukee New Hampshire"],
-  "vermont-green-mountains": ["Smugglers' Notch Vermont autumn", "Lake Champlain Burlington Vermont"],
-  "southeastern-connecticut": ["Mystic Seaport Connecticut", "Stonington Harbor Connecticut"],
-  "newport-narragansett-bay": ["Newport Harbor Rhode Island", "Beavertail Lighthouse Rhode Island"],
-  "delaware-beaches": ["Cape Henlopen Lighthouse Delaware", "Lewes Beach Delaware"],
-  "lancaster-eastern-pa": ["Susquehanna River Valley Pennsylvania", "Lancaster County covered bridge Pennsylvania"],
-  "flint-hills-kansas-city": ["Flint Hills prairie sunset Kansas", "Konza Prairie Kansas"],
-  "central-iowa-des-moines": ["Iowa State Capitol Des Moines", "Ledges State Park Iowa"],
-  "black-hills-rapid-city": ["Custer State Park Needles Highway South Dakota", "Sylvan Lake Black Hills South Dakota"],
-  "bourbon-country-ky": ["Lexington Kentucky bluegrass horse farm", "Kentucky bourbon distillery rickhouse"],
-  "hot-springs-ozarks": ["Hot Springs National Park Bathhouse Row Arkansas", "Lake Ouachita Arkansas"],
-  "tulsa-grand-lake": ["Gathering Place Tulsa Oklahoma", "Arkansas River Tulsa Oklahoma"],
-  "nb-st-andrews-fundy": ["Hopewell Rocks Bay of Fundy New Brunswick", "Algonquin Resort St Andrews New Brunswick"],
-  "nl-humber-valley-newfoundland": ["Western Brook Pond Gros Morne Newfoundland", "Bay of Islands Corner Brook Newfoundland"],
-  "mb-riding-mountain-winnipeg": ["Clear Lake Wasagaming Manitoba", "The Forks Winnipeg Manitoba"],
-  "anchorage-midnight-sun": ["Flattop Mountain Anchorage Alaska", "Portage Lake Alaska"],
-};
-
 const BAD_TITLE_RE =
-  /map|logo|seal|flag|sign|plaque|portrait|headshot|diagram|chart|historic|19\d\d|18\d\d|ISS\d|ISS-|oil on canvas|painting|museum|library|depot|excavation|trophy|cyberbullying|LCCN|DPLA|NARA|highway|terminus|pizza|tractor|boarded up|carillon|building with windows|grave|cemetery|obituary|newspaper|document|letter|stamp|coin|medal|certificate|airport|terminal|accident|flood|fire|hurricane|tornado|protest|rally|parade|wedding|funeral|selfie|screenshot|menu|receipt|courthouse|hospital|prison|jail/i;
+  /map|logo|seal|flag|sign|plaque|portrait|headshot|diagram|chart|historic|19\d\d|18\d\d|ISS\d|painting|museum|library|depot|excavation|trophy|LCCN|DPLA|NARA|highway|tractor|grave|cemetery|newspaper|document|stamp|coin|medal|airport|accident|flood|fire|protest|selfie|screenshot|courthouse|hospital|cycling|bicycle|bike|goat|deer|alligator|gator|bird|eagle\s+bird|under construction|construction|golfer|player|woods|mcilroy|mickelson|spieth|koepka|scheffler|thomas|fowler|putt.*player|teeing off|swinging|crowd|gallery\s+spectator|spectator|entrance|gate|parking|hotel\s+room|lobby|bedroom|restaurant|bar\b|wedding/i;
+
+const GOLF_POSITIVE_RE =
+  /\b(golf|fairway|green|hole|links|bunker|tee\s*box|course|par\s*[345]|18th|17th|16th|15th|14th|13th|12th|11th|10th|9th|8th|7th|6th|5th|4th|3rd|2nd|1st|clubhouse)\b/i;
 
 const COURSE_STOP_WORDS = new Set([
   "golf", "club", "course", "resort", "links", "country", "the", "at", "of", "and", "in",
@@ -206,28 +119,21 @@ async function fetchRetry(url, tries = 3) {
   throw lastErr;
 }
 
-async function searchCommonsList(query, limit = 15, width = 960) {
-  const url = new URL(COMMONS_API);
-  url.searchParams.set("action", "query");
-  url.searchParams.set("generator", "search");
-  url.searchParams.set("gsrnamespace", "6");
-  url.searchParams.set("gsrsearch", `${query} filetype:bitmap`);
-  url.searchParams.set("gsrlimit", String(limit));
-  url.searchParams.set("prop", "imageinfo");
-  url.searchParams.set("iiprop", "url|size|mime|extmetadata");
-  url.searchParams.set("iiurlwidth", String(width));
-  url.searchParams.set("format", "json");
+function signatureTokens(name) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length >= 4 && !COURSE_STOP_WORDS.has(t));
+}
 
-  const res = await fetchRetry(url);
-  const data = await res.json();
-  await sleep(180);
-  const pages = Object.values(data?.query?.pages ?? {});
-  const candidates = [];
-  for (const p of pages) {
+function parseCommonsPages(pages) {
+  const out = [];
+  for (const p of Object.values(pages ?? {})) {
     const ii = p.imageinfo?.[0];
     if (!ii || ii.mime !== "image/jpeg" || !ii.width || !ii.height) continue;
     const ratio = ii.width / ii.height;
-    if (ii.width < 900 || ratio < 1.22 || ratio > 2.4) continue;
+    if (ii.width < 900 || ratio < 1.25 || ratio > 2.3) continue;
     const title = String(p.title ?? "");
     if (BAD_TITLE_RE.test(title)) continue;
     const meta = ii.extmetadata ?? {};
@@ -237,8 +143,9 @@ async function searchCommonsList(query, limit = 15, width = 960) {
       meta.Artist?.value || meta.Credit?.value || "Wikimedia Commons contributor",
     ).slice(0, 120);
     if (!author) continue;
-    const desc = stripHtml(meta.ImageDescription?.value || "").slice(0, 200);
-    candidates.push({
+    const desc = stripHtml(meta.ImageDescription?.value || "").slice(0, 220);
+    if (BAD_TITLE_RE.test(desc)) continue;
+    out.push({
       title,
       desc,
       page: ii.descriptionurl,
@@ -250,13 +157,99 @@ async function searchCommonsList(query, limit = 15, width = 960) {
       licenseUrl: LICENSES[lic],
       taken: meta.DateTimeOriginal?.value ? stripHtml(meta.DateTimeOriginal.value).slice(0, 10) : null,
       score:
-        (ratio >= 1.32 && ratio <= 1.9 ? 10 : 0) +
+        (ratio >= 1.32 && ratio <= 1.85 ? 10 : 0) +
         Math.min(ii.width / 600, 8) +
-        (/golf|fairway|green|links/i.test(title) ? 6 : 0),
+        (/\b(hole|fairway|green|links)\b/i.test(title) ? 10 : 0) +
+        (/\bgolf\b/i.test(title) ? 6 : 0),
     });
   }
-  candidates.sort((a, b) => b.score - a.score);
-  return candidates;
+  out.sort((a, b) => b.score - a.score);
+  return out;
+}
+
+async function searchCommonsGolf(query) {
+  const url = new URL(COMMONS_API);
+  url.searchParams.set("action", "query");
+  url.searchParams.set("generator", "search");
+  url.searchParams.set("gsrnamespace", "6");
+  url.searchParams.set("gsrsearch", `${query} filetype:bitmap`);
+  url.searchParams.set("gsrlimit", "10");
+  url.searchParams.set("prop", "imageinfo");
+  url.searchParams.set("iiprop", "url|size|mime|extmetadata");
+  url.searchParams.set("iiurlwidth", "960");
+  url.searchParams.set("format", "json");
+  const res = await fetchRetry(url);
+  const data = await res.json();
+  await sleep(220);
+  return parseCommonsPages(data?.query?.pages);
+}
+
+/** Check English Wikipedia for an article about this exact golf course and inspect its Commons images. */
+async function searchWikipediaGolfImages(course, stateName) {
+  const searchUrl = new URL(WIKI_API);
+  searchUrl.searchParams.set("action", "query");
+  searchUrl.searchParams.set("list", "search");
+  searchUrl.searchParams.set("srsearch", `"${course.name}" golf`);
+  searchUrl.searchParams.set("srlimit", "3");
+  searchUrl.searchParams.set("format", "json");
+  const sRes = await fetchRetry(searchUrl);
+  const sData = await sRes.json();
+  await sleep(180);
+
+  const hits = sData?.query?.search ?? [];
+  const sig = signatureTokens(course.name);
+  const hit = hits.find((h) => {
+    const t = h.title.toLowerCase();
+    const snip = stripHtml(h.snippet).toLowerCase();
+    const hasName = sig.some((tok) => t.includes(tok));
+    const hasGolf = /golf|links|course|club|resort/i.test(`${t} ${snip}`);
+    const hasState = snip.includes(stateName.toLowerCase()) || t.includes(stateName.toLowerCase());
+    return hasName && hasGolf && (hasState || sig.length >= 2);
+  });
+  if (!hit) return [];
+
+  const imgListUrl = new URL(WIKI_API);
+  imgListUrl.searchParams.set("action", "query");
+  imgListUrl.searchParams.set("titles", hit.title);
+  imgListUrl.searchParams.set("prop", "images");
+  imgListUrl.searchParams.set("imlimit", "12");
+  imgListUrl.searchParams.set("format", "json");
+  const iRes = await fetchRetry(imgListUrl);
+  const iData = await iRes.json();
+  await sleep(180);
+
+  const page = Object.values(iData?.query?.pages ?? {})[0];
+  const fileTitles = (page?.images ?? [])
+    .map((im) => im.title)
+    .filter((t) => /\.jpe?g$/i.test(t) && !BAD_TITLE_RE.test(t));
+  if (fileTitles.length === 0) return [];
+
+  const infoUrl = new URL(COMMONS_API);
+  infoUrl.searchParams.set("action", "query");
+  infoUrl.searchParams.set("titles", fileTitles.slice(0, 10).join("|"));
+  infoUrl.searchParams.set("prop", "imageinfo");
+  infoUrl.searchParams.set("iiprop", "url|size|mime|extmetadata");
+  infoUrl.searchParams.set("iiurlwidth", "960");
+  infoUrl.searchParams.set("format", "json");
+  const cRes = await fetchRetry(infoUrl);
+  const cData = await cRes.json();
+  await sleep(220);
+  return parseCommonsPages(cData?.query?.pages).filter(
+    (c) => GOLF_POSITIVE_RE.test(`${c.title} ${c.desc}`),
+  );
+}
+
+function matchesCourseStrict(cand, course) {
+  const hay = `${cand.title} ${cand.desc}`.toLowerCase();
+  if (!GOLF_POSITIVE_RE.test(cand.title)) return false;
+  const sig = signatureTokens(course.name);
+  if (sig.length === 0) return false;
+  const titleLower = cand.title.toLowerCase();
+  if (!sig.some((t) => titleLower.includes(t))) return false;
+  if (/\b(thailand|england|scotland|ireland|wales|australia|japan|spain|france|germany|italy|dubai|china)\b/i.test(hay)) {
+    return false;
+  }
+  return true;
 }
 
 async function downloadFile(url, destPath) {
@@ -267,30 +260,6 @@ async function downloadFile(url, destPath) {
   await sleep(150);
 }
 
-function signatureTokens(name) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((t) => t.length >= 4 && !COURSE_STOP_WORDS.has(t));
-}
-
-function matchesCourseStrict(cand, course) {
-  const hay = `${cand.title} ${cand.desc}`.toLowerCase();
-  if (!/golf|fairway|green|links|course|clubhouse|tee\b/i.test(hay)) return false;
-  const sig = signatureTokens(course.name);
-  if (sig.length === 0) return false;
-  // Require at least one distinctive proper-noun token in the filename itself
-  const titleLower = cand.title.toLowerCase();
-  const titleMatches = sig.filter((t) => titleLower.includes(t));
-  if (titleMatches.length === 0) return false;
-  // Reject foreign countries if filename mentions them
-  if (/\b(thailand|england|scotland|ireland|wales|australia|japan|spain|france|germany|italy|dubai|china)\b/i.test(hay)) {
-    return false;
-  }
-  return true;
-}
-
 async function main() {
   mkdirSync(PUB_PHOTOS, { recursive: true });
   const us = readJson(resolve(DATA, "us-trips.json"), null);
@@ -298,17 +267,23 @@ async function main() {
   const courseBySlug = new Map(us.courses.map((c) => [c.slug, c]));
   const existing = readJson(OUT, { licenses: LICENSES, photos: [] });
 
-  const photos = [...(existing.photos ?? [])];
+  // Clean out any non-golf gallery photos or weak course photos if present
+  const WEAK_COURSE_FILES = new Set([
+    "course-dundarave-golf-course.jpg",
+    "course-fairmont-le-manoir-richelieu.jpg",
+  ]);
+  const photos = (existing.photos ?? []).filter((p) => {
+    if (p.role === "gallery" || WEAK_COURSE_FILES.has(p.file)) {
+      try { unlinkSync(resolve(PUB_PHOTOS, p.file)); } catch {}
+      return false;
+    }
+    return true;
+  });
+
   const usedTitles = new Set(photos.map((p) => p.source?.title).filter(Boolean));
   const existingCourseSlugs = new Set(
     photos.filter((p) => p.of?.kind === "course").map((p) => p.of.slug),
   );
-  const galleryCountByTrip = new Map();
-  for (const p of photos) {
-    if (p.of?.kind === "trip" && p.role === "gallery") {
-      galleryCountByTrip.set(p.of.slug, (galleryCountByTrip.get(p.of.slug) ?? 0) + 1);
-    }
-  }
 
   function save() {
     const sorted = [...photos].sort((a, b) => a.file.localeCompare(b.file));
@@ -317,9 +292,9 @@ async function main() {
       JSON.stringify(
         {
           _README: [
-            "Open-licensed Wikimedia Commons photographs (hero, per-course, and off-the-course gallery)",
-            "for the 92 non-CA US & Canada golf trips. Every file lives in public/trips/photos/ with",
-            "full author, license, and Commons page attribution. Only CC0, Public Domain, CC BY, and CC BY-SA are allowed.",
+            "Open-licensed Wikimedia Commons hero and verified golf-course photographs",
+            "for the 92 non-CA US & Canada golf trips. Every file lives in public/trips/photos/",
+            "with full author, license, and Commons page attribution (CC0, PD, CC BY, CC BY-SA only).",
           ],
           licenses: LICENSES,
           photos: sorted,
@@ -330,82 +305,39 @@ async function main() {
     );
   }
 
-  let addedCourse = 0;
-  let addedGallery = 0;
+  let added = 0;
+  const allCourseSlugs = [...courseBySlug.keys()];
 
-  for (let i = 0; i < us.trips.length; i++) {
-    const trip = us.trips[i];
-    const stateName = STATE_NAMES[trip.state] || trip.state;
+  for (let i = 0; i < allCourseSlugs.length; i++) {
+    const cSlug = allCourseSlugs[i];
+    if (existingCourseSlugs.has(cSlug)) continue;
+    const course = courseBySlug.get(cSlug);
+    const stateName = STATE_NAMES[course.state] || course.state;
+    const sig = signatureTokens(course.name);
+    if (sig.length === 0) continue;
 
-    // Pass A: Try to find genuine golf photos for each course in the trip
-    for (const cSlug of trip.courses) {
-      if (existingCourseSlugs.has(cSlug)) continue;
-      const course = courseBySlug.get(cSlug);
-      if (!course) continue;
-      const sig = signatureTokens(course.name);
-      if (sig.length === 0) continue;
+    let picked = null;
+    try {
+      // 1. Try English Wikipedia article images for this golf course first
+      const wikiCands = await searchWikipediaGolfImages(course, stateName);
+      picked = wikiCands.find((c) => !usedTitles.has(c.title));
 
-      try {
-        const cands = await searchCommonsList(`"${course.name}" golf`, 8, 900);
-        let picked = cands.find((c) => !usedTitles.has(c.title) && matchesCourseStrict(c, course));
-        if (!picked && sig.length >= 1) {
-          const cands2 = await searchCommonsList(`${course.name} ${stateName} golf`, 8, 900);
-          picked = cands2.find((c) => !usedTitles.has(c.title) && matchesCourseStrict(c, course));
-        }
-        if (picked) {
-          const file = `course-${cSlug}.jpg`;
-          await downloadFile(picked.thumbUrl, resolve(PUB_PHOTOS, file));
-          usedTitles.add(picked.title);
-          existingCourseSlugs.add(cSlug);
-          photos.push({
-            file,
-            of: { kind: "course", slug: cSlug },
-            role: "course",
-            caption: `${course.name}, ${course.locality}, ${stateName}`,
-            width: picked.width,
-            height: picked.height,
-            source: {
-              title: picked.title,
-              page: picked.page,
-              author: picked.author,
-              license: picked.license,
-              licenseUrl: picked.licenseUrl,
-              taken: picked.taken,
-              fetched: today,
-            },
-          });
-          addedCourse++;
-        }
-      } catch {
-        // skip course photo on transient error
+      // 2. Fallback to strict Commons golf-filename search
+      if (!picked) {
+        const cands = await searchCommonsGolf(`"${course.name}" golf`);
+        picked = cands.find((c) => !usedTitles.has(c.title) && matchesCourseStrict(c, course));
       }
-    }
 
-    // Pass B: Ensure 2 scenic "Off the Course" gallery photos per trip
-    let gCount = galleryCountByTrip.get(trip.slug) ?? 0;
-    const queries = [
-      ...(GALLERY_QUERIES[trip.slug] ?? []),
-      `${trip.base} ${stateName} landscape`,
-      `${courseBySlug.get(trip.courses[0])?.locality || ""} ${stateName} scenic`,
-      `${stateName} landscape sunset`,
-    ].filter((q) => q.trim().length > 4);
-
-    for (const q of queries) {
-      if (gCount >= 2) break;
-      try {
-        const cands = await searchCommonsList(q, 12, 960);
-        const picked = cands.find((c) => !usedTitles.has(c.title));
-        if (!picked) continue;
-        gCount++;
-        const file = `${trip.slug}-gallery-${gCount}.jpg`;
+      if (picked) {
+        const file = `course-${cSlug}.jpg`;
         await downloadFile(picked.thumbUrl, resolve(PUB_PHOTOS, file));
         usedTitles.add(picked.title);
-        galleryCountByTrip.set(trip.slug, gCount);
+        existingCourseSlugs.add(cSlug);
         photos.push({
           file,
-          of: { kind: "trip", slug: trip.slug },
-          role: "gallery",
-          caption: `${q.replace(/\s+(landscape|scenic|sunset)$/i, "")} · ${stateName}`,
+          of: { kind: "course", slug: cSlug },
+          role: "course",
+          caption: `${course.name}, ${course.locality}, ${stateName}`,
           width: picked.width,
           height: picked.height,
           source: {
@@ -418,22 +350,22 @@ async function main() {
             fetched: today,
           },
         });
-        addedGallery++;
-      } catch {
-        // try next query
+        added++;
       }
+    } catch {
+      // skip on transient error
     }
 
-    if ((i + 1) % 10 === 0 || i + 1 === us.trips.length) {
+    if ((i + 1) % 30 === 0 || i + 1 === allCourseSlugs.length) {
       save();
       console.log(
-        `Progress ${i + 1}/${us.trips.length} trips · +${addedCourse} course photos · +${addedGallery} gallery photos · total=${photos.length}`,
+        `Progress ${i + 1}/${allCourseSlugs.length} courses · +${added} genuine golf photos · total=${photos.length}`,
       );
     }
   }
 
   save();
-  console.log(`\nDone! Total photos in data/us-trips-photos.json: ${photos.length} (+${addedCourse} course, +${addedGallery} gallery).`);
+  console.log(`\nDone! Added ${added} verified golf course photos. Total photos: ${photos.length}.`);
 }
 
 main().catch((err) => {
