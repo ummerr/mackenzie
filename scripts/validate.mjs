@@ -550,7 +550,26 @@ if (usFile) {
     }
   }
 
-  console.log(`  us-trips ${usTrips.length} trips (+${caFile?._trips?.trips?.length ?? 0} CA = ${usTrips.length + (caFile?._trips?.trips?.length ?? 0)}) · ${coveredStates.size}/60 states & provinces · ${usCourses.length} courses · linked ${usLinked} · photos ${usPhotoCount} · scorecards ${scorecardCount}`);
+  const tripLayouts = readJson("trip-layouts-index.json", null);
+  let layoutCount = 0;
+  if (tripLayouts && tripLayouts.layouts) {
+    for (const [slug, meta] of Object.entries(tripLayouts.layouts)) {
+      const tag = `trip-layouts[${slug}]`;
+      if (!meta?.file || !existsSync(resolve(PUB, "trip-layouts", meta.file))) {
+        err(`${tag} missing public/data/trip-layouts/${meta?.file ?? "?"}`);
+        continue;
+      }
+      if ((meta.greens ?? 0) < 6 && (meta.fairways ?? 0) < 6) {
+        err(`${tag} has too few features (greens=${meta.greens}, fairways=${meta.fairways})`);
+      }
+      if (!Array.isArray(meta.bbox) || meta.bbox.length !== 4) {
+        err(`${tag} invalid bbox`);
+      }
+      layoutCount++;
+    }
+  }
+
+  console.log(`  us-trips ${usTrips.length} trips (+${caFile?._trips?.trips?.length ?? 0} CA = ${usTrips.length + (caFile?._trips?.trips?.length ?? 0)}) · ${coveredStates.size}/60 states & provinces · ${usCourses.length} courses · linked ${usLinked} · photos ${usPhotoCount} · scorecards ${scorecardCount} · layouts ${layoutCount}`);
 }
 
 const builtPath = resolve(PUB, "courses.json");

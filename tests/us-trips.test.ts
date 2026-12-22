@@ -309,6 +309,64 @@ describe("trip power ranking & location tailoring", async () => {
       expect(sc.sourceUrl.startsWith("https://")).toBe(true);
     }
   });
+
+  it("projects OSM golf course layouts into architectural SVG geometry with valid scale bars", async () => {
+    const { projectLayoutToSvg } = await import("../lib/trip-layouts");
+    const sample = {
+      type: "FeatureCollection" as const,
+      features: [
+        {
+          type: "Feature" as const,
+          properties: { k: "fairway" as const },
+          geometry: {
+            type: "Polygon" as const,
+            coordinates: [[
+              [-124.39, 43.185],
+              [-124.385, 43.185],
+              [-124.385, 43.19],
+              [-124.39, 43.19],
+              [-124.39, 43.185],
+            ]] as [number, number][][],
+          },
+        },
+        {
+          type: "Feature" as const,
+          properties: { k: "green" as const },
+          geometry: {
+            type: "Polygon" as const,
+            coordinates: [[
+              [-124.386, 43.189],
+              [-124.3855, 43.189],
+              [-124.3855, 43.1895],
+              [-124.386, 43.1895],
+              [-124.386, 43.189],
+            ]] as [number, number][][],
+          },
+        },
+        {
+          type: "Feature" as const,
+          properties: { k: "hole" as const, ref: "1", par: 4 },
+          geometry: {
+            type: "LineString" as const,
+            coordinates: [
+              [-124.3895, 43.1855],
+              [-124.3858, 43.1892],
+            ] as [number, number][],
+          },
+        },
+      ],
+    };
+    const proj = projectLayoutToSvg(sample, 760, 420, 32);
+    expect(proj).not.toBeNull();
+    expect(proj!.polygons).toHaveLength(2);
+    expect(proj!.polygons[0].k).toBe("fairway");
+    expect(proj!.polygons[1].k).toBe("green");
+    expect(proj!.holes).toHaveLength(1);
+    expect(proj!.holes[0].ref).toBe(1);
+    expect(proj!.scalePx).toBeGreaterThan(30);
+    expect(proj!.scaleYards).toBeGreaterThanOrEqual(100);
+  });
 });
+
 
 

@@ -1,0 +1,1102 @@
+{
+  "compiledAt": "2026-12-22",
+  "count": 73,
+  "totalCourses": 297,
+  "layouts": {
+    "amana-colonies-golf-club": {
+      "file": "amana-colonies-golf-club.geojson",
+      "greens": 17,
+      "fairways": 16,
+      "bunkers": 50,
+      "holes": 15,
+      "water": 3,
+      "bbox": [
+        -91.91889,
+        41.80747,
+        -91.9022,
+        41.81968
+      ],
+      "source": "osm-overpass"
+    },
+    "arcadia-bluffs-bluffs": {
+      "file": "arcadia-bluffs-bluffs.geojson",
+      "greens": 24,
+      "fairways": 14,
+      "bunkers": 196,
+      "holes": 18,
+      "water": 1,
+      "bbox": [
+        -86.2509,
+        44.45247,
+        -86.23286,
+        44.46063
+      ],
+      "source": "osm-overpass"
+    },
+    "arthur-hills-at-the-highlands": {
+      "file": "arthur-hills-at-the-highlands.geojson",
+      "greens": 21,
+      "fairways": 14,
+      "bunkers": 68,
+      "holes": 19,
+      "water": 11,
+      "bbox": [
+        -84.93743,
+        45.46626,
+        -84.92285,
+        45.47968
+      ],
+      "source": "osm-overpass"
+    },
+    "atlantic-dunes-sea-pines": {
+      "file": "atlantic-dunes-sea-pines.geojson",
+      "greens": 31,
+      "fairways": 13,
+      "bunkers": 128,
+      "holes": 29,
+      "water": 11,
+      "bbox": [
+        -80.80174,
+        32.11765,
+        -80.77989,
+        32.13816
+      ],
+      "source": "osm-overpass"
+    },
+    "bay-harbor-links-quarry": {
+      "file": "bay-harbor-links-quarry.geojson",
+      "greens": 15,
+      "fairways": 18,
+      "bunkers": 31,
+      "holes": 15,
+      "water": 9,
+      "bbox": [
+        -85.072,
+        45.35954,
+        -85.0466,
+        45.36466
+      ],
+      "source": "osm-overpass"
+    },
+    "bc-big-sky": {
+      "file": "bc-big-sky.geojson",
+      "greens": 33,
+      "fairways": 27,
+      "bunkers": 68,
+      "holes": 26,
+      "water": 14,
+      "bbox": [
+        -122.77432,
+        50.29712,
+        -122.75116,
+        50.30669
+      ],
+      "source": "osm-overpass"
+    },
+    "bc-fairmont-chateau-whistler": {
+      "file": "bc-fairmont-chateau-whistler.geojson",
+      "greens": 13,
+      "fairways": 11,
+      "bunkers": 40,
+      "holes": 11,
+      "water": 11,
+      "bbox": [
+        -122.95745,
+        50.11235,
+        -122.92756,
+        50.13207
+      ],
+      "source": "osm-overpass"
+    },
+    "bc-nicklaus-north": {
+      "file": "bc-nicklaus-north.geojson",
+      "greens": 41,
+      "fairways": 24,
+      "bunkers": 84,
+      "holes": 17,
+      "water": 7,
+      "bbox": [
+        -122.96355,
+        50.13282,
+        -122.93346,
+        50.1459
+      ],
+      "source": "osm-overpass"
+    },
+    "bc-predator-ridge-ridge": {
+      "file": "bc-predator-ridge-ridge.geojson",
+      "greens": 19,
+      "fairways": 7,
+      "bunkers": 16,
+      "holes": 5,
+      "water": 3,
+      "bbox": [
+        -119.3952,
+        50.183,
+        -119.37755,
+        50.19412
+      ],
+      "source": "osm-overpass"
+    },
+    "bc-tower-ranch": {
+      "file": "bc-tower-ranch.geojson",
+      "greens": 18,
+      "fairways": 15,
+      "bunkers": 104,
+      "holes": 18,
+      "water": 4,
+      "bbox": [
+        -119.34833,
+        49.90353,
+        -119.33269,
+        49.91787
+      ],
+      "source": "osm-overpass"
+    },
+    "bear-dance": {
+      "file": "bear-dance.geojson",
+      "greens": 23,
+      "fairways": 12,
+      "bunkers": 63,
+      "holes": 18,
+      "water": 7,
+      "bbox": [
+        -104.92336,
+        39.25926,
+        -104.89931,
+        39.27483
+      ],
+      "source": "osm-overpass"
+    },
+    "bethpage-black": {
+      "file": "bethpage-black.geojson",
+      "greens": 96,
+      "fairways": 99,
+      "bunkers": 270,
+      "holes": 90,
+      "water": 3,
+      "bbox": [
+        -73.47256,
+        40.73598,
+        -73.43486,
+        40.75665
+      ],
+      "source": "osm-existing"
+    },
+    "blue-top-ridge-at-riverside": {
+      "file": "blue-top-ridge-at-riverside.geojson",
+      "greens": 23,
+      "fairways": 8,
+      "bunkers": 69,
+      "holes": 18,
+      "water": 13,
+      "bbox": [
+        -91.54104,
+        41.49566,
+        -91.52537,
+        41.50533
+      ],
+      "source": "osm-overpass"
+    },
+    "broadmoor-east": {
+      "file": "broadmoor-east.geojson",
+      "greens": 34,
+      "fairways": 19,
+      "bunkers": 109,
+      "holes": 24,
+      "water": 5,
+      "bbox": [
+        -104.85468,
+        38.7783,
+        -104.8426,
+        38.78925
+      ],
+      "source": "osm-overpass"
+    },
+    "caledonia-golf-and-fish-club": {
+      "file": "caledonia-golf-and-fish-club.geojson",
+      "greens": 33,
+      "fairways": 37,
+      "bunkers": 140,
+      "holes": 33,
+      "water": 9,
+      "bbox": [
+        -79.16585,
+        33.44172,
+        -79.14403,
+        33.45628
+      ],
+      "source": "osm-overpass"
+    },
+    "cantigny-golf": {
+      "file": "cantigny-golf.geojson",
+      "greens": 25,
+      "fairways": 32,
+      "bunkers": 85,
+      "holes": 27,
+      "water": 8,
+      "bbox": [
+        -88.16366,
+        41.84287,
+        -88.14664,
+        41.85571
+      ],
+      "source": "osm-existing"
+    },
+    "charleston-municipal-golf-course": {
+      "file": "charleston-municipal-golf-course.geojson",
+      "greens": 14,
+      "fairways": 4,
+      "bunkers": 41,
+      "holes": 18,
+      "water": 9,
+      "bbox": [
+        -80.00241,
+        32.75037,
+        -79.98987,
+        32.75846
+      ],
+      "source": "osm-overpass"
+    },
+    "cherokee-hills-ok": {
+      "file": "cherokee-hills-ok.geojson",
+      "greens": 19,
+      "fairways": 1,
+      "bunkers": 61,
+      "holes": 1,
+      "water": 0,
+      "bbox": [
+        -95.77342,
+        36.16298,
+        -95.76524,
+        36.17201
+      ],
+      "source": "osm-overpass"
+    },
+    "cherokee-run-golf-club": {
+      "file": "cherokee-run-golf-club.geojson",
+      "greens": 18,
+      "fairways": 11,
+      "bunkers": 71,
+      "holes": 17,
+      "water": 8,
+      "bbox": [
+        -83.94589,
+        33.67017,
+        -83.93288,
+        33.67999
+      ],
+      "source": "osm-existing"
+    },
+    "circling-raven": {
+      "file": "circling-raven.geojson",
+      "greens": 18,
+      "fairways": 14,
+      "bunkers": 45,
+      "holes": 16,
+      "water": 2,
+      "bbox": [
+        -116.9727,
+        47.41679,
+        -116.94403,
+        47.43057
+      ],
+      "source": "osm-overpass"
+    },
+    "coyote-moon": {
+      "file": "coyote-moon.geojson",
+      "greens": 20,
+      "fairways": 8,
+      "bunkers": 33,
+      "holes": 18,
+      "water": 3,
+      "bbox": [
+        -120.2119,
+        39.32976,
+        -120.19775,
+        39.33643
+      ],
+      "source": "osm-existing"
+    },
+    "darby-creek-golf-course": {
+      "file": "darby-creek-golf-course.geojson",
+      "greens": 18,
+      "fairways": 7,
+      "bunkers": 53,
+      "holes": 18,
+      "water": 4,
+      "bbox": [
+        -83.4054,
+        40.16476,
+        -83.39342,
+        40.17381
+      ],
+      "source": "osm-overpass"
+    },
+    "denison-golf-club-at-granville": {
+      "file": "denison-golf-club-at-granville.geojson",
+      "greens": 20,
+      "fairways": 1,
+      "bunkers": 60,
+      "holes": 18,
+      "water": 4,
+      "bbox": [
+        -82.51338,
+        40.06879,
+        -82.49865,
+        40.07713
+      ],
+      "source": "osm-overpass"
+    },
+    "eastmoreland": {
+      "file": "eastmoreland.geojson",
+      "greens": 20,
+      "fairways": 3,
+      "bunkers": 33,
+      "holes": 18,
+      "water": 1,
+      "bbox": [
+        -122.64086,
+        45.46468,
+        -122.63111,
+        45.48155
+      ],
+      "source": "osm-existing"
+    },
+    "edgewood-tahoe": {
+      "file": "edgewood-tahoe.geojson",
+      "greens": 29,
+      "fairways": 16,
+      "bunkers": 65,
+      "holes": 18,
+      "water": 3,
+      "bbox": [
+        -119.95085,
+        38.96179,
+        -119.93787,
+        38.9736
+      ],
+      "source": "osm-existing"
+    },
+    "finkbine-golf-course": {
+      "file": "finkbine-golf-course.geojson",
+      "greens": 26,
+      "fairways": 2,
+      "bunkers": 70,
+      "holes": 18,
+      "water": 7,
+      "bbox": [
+        -91.57365,
+        41.65623,
+        -91.56229,
+        41.66599
+      ],
+      "source": "osm-overpass"
+    },
+    "forest-dunes": {
+      "file": "forest-dunes.geojson",
+      "greens": 36,
+      "fairways": 6,
+      "bunkers": 155,
+      "holes": 25,
+      "water": 2,
+      "bbox": [
+        -84.54555,
+        44.5836,
+        -84.51375,
+        44.59503
+      ],
+      "source": "osm-overpass"
+    },
+    "grayhawk-raptor": {
+      "file": "grayhawk-raptor.geojson",
+      "greens": 25,
+      "fairways": 14,
+      "bunkers": 62,
+      "holes": 18,
+      "water": 2,
+      "bbox": [
+        -111.90117,
+        33.66017,
+        -111.89146,
+        33.67632
+      ],
+      "source": "osm-existing"
+    },
+    "half-moon-bay-ocean": {
+      "file": "half-moon-bay-ocean.geojson",
+      "greens": 18,
+      "fairways": 5,
+      "bunkers": 52,
+      "holes": 14,
+      "water": 7,
+      "bbox": [
+        -122.44334,
+        37.4304,
+        -122.4283,
+        37.44108
+      ],
+      "source": "osm-existing"
+    },
+    "harbour-town-golf-links": {
+      "file": "harbour-town-golf-links.geojson",
+      "greens": 47,
+      "fairways": 23,
+      "bunkers": 150,
+      "holes": 32,
+      "water": 24,
+      "bbox": [
+        -80.81539,
+        32.11966,
+        -80.79162,
+        32.13995
+      ],
+      "source": "osm-overpass"
+    },
+    "harding-park": {
+      "file": "harding-park.geojson",
+      "greens": 43,
+      "fairways": 19,
+      "bunkers": 60,
+      "holes": 26,
+      "water": 0,
+      "bbox": [
+        -122.49835,
+        37.71729,
+        -122.48494,
+        37.72642
+      ],
+      "source": "osm-existing"
+    },
+    "heron-lakes-great-blue": {
+      "file": "heron-lakes-great-blue.geojson",
+      "greens": 41,
+      "fairways": 3,
+      "bunkers": 161,
+      "holes": 35,
+      "water": 18,
+      "bbox": [
+        -122.71201,
+        45.5972,
+        -122.69344,
+        45.609
+      ],
+      "source": "osm-existing"
+    },
+    "heron-point-by-pete-dye": {
+      "file": "heron-point-by-pete-dye.geojson",
+      "greens": 31,
+      "fairways": 13,
+      "bunkers": 129,
+      "holes": 30,
+      "water": 11,
+      "bbox": [
+        -80.80283,
+        32.11765,
+        -80.77989,
+        32.13816
+      ],
+      "source": "osm-overpass"
+    },
+    "jekyll-island-pine-lakes": {
+      "file": "jekyll-island-pine-lakes.geojson",
+      "greens": 59,
+      "fairways": 57,
+      "bunkers": 120,
+      "holes": 53,
+      "water": 18,
+      "bbox": [
+        -81.42389,
+        31.05707,
+        -81.40526,
+        31.08019
+      ],
+      "source": "osm-overpass"
+    },
+    "kapalua-plantation": {
+      "file": "kapalua-plantation.geojson",
+      "greens": 20,
+      "fairways": 11,
+      "bunkers": 94,
+      "holes": 18,
+      "water": 0,
+      "bbox": [
+        -156.64786,
+        20.99643,
+        -156.63317,
+        21.011
+      ],
+      "source": "osm-overpass"
+    },
+    "kiawah-island-ocean-course": {
+      "file": "kiawah-island-ocean-course.geojson",
+      "greens": 10,
+      "fairways": 0,
+      "bunkers": 27,
+      "holes": 7,
+      "water": 2,
+      "bbox": [
+        -80.0362,
+        32.61014,
+        -80.01134,
+        32.61544
+      ],
+      "source": "osm-overpass"
+    },
+    "kiawah-island-osprey-point": {
+      "file": "kiawah-island-osprey-point.geojson",
+      "greens": 15,
+      "fairways": 20,
+      "bunkers": 27,
+      "holes": 0,
+      "water": 1,
+      "bbox": [
+        -80.06536,
+        32.60986,
+        -80.04171,
+        32.62196
+      ],
+      "source": "osm-overpass"
+    },
+    "las-vegas-paiute-wolf": {
+      "file": "las-vegas-paiute-wolf.geojson",
+      "greens": 19,
+      "fairways": 1,
+      "bunkers": 37,
+      "holes": 18,
+      "water": 1,
+      "bbox": [
+        -115.20585,
+        36.18115,
+        -115.19249,
+        36.1883
+      ],
+      "source": "osm-existing"
+    },
+    "legends-on-the-niagara-battlefield": {
+      "file": "legends-on-the-niagara-battlefield.geojson",
+      "greens": 56,
+      "fairways": 42,
+      "bunkers": 217,
+      "holes": 42,
+      "water": 10,
+      "bbox": [
+        -79.04523,
+        43.0361,
+        -79.02084,
+        43.05976
+      ],
+      "source": "osm-existing"
+    },
+    "leslie-park-golf-course": {
+      "file": "leslie-park-golf-course.geojson",
+      "greens": 19,
+      "fairways": 16,
+      "bunkers": 27,
+      "holes": 17,
+      "water": 4,
+      "bbox": [
+        -83.72771,
+        42.30198,
+        -83.71718,
+        42.313
+      ],
+      "source": "osm-existing"
+    },
+    "mauna-kea": {
+      "file": "mauna-kea.geojson",
+      "greens": 27,
+      "fairways": 9,
+      "bunkers": 111,
+      "holes": 24,
+      "water": 3,
+      "bbox": [
+        -155.82626,
+        19.99498,
+        -155.8122,
+        20.01148
+      ],
+      "source": "osm-overpass"
+    },
+    "mauna-lani-south": {
+      "file": "mauna-lani-south.geojson",
+      "greens": 25,
+      "fairways": 1,
+      "bunkers": 111,
+      "holes": 25,
+      "water": 13,
+      "bbox": [
+        -155.87973,
+        19.9279,
+        -155.85594,
+        19.94969
+      ],
+      "source": "osm-overpass"
+    },
+    "mid-pines-inn-golf-club": {
+      "file": "mid-pines-inn-golf-club.geojson",
+      "greens": 43,
+      "fairways": 8,
+      "bunkers": 83,
+      "holes": 29,
+      "water": 5,
+      "bbox": [
+        -79.40393,
+        35.18822,
+        -79.38157,
+        35.20418
+      ],
+      "source": "osm-overpass"
+    },
+    "ojai-valley-inn": {
+      "file": "ojai-valley-inn.geojson",
+      "greens": 19,
+      "fairways": 12,
+      "bunkers": 56,
+      "holes": 10,
+      "water": 0,
+      "bbox": [
+        -119.26255,
+        34.42973,
+        -119.25553,
+        34.44232
+      ],
+      "source": "osm-existing"
+    },
+    "papago-golf-club": {
+      "file": "papago-golf-club.geojson",
+      "greens": 21,
+      "fairways": 2,
+      "bunkers": 60,
+      "holes": 18,
+      "water": 2,
+      "bbox": [
+        -111.96497,
+        33.45196,
+        -111.95591,
+        33.46231
+      ],
+      "source": "osm-existing"
+    },
+    "pawleys-plantation-golf-club": {
+      "file": "pawleys-plantation-golf-club.geojson",
+      "greens": 14,
+      "fairways": 8,
+      "bunkers": 26,
+      "holes": 14,
+      "water": 0,
+      "bbox": [
+        -79.1561,
+        33.41432,
+        -79.13635,
+        33.42481
+      ],
+      "source": "osm-overpass"
+    },
+    "pga-west-stadium": {
+      "file": "pga-west-stadium.geojson",
+      "greens": 18,
+      "fairways": 5,
+      "bunkers": 92,
+      "holes": 18,
+      "water": 8,
+      "bbox": [
+        -116.26532,
+        33.64393,
+        -116.25287,
+        33.65569
+      ],
+      "source": "osm-existing"
+    },
+    "pine-needles-lodge-golf-club": {
+      "file": "pine-needles-lodge-golf-club.geojson",
+      "greens": 44,
+      "fairways": 9,
+      "bunkers": 94,
+      "holes": 33,
+      "water": 5,
+      "bbox": [
+        -79.40063,
+        35.18827,
+        -79.38083,
+        35.20931
+      ],
+      "source": "osm-overpass"
+    },
+    "presidio": {
+      "file": "presidio.geojson",
+      "greens": 20,
+      "fairways": 11,
+      "bunkers": 45,
+      "holes": 18,
+      "water": 0,
+      "bbox": [
+        -122.47309,
+        37.78858,
+        -122.45973,
+        37.79487
+      ],
+      "source": "osm-existing"
+    },
+    "quintero-golf-club": {
+      "file": "quintero-golf-club.geojson",
+      "greens": 12,
+      "fairways": 11,
+      "bunkers": 45,
+      "holes": 13,
+      "water": 2,
+      "bbox": [
+        -112.42713,
+        33.83984,
+        -112.40922,
+        33.84998
+      ],
+      "source": "osm-overpass"
+    },
+    "reynolds-lake-oconee-great-waters": {
+      "file": "reynolds-lake-oconee-great-waters.geojson",
+      "greens": 17,
+      "fairways": 14,
+      "bunkers": 48,
+      "holes": 15,
+      "water": 9,
+      "bbox": [
+        -83.24445,
+        33.38408,
+        -83.21977,
+        33.40274
+      ],
+      "source": "osm-overpass"
+    },
+    "royal-kaanapali": {
+      "file": "royal-kaanapali.geojson",
+      "greens": 1,
+      "fairways": 18,
+      "bunkers": 3,
+      "holes": 1,
+      "water": 10,
+      "bbox": [
+        -156.69345,
+        20.91029,
+        -156.68389,
+        20.92732
+      ],
+      "source": "osm-overpass"
+    },
+    "rustic-canyon": {
+      "file": "rustic-canyon.geojson",
+      "greens": 19,
+      "fairways": 11,
+      "bunkers": 70,
+      "holes": 18,
+      "water": 1,
+      "bbox": [
+        -118.87216,
+        34.30098,
+        -118.85912,
+        34.32226
+      ],
+      "source": "osm-existing"
+    },
+    "sandpiper": {
+      "file": "sandpiper.geojson",
+      "greens": 20,
+      "fairways": 4,
+      "bunkers": 66,
+      "holes": 18,
+      "water": 4,
+      "bbox": [
+        -119.91235,
+        34.42177,
+        -119.9006,
+        34.43104
+      ],
+      "source": "osm-existing"
+    },
+    "sea-island-plantation-course": {
+      "file": "sea-island-plantation-course.geojson",
+      "greens": 44,
+      "fairways": 19,
+      "bunkers": 105,
+      "holes": 33,
+      "water": 17,
+      "bbox": [
+        -81.41514,
+        31.13748,
+        -81.39903,
+        31.15097
+      ],
+      "source": "osm-overpass"
+    },
+    "sea-island-seaside-course": {
+      "file": "sea-island-seaside-course.geojson",
+      "greens": 44,
+      "fairways": 19,
+      "bunkers": 105,
+      "holes": 33,
+      "water": 17,
+      "bbox": [
+        -81.41514,
+        31.13748,
+        -81.39903,
+        31.15097
+      ],
+      "source": "osm-overpass"
+    },
+    "sedona-golf-resort": {
+      "file": "sedona-golf-resort.geojson",
+      "greens": 11,
+      "fairways": 4,
+      "bunkers": 50,
+      "holes": 9,
+      "water": 11,
+      "bbox": [
+        -111.77981,
+        34.77062,
+        -111.76345,
+        34.78354
+      ],
+      "source": "osm-overpass"
+    },
+    "streamsong-red": {
+      "file": "streamsong-red.geojson",
+      "greens": 9,
+      "fairways": 6,
+      "bunkers": 88,
+      "holes": 11,
+      "water": 7,
+      "bbox": [
+        -81.94682,
+        27.68219,
+        -81.92889,
+        27.68691
+      ],
+      "source": "osm-overpass"
+    },
+    "sugarloaf": {
+      "file": "sugarloaf.geojson",
+      "greens": 22,
+      "fairways": 18,
+      "bunkers": 64,
+      "holes": 18,
+      "water": 2,
+      "bbox": [
+        -70.33933,
+        45.06291,
+        -70.31909,
+        45.07569
+      ],
+      "source": "osm-overpass"
+    },
+    "sunday-river": {
+      "file": "sunday-river.geojson",
+      "greens": 19,
+      "fairways": 22,
+      "bunkers": 70,
+      "holes": 18,
+      "water": 0,
+      "bbox": [
+        -70.89964,
+        44.48278,
+        -70.88416,
+        44.49546
+      ],
+      "source": "osm-overpass"
+    },
+    "the-loop-at-forest-dunes": {
+      "file": "the-loop-at-forest-dunes.geojson",
+      "greens": 37,
+      "fairways": 6,
+      "bunkers": 155,
+      "holes": 25,
+      "water": 2,
+      "bbox": [
+        -84.54555,
+        44.5836,
+        -84.51375,
+        44.59503
+      ],
+      "source": "osm-overpass"
+    },
+    "the-virtues-golf-club": {
+      "file": "the-virtues-golf-club.geojson",
+      "greens": 18,
+      "fairways": 18,
+      "bunkers": 54,
+      "holes": 16,
+      "water": 3,
+      "bbox": [
+        -82.24739,
+        40.08386,
+        -82.21959,
+        40.09272
+      ],
+      "source": "osm-overpass"
+    },
+    "tobacco-road-golf-club": {
+      "file": "tobacco-road-golf-club.geojson",
+      "greens": 19,
+      "fairways": 8,
+      "bunkers": 133,
+      "holes": 18,
+      "water": 1,
+      "bbox": [
+        -79.21905,
+        35.39194,
+        -79.20801,
+        35.40515
+      ],
+      "source": "osm-existing"
+    },
+    "tpc-scottsdale-champions": {
+      "file": "tpc-scottsdale-champions.geojson",
+      "greens": 25,
+      "fairways": 9,
+      "bunkers": 72,
+      "holes": 18,
+      "water": 4,
+      "bbox": [
+        -111.92364,
+        33.63607,
+        -111.90814,
+        33.64406
+      ],
+      "source": "osm-existing"
+    },
+    "tpc-toronto-osprey-valley-hoot": {
+      "file": "tpc-toronto-osprey-valley-hoot.geojson",
+      "greens": 62,
+      "fairways": 64,
+      "bunkers": 307,
+      "holes": 18,
+      "water": 14,
+      "bbox": [
+        -80.06158,
+        43.83989,
+        -80.02702,
+        43.85914
+      ],
+      "source": "osm-existing"
+    },
+    "tpc-toronto-osprey-valley-north": {
+      "file": "tpc-toronto-osprey-valley-north.geojson",
+      "greens": 62,
+      "fairways": 64,
+      "bunkers": 307,
+      "holes": 18,
+      "water": 14,
+      "bbox": [
+        -80.06158,
+        43.83989,
+        -80.02702,
+        43.85914
+      ],
+      "source": "osm-existing"
+    },
+    "triggs-memorial": {
+      "file": "triggs-memorial.geojson",
+      "greens": 31,
+      "fairways": 2,
+      "bunkers": 74,
+      "holes": 27,
+      "water": 3,
+      "bbox": [
+        -71.46566,
+        41.82351,
+        -71.45476,
+        41.84127
+      ],
+      "source": "osm-overpass"
+    },
+    "troon-north-pinnacle": {
+      "file": "troon-north-pinnacle.geojson",
+      "greens": 37,
+      "fairways": 22,
+      "bunkers": 119,
+      "holes": 30,
+      "water": 4,
+      "bbox": [
+        -111.87676,
+        33.73734,
+        -111.84604,
+        33.75556
+      ],
+      "source": "osm-existing"
+    },
+    "true-blue-golf-club": {
+      "file": "true-blue-golf-club.geojson",
+      "greens": 31,
+      "fairways": 22,
+      "bunkers": 121,
+      "holes": 31,
+      "water": 12,
+      "bbox": [
+        -79.15916,
+        33.43305,
+        -79.13961,
+        33.45433
+      ],
+      "source": "osm-overpass"
+    },
+    "university-of-michigan-golf-course": {
+      "file": "university-of-michigan-golf-course.geojson",
+      "greens": 21,
+      "fairways": 6,
+      "bunkers": 57,
+      "holes": 18,
+      "water": 3,
+      "bbox": [
+        -83.74988,
+        42.25402,
+        -83.7405,
+        42.26303
+      ],
+      "source": "osm-existing"
+    },
+    "waikoloa-beach": {
+      "file": "waikoloa-beach.geojson",
+      "greens": 29,
+      "fairways": 4,
+      "bunkers": 110,
+      "holes": 29,
+      "water": 12,
+      "bbox": [
+        -155.88875,
+        19.91618,
+        -155.87202,
+        19.93787
+      ],
+      "source": "osm-overpass"
+    },
+    "we-ko-pa-saguaro": {
+      "file": "we-ko-pa-saguaro.geojson",
+      "greens": 38,
+      "fairways": 17,
+      "bunkers": 163,
+      "holes": 29,
+      "water": 2,
+      "bbox": [
+        -111.70075,
+        33.58147,
+        -111.68382,
+        33.5996
+      ],
+      "source": "osm-overpass"
+    },
+    "world-golf-village-slammer-and-squire": {
+      "file": "world-golf-village-slammer-and-squire.geojson",
+      "greens": 30,
+      "fairways": 7,
+      "bunkers": 83,
+      "holes": 17,
+      "water": 22,
+      "bbox": [
+        -81.47614,
+        29.97869,
+        -81.46495,
+        29.99669
+      ],
+      "source": "osm-overpass"
+    }
+  }
+}

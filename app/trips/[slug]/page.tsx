@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { tripFeeLine } from "@/lib/california100";
-import { loadHistory, loadTripScorecards } from "@/lib/load";
+import { loadHistory, loadTripLayoutsIndex, loadTripScorecards } from "@/lib/load";
 import { rankAllTrips, tripCourseSpread } from "@/lib/trip-ranking";
 import { SectionBar } from "../../section-bar";
 import { loadAllTrips } from "../bits";
@@ -62,15 +62,17 @@ export default async function UsTripDetailPage({
   const { all } = loadAllTrips();
   const history = loadHistory();
   const scorecardsFile = loadTripScorecards();
+  const layoutsIndex = loadTripLayoutsIndex();
   const t = all.bySlug.get(slug);
   if (!t) notFound();
 
   const scorecards: Record<string, NonNullable<typeof scorecardsFile>["scorecards"][string]> = {};
-  if (scorecardsFile) {
-    for (const c of t.courses) {
-      const sc = scorecardsFile.scorecards[c.slug];
-      if (sc) scorecards[c.slug] = sc;
-    }
+  const layouts: Record<string, NonNullable<typeof layoutsIndex>["layouts"][string]> = {};
+  for (const c of t.courses) {
+    const sc = scorecardsFile?.scorecards[c.slug];
+    if (sc) scorecards[c.slug] = sc;
+    const lo = layoutsIndex?.layouts[c.slug];
+    if (lo) layouts[c.slug] = lo;
   }
 
   const rankings = rankAllTrips(all.trips);
@@ -105,6 +107,7 @@ export default async function UsTripDetailPage({
         score={score}
         totalTrips={all.trips.length}
         scorecards={scorecards}
+        layouts={layouts}
         moreInState={moreInState}
         nearbyTrips={nearbyTrips}
       />

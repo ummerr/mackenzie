@@ -5,6 +5,7 @@ import {
   tripCourseSpread,
   type TripScoreBreakdown,
 } from "@/lib/trip-ranking";
+import type { TripLayoutMeta } from "@/lib/trip-layouts";
 import type { CourseScorecard } from "@/lib/trip-scorecards";
 import {
   US_REGION_LABEL,
@@ -16,7 +17,7 @@ import { ShareTrip } from "../california/share";
 import { WeekendBudgetEstimator } from "./budget-estimator";
 import { CourseScorecardPanel } from "./course-scorecard";
 import { TripTravelBadge } from "./travel-badge";
-import { UnifiedFromAbove, UnifiedTripMap } from "./trip-map";
+import { UnifiedTripMap } from "./trip-map";
 
 export const usTripPath = (slug: string) => `/trips/${slug}`;
 
@@ -166,6 +167,7 @@ export function UsTripFull({
   score = null,
   totalTrips = 101,
   scorecards = {},
+  layouts = {},
   moreInState,
   nearbyTrips,
 }: {
@@ -173,6 +175,7 @@ export function UsTripFull({
   score?: TripScoreBreakdown | null;
   totalTrips?: number;
   scorecards?: Record<string, CourseScorecard>;
+  layouts?: Record<string, TripLayoutMeta>;
   moreInState: UnifiedTripView[];
   nearbyTrips: UnifiedTripView[];
 }) {
@@ -211,16 +214,14 @@ export function UsTripFull({
     </>
   );
 
-  const courseCells = t.courses.map((c, i) => ({
-    c,
-    ph: photos.byCourse[c.slug]?.[0] ?? null,
-    stop: stops[i + 1] ?? null,
-    hasScorecard: Boolean(scorecards[c.slug]),
-  }));
-  const fallbackVisualCells = courseCells.filter(
-    (x) => x.ph || (!x.hasScorecard && x.stop && x.stop.precision === "course_feature"),
-  );
-  const showCoursePictures = fallbackVisualCells.length > 0;
+  const coursePhotoCells = t.courses
+    .map((c, i) => ({
+      c,
+      idx: i,
+      ph: photos.byCourse[c.slug]?.[0] ?? null,
+    }))
+    .filter((x): x is { c: UnifiedCourseRow; idx: number; ph: Photo } => x.ph !== null);
+  const showCoursePictures = coursePhotoCells.length > 0;
 
   return (
     <article>
@@ -334,11 +335,13 @@ export function UsTripFull({
             {c.highlight && (
               <p className="mt-1.5 pl-10 text-[13px] leading-5 text-ink-2">{c.highlight}</p>
             )}
-            {scorecards[c.slug] && (
+            {(scorecards[c.slug] || layouts[c.slug] || stops[i + 1]?.precision === "course_feature") && (
               <div className="pl-0 sm:pl-10">
                 <CourseScorecardPanel
+                  slug={c.slug}
                   name={c.name}
-                  scorecard={scorecards[c.slug]}
+                  scorecard={scorecards[c.slug] ?? null}
+                  layoutMeta={layouts[c.slug] ?? null}
                   expectedYards={c.tee.yards}
                   mapPoint={stops[i + 1]?.point ?? null}
                   mapPrecision={stops[i + 1]?.precision ?? null}
@@ -352,38 +355,22 @@ export function UsTripFull({
       {showCoursePictures && (
         <div
           className={`mt-4 grid grid-cols-1 gap-3 ${
-            fallbackVisualCells.length === 1
-              ? "max-w-sm"
-              : fallbackVisualCells.length === 2
+            coursePhotoCells.length === 1
+              ? "max-w-md"
+              : coursePhotoCells.length === 2
                 ? "sm:grid-cols-2"
                 : "sm:grid-cols-3"
           }`}
         >
-          {fallbackVisualCells.map(({ c, ph, stop }) => {
-            const idx = t.courses.findIndex((x) => x.slug === c.slug);
-            return (
-              <div key={c.slug}>
-                {ph ? (
-                  <UnifiedPicture basePath={photos.basePath} ph={ph} />
-                ) : stop && stop.precision === "course_feature" ? (
-                  <UnifiedFromAbove
-                    point={stop.point}
-                    name={c.name}
-                    precision={stop.precision}
-                  />
-                ) : (
-                  <div className="flex aspect-[4/3] items-end border bg-paper-2 p-3 font-mono text-[10px] leading-4 text-ink-3 rule">
-                    {c.locality}, {c.state}
-                  </div>
-                )}
-                <p className="mt-1.5 font-mono text-[11px] text-ink-1">
-                  <span className="text-ink-3">{c.caRank ? `#${c.caRank}` : `0${idx + 1}`}</span>{" "}
-                  {c.name}
-                  {!ph && " · Aerial GPS (no published scorecard)"}
-                </p>
-              </div>
-            );
-          })}
+          {coursePhotoCells.map(({ c, idx, ph }) => (
+            <div key={c.slug}>
+              <UnifiedPicture basePath={photos.basePath} ph={ph} />
+              <p className="mt-1.5 font-mono text-[11px] text-ink-1">
+                <span className="text-ink-3">{c.caRank ? `#${c.caRank}` : `0${idx + 1}`}</span>{" "}
+                {c.name}
+              </p>
+            </div>
+          ))}
         </div>
       )}
 
