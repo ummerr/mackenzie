@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { feeLine, tripFeeLine } from "@/lib/california100";
 import { loadHistory } from "@/lib/load";
-import { parseDriveMinutes, rankAllTrips } from "@/lib/trip-ranking";
+import { parseDriveMinutes, rankAllTrips, tripCourseSpread } from "@/lib/trip-ranking";
 import { LocationBar } from "../location-bar";
 import { SectionBar } from "../section-bar";
 import { ShareButton } from "../share-button";
@@ -83,6 +83,7 @@ export default async function UsTripsPage({
     const directions = unifiedDirectionsUrl(t.stops);
     const pitch = buildUnifiedPitch(t, directions);
     const score = rankings.get(t.trip.slug)!;
+    const spread = tripCourseSpread(t.stops);
     return {
       slug: t.trip.slug,
       state: t.trip.state,
@@ -94,6 +95,9 @@ export default async function UsTripsPage({
       score: score.total,
       scoreTier: score.tier,
       components: score.components,
+      spreadMiles: spread.maxMiles,
+      spreadLabel: spread.label,
+      tightLoop: spread.tight,
       title: t.trip.title,
       tagline: t.trip.tagline,
       story: t.trip.story,

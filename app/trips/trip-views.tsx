@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { feeLine, photoCredit, teeLine, tripFeeLine, type Photo } from "@/lib/california100";
-import { parseDriveMinutes, type TripScoreBreakdown } from "@/lib/trip-ranking";
+import {
+  parseDriveMinutes,
+  tripCourseSpread,
+  type TripScoreBreakdown,
+} from "@/lib/trip-ranking";
 import {
   US_REGION_LABEL,
   type UnifiedCourseRow,
@@ -8,6 +12,7 @@ import {
   type UnifiedTripView,
 } from "@/lib/us-trips";
 import { ShareTrip } from "../california/share";
+import { WeekendBudgetEstimator } from "./budget-estimator";
 import { TripTravelBadge } from "./travel-badge";
 import { UnifiedFromAbove, UnifiedTripMap } from "./trip-map";
 
@@ -172,6 +177,7 @@ export function UsTripFull({
   const dirs = unifiedDirectionsUrl(stops);
   const pitch = buildUnifiedPitch(t, dirs);
   const firstStop = stops.find((s) => s.kind === "course") ?? stops[0] ?? null;
+  const spread = tripCourseSpread(stops);
 
   const title = (
     <>
@@ -233,6 +239,7 @@ export function UsTripFull({
             <span>Value {score.components.value.toFixed(1)}/10</span>
             <span>Logistics {score.components.logistics.toFixed(1)}/10</span>
             <span>Season {score.components.season.toFixed(1)}/10</span>
+            <span className="text-ink-0">{spread.label}</span>
           </span>
         </div>
       )}
@@ -398,6 +405,14 @@ export function UsTripFull({
           ))}
         </ol>
       )}
+
+      <WeekendBudgetEstimator
+        title={trip.title}
+        nights={trip.nights}
+        rounds={t.courses.length}
+        feeLow={t.fee.low}
+        feeHigh={t.fee.high}
+      />
 
       {(moreInState.length > 0 || nearbyTrips.length > 0) && (
         <section className="rule-broadsheet mt-12">

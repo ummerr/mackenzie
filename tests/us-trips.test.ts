@@ -227,9 +227,8 @@ describe("joinAllUsTrips", () => {
 });
 
 describe("trip power ranking & location tailoring", async () => {
-  const { estimateTravel, personalizedTripScore, rankAllTrips } = await import(
-    "../lib/trip-ranking"
-  );
+  const { estimateTravel, MONTHS, personalizedTripScore, rankAllTrips, tripCourseSpread } =
+    await import("../lib/trip-ranking");
 
   it("ranks all 101 trips #1..#101 with unique contiguous ranks", () => {
     const { all } = loadAllTrips();
@@ -261,4 +260,34 @@ describe("trip power ranking & location tailoring", async () => {
 
     expect(personalizedTripScore(85, drive)).toBeGreaterThan(personalizedTripScore(85, flight));
   });
+
+  it("computes course spread labels and tight-loop classification across all 101 trips", () => {
+    const { all } = loadAllTrips();
+    const bandon = all.bySlug.get("bandon-dunes-pilgrimage")!;
+    const bandonSpread = tripCourseSpread(bandon.stops);
+    expect(bandonSpread.maxMiles).toBeLessThanOrEqual(5);
+    expect(bandonSpread.label).toBe("Same resort");
+    expect(bandonSpread.tight).toBe(true);
+
+    let tightCount = 0;
+    for (const trip of all.trips) {
+      const spread = tripCourseSpread(trip.stops);
+      expect(spread.maxMiles).toBeGreaterThanOrEqual(0);
+      expect(spread.maxMiles).toBeLessThanOrEqual(160);
+      expect(spread.tight).toBe(spread.maxMiles <= 35);
+      if (spread.tight) tightCount += 1;
+    }
+    expect(tightCount).toBeGreaterThan(40);
+  });
+
+  it("maps all 12 calendar months to valid trip seasons", () => {
+    expect(MONTHS).toHaveLength(12);
+    const validSeasons = new Set(["spring", "summer", "fall", "winter"]);
+    MONTHS.forEach((m, idx) => {
+      expect(m.index).toBe(idx);
+      expect(m.short.length).toBe(3);
+      expect(validSeasons.has(m.season)).toBe(true);
+    });
+  });
 });
+

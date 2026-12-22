@@ -309,3 +309,52 @@ export function estimateTravel(
 export function personalizedTripScore(overallScore: number, travel: TravelEstimate): number {
   return Number((overallScore * 0.72 + travel.reachScore * 10 * 0.28).toFixed(1));
 }
+
+export interface TripSpread {
+  /** Longest straight-line distance in miles between any two courses in the trip. */
+  maxMiles: number;
+  /** Human-readable compactness tag. */
+  label: string;
+  /** True when all courses sit within 30 straight-line miles of each other. */
+  tight: boolean;
+}
+
+/** Measure how tightly clustered a trip's courses are from their geocoded stops. */
+export function tripCourseSpread(stops: UnifiedTripView["stops"]): TripSpread {
+  const courses = stops.filter((s) => s.kind === "course");
+  let max = 0;
+  for (let i = 0; i < courses.length; i++) {
+    for (let j = i + 1; j < courses.length; j++) {
+      const d = haversineMiles(courses[i].point, courses[j].point);
+      if (d > max) max = d;
+    }
+  }
+  const maxMiles = Math.round(max);
+  const label =
+    maxMiles <= 5
+      ? "Same resort"
+      : maxMiles <= 15
+        ? `Ultra-tight (${maxMiles} mi)`
+        : maxMiles <= 35
+          ? `Tight loop (${maxMiles} mi)`
+          : maxMiles <= 70
+            ? `Regional (${maxMiles} mi)`
+            : `Road trip (${maxMiles} mi)`;
+  return { maxMiles, label, tight: maxMiles <= 35 };
+}
+
+export const MONTHS: readonly { index: number; short: string; name: string; season: "spring" | "summer" | "fall" | "winter" }[] = [
+  { index: 0, short: "Jan", name: "January", season: "winter" },
+  { index: 1, short: "Feb", name: "February", season: "winter" },
+  { index: 2, short: "Mar", name: "March", season: "spring" },
+  { index: 3, short: "Apr", name: "April", season: "spring" },
+  { index: 4, short: "May", name: "May", season: "spring" },
+  { index: 5, short: "Jun", name: "June", season: "summer" },
+  { index: 6, short: "Jul", name: "July", season: "summer" },
+  { index: 7, short: "Aug", name: "August", season: "summer" },
+  { index: 8, short: "Sep", name: "September", season: "fall" },
+  { index: 9, short: "Oct", name: "October", season: "fall" },
+  { index: 10, short: "Nov", name: "November", season: "fall" },
+  { index: 11, short: "Dec", name: "December", season: "winter" },
+];
+
