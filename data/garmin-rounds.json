@@ -1,8 +1,8 @@
 {
   "source": "garmin-connect",
   "adapter": "parse-garmin-export.mjs",
-  "capturedAt": "2026-12-21T20:00:22.160Z",
-  "rawFile": "raw/garmin-export-2026-09-09.json + raw/garmin-export-2026-09-16-1610.json + raw/garmin-export-2026-09-29-1514.json + raw/garmin-export-2026-10-06-1604.json + raw/garmin-export-2026-10-15-1616.json + raw/garmin-export-2026-10-19-1512.json + raw/garmin-export-2026-12-11-0400.json + raw/garmin-export-2026-12-18-1635.json + raw/garmin-export-2026-12-21-2000.json",
+  "capturedAt": "2026-12-28T21:17:06.707Z",
+  "rawFile": "raw/garmin-export-2026-09-09.json + raw/garmin-export-2026-09-16-1610.json + raw/garmin-export-2026-09-29-1514.json + raw/garmin-export-2026-10-06-1604.json + raw/garmin-export-2026-10-15-1616.json + raw/garmin-export-2026-10-19-1512.json + raw/garmin-export-2026-12-11-0400.json + raw/garmin-export-2026-12-18-1635.json + raw/garmin-export-2026-12-21-2000.json + raw/garmin-export-2026-12-28-2117.json",
   "userId": 134747949,
   "clubs": [
     {
@@ -33802,36 +33802,2544 @@
         }
       ],
       "flags": []
+    },
+    {
+      "scorecardId": "395628513",
+      "date": "2026-12-27",
+      "startTimeRaw": "2026-12-27T07:28:58-10:00",
+      "roundType": "ALL",
+      "courseName": "Hualalai Golf Club ~ Ke'olu Course",
+      "teeBox": "Regular",
+      "teeBoxRating": 69.7,
+      "teeBoxSlope": 125,
+      "holePars": "453454344434543445",
+      "holesRecorded": 18,
+      "totals": {
+        "strokes": 79,
+        "putts": null,
+        "shots": 40
+      },
+      "holes": [
+        {
+          "number": 1,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "RIGHT",
+          "par": 4,
+          "pin": {
+            "lat": 19.81406,
+            "lon": -155.987541
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 211.26,
+              "yards": 231,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 384,
+                "y": 615
+              },
+              "endMap": {
+                "x": 420,
+                "y": 309
+              },
+              "startGeo": {
+                "lat": 19.813887,
+                "lon": -155.984161
+              },
+              "endGeo": {
+                "lat": 19.814263,
+                "lon": -155.986138
+              },
+              "raw": {
+                "id": 11097371946,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798393135000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 1,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236388884,
+                  "lon": -1860963526,
+                  "x": 384,
+                  "y": 615,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236393362,
+                  "lon": -1860987117,
+                  "x": 420,
+                  "y": 309,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 211.26,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "8 Iron",
+              "clubId": 950232115,
+              "shotType": "APPROACH",
+              "meters": 149.754,
+              "yards": 163.8,
+              "startLie": "Rough",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 420,
+                "y": 309
+              },
+              "endMap": {
+                "x": 332,
+                "y": 109
+              },
+              "startGeo": {
+                "lat": 19.814263,
+                "lon": -155.986138
+              },
+              "endGeo": {
+                "lat": 19.813828,
+                "lon": -155.987492
+              },
+              "raw": {
+                "id": 11097371921,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798393260000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232115,
+                "holeNumber": 1,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236393362,
+                  "lon": -1860987117,
+                  "x": 420,
+                  "y": 309,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236388180,
+                  "lon": -1861003263,
+                  "x": 332,
+                  "y": 109,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 149.754,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": "Lob Wedge",
+              "clubId": 950232120,
+              "shotType": "CHIP",
+              "meters": 26.3093,
+              "yards": 28.8,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 332,
+                "y": 109
+              },
+              "endMap": {
+                "x": 369,
+                "y": 99
+              },
+              "startGeo": {
+                "lat": 19.813828,
+                "lon": -155.987492
+              },
+              "endGeo": {
+                "lat": 19.81406,
+                "lon": -155.987541
+              },
+              "raw": {
+                "id": 11097371913,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798393463000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232120,
+                "holeNumber": 1,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236388180,
+                  "lon": -1861003263,
+                  "x": 332,
+                  "y": 109,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236390944,
+                  "lon": -1861003856,
+                  "x": 369,
+                  "y": 99,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 26.3093,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "strokes": 5,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 5,
+          "pin": {
+            "lat": 19.817057,
+            "lon": -155.991894
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 268.532,
+              "yards": 293.7,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 359,
+                "y": 594
+              },
+              "endMap": {
+                "x": 348,
+                "y": 307
+              },
+              "startGeo": {
+                "lat": 19.813547,
+                "lon": -155.989299
+              },
+              "endGeo": {
+                "lat": 19.815402,
+                "lon": -155.990938
+              },
+              "raw": {
+                "id": 11097371912,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798393831000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 2,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236384823,
+                  "lon": -1861024824,
+                  "x": 359,
+                  "y": 594,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236406952,
+                  "lon": -1861044382,
+                  "x": 348,
+                  "y": 307,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 268.532,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "5 Iron",
+              "clubId": 950232112,
+              "shotType": "APPROACH",
+              "meters": 209.757,
+              "yards": 229.4,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 348,
+                "y": 307
+              },
+              "endMap": {
+                "x": 383,
+                "y": 86
+              },
+              "startGeo": {
+                "lat": 19.815402,
+                "lon": -155.990938
+              },
+              "endGeo": {
+                "lat": 19.817057,
+                "lon": -155.991894
+              },
+              "raw": {
+                "id": 11097371924,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798394150000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232112,
+                "holeNumber": 2,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236406952,
+                  "lon": -1861044382,
+                  "x": 348,
+                  "y": 307,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236426704,
+                  "lon": -1861055792,
+                  "x": 383,
+                  "y": 86,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 209.757,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": null,
+          "par": 3,
+          "pin": {
+            "lat": 19.816122,
+            "lon": -155.989573
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "7 Iron",
+              "clubId": 950232114,
+              "shotType": "APPROACH",
+              "meters": 138.481,
+              "yards": 151.4,
+              "startLie": "TeeBox",
+              "endLie": "Bunker",
+              "startMap": {
+                "x": 339,
+                "y": 556
+              },
+              "endMap": {
+                "x": 398,
+                "y": 179
+              },
+              "startGeo": {
+                "lat": 19.81705,
+                "lon": -155.990623
+              },
+              "endGeo": {
+                "lat": 19.816078,
+                "lon": -155.989798
+              },
+              "raw": {
+                "id": 11097371919,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798394605000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232114,
+                "holeNumber": 3,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236426615,
+                  "lon": -1861040619,
+                  "x": 339,
+                  "y": 556,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236415016,
+                  "lon": -1861030777,
+                  "x": 398,
+                  "y": 179,
+                  "lie": "Bunker",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 138.481,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Sand Wedge",
+              "clubId": 950232119,
+              "shotType": "CHIP",
+              "meters": 21.0192,
+              "yards": 23,
+              "startLie": "Bunker",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 398,
+                "y": 179
+              },
+              "endMap": {
+                "x": 394,
+                "y": 122
+              },
+              "startGeo": {
+                "lat": 19.816078,
+                "lon": -155.989798
+              },
+              "endGeo": {
+                "lat": 19.815959,
+                "lon": -155.989641
+              },
+              "raw": {
+                "id": 11097371932,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798394740000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232119,
+                "holeNumber": 3,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236415016,
+                  "lon": -1861030777,
+                  "x": 398,
+                  "y": 179,
+                  "lie": "Bunker",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236413604,
+                  "lon": -1861028911,
+                  "x": 394,
+                  "y": 122,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 21.0192,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 4,
+          "pin": {
+            "lat": 19.819059,
+            "lon": -155.989119
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "3 Hybrid",
+              "clubId": 955153681,
+              "shotType": "TEE",
+              "meters": 228.649,
+              "yards": 250.1,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 389,
+                "y": 548
+              },
+              "endMap": {
+                "x": 355,
+                "y": 223
+              },
+              "startGeo": {
+                "lat": 19.816235,
+                "lon": -155.988899
+              },
+              "endGeo": {
+                "lat": 19.818284,
+                "lon": -155.989048
+              },
+              "raw": {
+                "id": 11097371935,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798395087000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 955153681,
+                "holeNumber": 4,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236416887,
+                  "lon": -1861020050,
+                  "x": 389,
+                  "y": 548,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236441335,
+                  "lon": -1861021827,
+                  "x": 355,
+                  "y": 223,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 228.649,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Sand Wedge",
+              "clubId": 950232119,
+              "shotType": "APPROACH",
+              "meters": 76.5919,
+              "yards": 83.8,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 355,
+                "y": 223
+              },
+              "endMap": {
+                "x": 331,
+                "y": 116
+              },
+              "startGeo": {
+                "lat": 19.818284,
+                "lon": -155.989048
+              },
+              "endGeo": {
+                "lat": 19.818961,
+                "lon": -155.989179
+              },
+              "raw": {
+                "id": 11097371914,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798395176000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232119,
+                "holeNumber": 4,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236441335,
+                  "lon": -1861021827,
+                  "x": 355,
+                  "y": 223,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236449409,
+                  "lon": -1861023401,
+                  "x": 331,
+                  "y": 116,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 76.5919,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 5,
+          "pin": {
+            "lat": 19.820821,
+            "lon": -155.994213
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 244.73,
+              "yards": 267.6,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 382,
+                "y": 583
+              },
+              "endMap": {
+                "x": 383,
+                "y": 296
+              },
+              "startGeo": {
+                "lat": 19.820782,
+                "lon": -155.990162
+              },
+              "endGeo": {
+                "lat": 19.820929,
+                "lon": -155.992494
+              },
+              "raw": {
+                "id": 11097371941,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798395649000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 5,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236471143,
+                  "lon": -1861035127,
+                  "x": 382,
+                  "y": 583,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236472894,
+                  "lon": -1861062945,
+                  "x": 383,
+                  "y": 296,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 244.73,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "5 Iron",
+              "clubId": 950232112,
+              "shotType": "APPROACH",
+              "meters": 180.718,
+              "yards": 197.6,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 383,
+                "y": 296
+              },
+              "endMap": {
+                "x": 355,
+                "y": 86
+              },
+              "startGeo": {
+                "lat": 19.820929,
+                "lon": -155.992491
+              },
+              "endGeo": {
+                "lat": 19.820821,
+                "lon": -155.994213
+              },
+              "raw": {
+                "id": 11097371943,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798396025000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232112,
+                "holeNumber": 5,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236472892,
+                  "lon": -1861062914,
+                  "x": 383,
+                  "y": 296,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236471600,
+                  "lon": -1861083456,
+                  "x": 355,
+                  "y": 86,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 180.718,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "strokes": 5,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 4,
+          "pin": {
+            "lat": 19.819918,
+            "lon": -155.991409
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "3 Hybrid",
+              "clubId": 955153681,
+              "shotType": "TEE",
+              "meters": 174.338,
+              "yards": 190.7,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 372,
+                "y": 571
+              },
+              "endMap": {
+                "x": 446,
+                "y": 265
+              },
+              "startGeo": {
+                "lat": 19.819961,
+                "lon": -155.993855
+              },
+              "endGeo": {
+                "lat": 19.819361,
+                "lon": -155.992317
+              },
+              "raw": {
+                "id": 11097371934,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798396560000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 955153681,
+                "holeNumber": 6,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236461340,
+                  "lon": -1861079177,
+                  "x": 372,
+                  "y": 571,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236454185,
+                  "lon": -1861060830,
+                  "x": 446,
+                  "y": 265,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 174.338,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": null,
+              "clubId": 0,
+              "shotType": "APPROACH",
+              "meters": 107.259,
+              "yards": 117.3,
+              "startLie": "Fairway",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 446,
+                "y": 265
+              },
+              "endMap": {
+                "x": 288,
+                "y": 152
+              },
+              "startGeo": {
+                "lat": 19.819361,
+                "lon": -155.992317
+              },
+              "endGeo": {
+                "lat": 19.820047,
+                "lon": -155.991597
+              },
+              "raw": {
+                "id": 11097371945,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798396659000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 6,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236454185,
+                  "lon": -1861060830,
+                  "x": 446,
+                  "y": 265,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236462369,
+                  "lon": -1861052249,
+                  "x": 288,
+                  "y": 152,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 107.259,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": "Sand Wedge",
+              "clubId": 950232119,
+              "shotType": "CHIP",
+              "meters": 27.1097,
+              "yards": 29.6,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 288,
+                "y": 152
+              },
+              "endMap": {
+                "x": 310,
+                "y": 108
+              },
+              "startGeo": {
+                "lat": 19.820047,
+                "lon": -155.991597
+              },
+              "endGeo": {
+                "lat": 19.819907,
+                "lon": -155.991385
+              },
+              "raw": {
+                "id": 11097371909,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798396851000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232119,
+                "holeNumber": 6,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236462369,
+                  "lon": -1861052249,
+                  "x": 288,
+                  "y": 152,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236460704,
+                  "lon": -1861049718,
+                  "x": 310,
+                  "y": 108,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 27.1097,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "strokes": 2,
+          "putts": null,
+          "fairwayShotOutcome": null,
+          "par": 3,
+          "pin": {
+            "lat": 19.8201,
+            "lon": -155.989789
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Pitching Wedge",
+              "clubId": 950232117,
+              "shotType": "APPROACH",
+              "meters": 114.451,
+              "yards": 125.2,
+              "startLie": "TeeBox",
+              "endLie": "Green",
+              "startMap": {
+                "x": 343,
+                "y": 516
+              },
+              "endMap": {
+                "x": 398,
+                "y": 182
+              },
+              "startGeo": {
+                "lat": 19.819677,
+                "lon": -155.990892
+              },
+              "endGeo": {
+                "lat": 19.81995,
+                "lon": -155.989838
+              },
+              "raw": {
+                "id": 11097371937,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798397312000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232117,
+                "holeNumber": 7,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236457953,
+                  "lon": -1861043833,
+                  "x": 343,
+                  "y": 516,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236461212,
+                  "lon": -1861031263,
+                  "x": 398,
+                  "y": 182,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 114.451,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "strokes": 3,
+          "putts": null,
+          "fairwayShotOutcome": "LEFT",
+          "par": 4,
+          "pin": {
+            "lat": 19.817615,
+            "lon": -155.986458
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 190.902,
+              "yards": 208.8,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 376,
+                "y": 537
+              },
+              "endMap": {
+                "x": 341,
+                "y": 293
+              },
+              "startGeo": {
+                "lat": 19.820068,
+                "lon": -155.988467
+              },
+              "endGeo": {
+                "lat": 19.81879,
+                "lon": -155.987251
+              },
+              "raw": {
+                "id": 11097371911,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798397650000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 8,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236462618,
+                  "lon": -1861014904,
+                  "x": 376,
+                  "y": 537,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236447376,
+                  "lon": -1861000396,
+                  "x": 341,
+                  "y": 293,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 190.902,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "6 Iron",
+              "clubId": 950232113,
+              "shotType": "APPROACH",
+              "meters": 149.714,
+              "yards": 163.7,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 341,
+                "y": 293
+              },
+              "endMap": {
+                "x": 359,
+                "y": 100
+              },
+              "startGeo": {
+                "lat": 19.81879,
+                "lon": -155.987251
+              },
+              "endGeo": {
+                "lat": 19.817606,
+                "lon": -155.986574
+              },
+              "raw": {
+                "id": 11097371916,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798397881000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232113,
+                "holeNumber": 8,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236447376,
+                  "lon": -1861000396,
+                  "x": 341,
+                  "y": 293,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236433247,
+                  "lon": -1860992313,
+                  "x": 359,
+                  "y": 100,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 149.714,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "strokes": 5,
+          "putts": null,
+          "fairwayShotOutcome": "LEFT",
+          "par": 4,
+          "pin": {
+            "lat": 19.815025,
+            "lon": -155.984484
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "3 Hybrid",
+              "clubId": 955153681,
+              "shotType": "TEE",
+              "meters": 165.467,
+              "yards": 181,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 345,
+                "y": 524
+              },
+              "endMap": {
+                "x": 359,
+                "y": 279
+              },
+              "startGeo": {
+                "lat": 19.817443,
+                "lon": -155.985462
+              },
+              "endGeo": {
+                "lat": 19.81607,
+                "lon": -155.984855
+              },
+              "raw": {
+                "id": 11097371928,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798398290000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 955153681,
+                "holeNumber": 9,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236431302,
+                  "lon": -1860979048,
+                  "x": 345,
+                  "y": 524,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236414929,
+                  "lon": -1860971807,
+                  "x": 359,
+                  "y": 279,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 165.467,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Pitching Wedge",
+              "clubId": 950232117,
+              "shotType": "APPROACH",
+              "meters": 122.638,
+              "yards": 134.1,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 359,
+                "y": 279
+              },
+              "endMap": {
+                "x": 385,
+                "y": 99
+              },
+              "startGeo": {
+                "lat": 19.81607,
+                "lon": -155.984855
+              },
+              "endGeo": {
+                "lat": 19.81502,
+                "lon": -155.984502
+              },
+              "raw": {
+                "id": 11097371939,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798398557000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232117,
+                "holeNumber": 9,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236414929,
+                  "lon": -1860971807,
+                  "x": 359,
+                  "y": 279,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236402395,
+                  "lon": -1860967602,
+                  "x": 385,
+                  "y": 99,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 122.638,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "RIGHT",
+          "par": 4,
+          "pin": {
+            "lat": 19.817083,
+            "lon": -155.979172
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": null,
+              "clubId": 0,
+              "shotType": "TEE",
+              "meters": 169.77,
+              "yards": 185.7,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 369,
+                "y": 568
+              },
+              "endMap": {
+                "x": 425,
+                "y": 340
+              },
+              "startGeo": {
+                "lat": 19.815033,
+                "lon": -155.981628
+              },
+              "endGeo": {
+                "lat": 19.815628,
+                "lon": -155.980135
+              },
+              "raw": {
+                "id": 11097371918,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798398969000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 10,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236402556,
+                  "lon": -1860933305,
+                  "x": 369,
+                  "y": 568,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236409649,
+                  "lon": -1860915495,
+                  "x": 425,
+                  "y": 340,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 169.77,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "6 Iron",
+              "clubId": 950232113,
+              "shotType": "UNKNOWN",
+              "meters": 166.061,
+              "yards": 181.6,
+              "startLie": "Rough",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 425,
+                "y": 340
+              },
+              "endMap": {
+                "x": 385,
+                "y": 114
+              },
+              "startGeo": {
+                "lat": 19.815628,
+                "lon": -155.980135
+              },
+              "endGeo": {
+                "lat": 19.816717,
+                "lon": -155.979051
+              },
+              "raw": {
+                "id": 11097371917,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798399141000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232113,
+                "holeNumber": 10,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236409649,
+                  "lon": -1860915495,
+                  "x": 425,
+                  "y": 340,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236422644,
+                  "lon": -1860902569,
+                  "x": 385,
+                  "y": 114,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 166.061,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "UNKNOWN",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": "Lob Wedge",
+              "clubId": 950232120,
+              "shotType": "CHIP",
+              "meters": 23.4497,
+              "yards": 25.6,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 385,
+                "y": 114
+              },
+              "endMap": {
+                "x": 353,
+                "y": 110
+              },
+              "startGeo": {
+                "lat": 19.816717,
+                "lon": -155.979051
+              },
+              "endGeo": {
+                "lat": 19.816901,
+                "lon": -155.979161
+              },
+              "raw": {
+                "id": 11097371930,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798399229000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232120,
+                "holeNumber": 10,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236422644,
+                  "lon": -1860902569,
+                  "x": 385,
+                  "y": 114,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236424836,
+                  "lon": -1860903876,
+                  "x": 353,
+                  "y": 110,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 23.4497,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": null,
+          "par": 3,
+          "pin": {
+            "lat": 19.819224,
+            "lon": -155.977735
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "9 Iron",
+              "clubId": 950232116,
+              "shotType": "APPROACH",
+              "meters": 110.809,
+              "yards": 121.2,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 374,
+                "y": 435
+              },
+              "endMap": {
+                "x": 301,
+                "y": 178
+              },
+              "startGeo": {
+                "lat": 19.818203,
+                "lon": -155.978262
+              },
+              "endGeo": {
+                "lat": 19.819166,
+                "lon": -155.977997
+              },
+              "raw": {
+                "id": 11097371907,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798399627000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232116,
+                "holeNumber": 11,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236440367,
+                  "lon": -1860893151,
+                  "x": 374,
+                  "y": 435,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236451864,
+                  "lon": -1860889988,
+                  "x": 301,
+                  "y": 178,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 110.809,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Lob Wedge",
+              "clubId": 950232120,
+              "shotType": "CHIP",
+              "meters": 28.2556,
+              "yards": 30.9,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 301,
+                "y": 178
+              },
+              "endMap": {
+                "x": 353,
+                "y": 133
+              },
+              "startGeo": {
+                "lat": 19.819166,
+                "lon": -155.977997
+              },
+              "endGeo": {
+                "lat": 19.819211,
+                "lon": -155.977731
+              },
+              "raw": {
+                "id": 11097371923,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798399777000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232120,
+                "holeNumber": 11,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236451864,
+                  "lon": -1860889988,
+                  "x": 301,
+                  "y": 178,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236452396,
+                  "lon": -1860886819,
+                  "x": 353,
+                  "y": 133,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 28.2556,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 4,
+          "pin": {
+            "lat": 19.820061,
+            "lon": -155.980266
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 219.123,
+              "yards": 239.6,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 378,
+                "y": 577
+              },
+              "endMap": {
+                "x": 389,
+                "y": 261
+              },
+              "startGeo": {
+                "lat": 19.819944,
+                "lon": -155.977078
+              },
+              "endGeo": {
+                "lat": 19.820134,
+                "lon": -155.97916
+              },
+              "raw": {
+                "id": 11097371936,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798400142000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 12,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236461143,
+                  "lon": -1860879019,
+                  "x": 378,
+                  "y": 577,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236463414,
+                  "lon": -1860903865,
+                  "x": 389,
+                  "y": 261,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 219.123,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Pitching Wedge",
+              "clubId": 950232117,
+              "shotType": "APPROACH",
+              "meters": 129.473,
+              "yards": 141.6,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 389,
+                "y": 261
+              },
+              "endMap": {
+                "x": 366,
+                "y": 76
+              },
+              "startGeo": {
+                "lat": 19.820134,
+                "lon": -155.97916
+              },
+              "endGeo": {
+                "lat": 19.820066,
+                "lon": -155.980394
+              },
+              "raw": {
+                "id": 11097371942,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798400408000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232117,
+                "holeNumber": 12,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236463414,
+                  "lon": -1860903865,
+                  "x": 389,
+                  "y": 261,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236462603,
+                  "lon": -1860918590,
+                  "x": 366,
+                  "y": 76,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 129.473,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "strokes": 8,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 5,
+          "pin": {
+            "lat": 19.822886,
+            "lon": -155.977324
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 189.862,
+              "yards": 207.6,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 353,
+                "y": 590
+              },
+              "endMap": {
+                "x": 366,
+                "y": 374
+              },
+              "startGeo": {
+                "lat": 19.820624,
+                "lon": -155.980797
+              },
+              "endGeo": {
+                "lat": 19.82152,
+                "lon": -155.979255
+              },
+              "raw": {
+                "id": 11097371927,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798400789000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 13,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236469250,
+                  "lon": -1860923397,
+                  "x": 353,
+                  "y": 590,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236479947,
+                  "lon": -1860904997,
+                  "x": 366,
+                  "y": 374,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 189.862,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "5 Iron",
+              "clubId": 950232112,
+              "shotType": "LAYUP",
+              "meters": 151.23,
+              "yards": 165.4,
+              "startLie": "Fairway",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 366,
+                "y": 374
+              },
+              "endMap": {
+                "x": 381,
+                "y": 202
+              },
+              "startGeo": {
+                "lat": 19.82152,
+                "lon": -155.979255
+              },
+              "endGeo": {
+                "lat": 19.82221,
+                "lon": -155.978011
+              },
+              "raw": {
+                "id": 11097371922,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798400991000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232112,
+                "holeNumber": 13,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236479947,
+                  "lon": -1860904997,
+                  "x": 366,
+                  "y": 374,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236488181,
+                  "lon": -1860890157,
+                  "x": 381,
+                  "y": 202,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 151.23,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "LAYUP",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": null,
+              "clubId": 0,
+              "shotType": "RECOVERY",
+              "meters": 96.1924,
+              "yards": 105.2,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 381,
+                "y": 202
+              },
+              "endMap": {
+                "x": 351,
+                "y": 97
+              },
+              "startGeo": {
+                "lat": 19.82221,
+                "lon": -155.978011
+              },
+              "endGeo": {
+                "lat": 19.822882,
+                "lon": -155.977434
+              },
+              "raw": {
+                "id": 11097371929,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798401187000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 13,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236488181,
+                  "lon": -1860890157,
+                  "x": 381,
+                  "y": 202,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236496198,
+                  "lon": -1860883267,
+                  "x": 351,
+                  "y": 97,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 96.1924,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "RECOVERY",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "strokes": 5,
+          "putts": null,
+          "fairwayShotOutcome": "LEFT",
+          "par": 4,
+          "pin": {
+            "lat": 19.826356,
+            "lon": -155.975426
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": null,
+              "clubId": 0,
+              "shotType": "TEE",
+              "meters": 188.527,
+              "yards": 206.2,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 372,
+                "y": 571
+              },
+              "endMap": {
+                "x": 367,
+                "y": 314
+              },
+              "startGeo": {
+                "lat": 19.823268,
+                "lon": -155.975913
+              },
+              "endGeo": {
+                "lat": 19.824936,
+                "lon": -155.975602
+              },
+              "raw": {
+                "id": 11097371938,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798401809000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 14,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236500797,
+                  "lon": -1860865129,
+                  "x": 372,
+                  "y": 571,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236520698,
+                  "lon": -1860861417,
+                  "x": 367,
+                  "y": 314,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 188.527,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "6 Iron",
+              "clubId": 950232113,
+              "shotType": "APPROACH",
+              "meters": 122.161,
+              "yards": 133.6,
+              "startLie": "Rough",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 367,
+                "y": 314
+              },
+              "endMap": {
+                "x": 374,
+                "y": 147
+              },
+              "startGeo": {
+                "lat": 19.824936,
+                "lon": -155.975602
+              },
+              "endGeo": {
+                "lat": 19.826005,
+                "lon": -155.975338
+              },
+              "raw": {
+                "id": 11097371910,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798401927000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232113,
+                "holeNumber": 14,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236520698,
+                  "lon": -1860861417,
+                  "x": 367,
+                  "y": 314,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236533450,
+                  "lon": -1860858264,
+                  "x": 374,
+                  "y": 147,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 122.161,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": "Lob Wedge",
+              "clubId": 950232120,
+              "shotType": "CHIP",
+              "meters": 38.4075,
+              "yards": 42,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 374,
+                "y": 147
+              },
+              "endMap": {
+                "x": 350,
+                "y": 100
+              },
+              "startGeo": {
+                "lat": 19.826005,
+                "lon": -155.975338
+              },
+              "endGeo": {
+                "lat": 19.826337,
+                "lon": -155.975435
+              },
+              "raw": {
+                "id": 11097371908,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798402058000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232120,
+                "holeNumber": 14,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236533450,
+                  "lon": -1860858264,
+                  "x": 374,
+                  "y": 147,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236537419,
+                  "lon": -1860859424,
+                  "x": 350,
+                  "y": 100,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 38.4075,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "CHIP",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": null,
+          "par": 3,
+          "pin": {
+            "lat": 19.827174,
+            "lon": -155.976995
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "8 Iron",
+              "clubId": 950232115,
+              "shotType": "APPROACH",
+              "meters": 154.737,
+              "yards": 169.2,
+              "startLie": "TeeBox",
+              "endLie": "Unknown",
+              "startMap": {
+                "x": 342,
+                "y": 475
+              },
+              "endMap": {
+                "x": 506,
+                "y": 106
+              },
+              "startGeo": {
+                "lat": 19.826911,
+                "lon": -155.97579
+              },
+              "endGeo": {
+                "lat": 19.827661,
+                "lon": -155.977034
+              },
+              "raw": {
+                "id": 11097371926,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798402517000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232115,
+                "holeNumber": 15,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236544265,
+                  "lon": -1860863656,
+                  "x": 342,
+                  "y": 475,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236553212,
+                  "lon": -1860878499,
+                  "x": 506,
+                  "y": 106,
+                  "lie": "Unknown",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 154.737,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": null,
+              "clubId": 0,
+              "shotType": "APPROACH",
+              "meters": 54.459,
+              "yards": 59.6,
+              "startLie": "Unknown",
+              "endLie": "Green",
+              "startMap": {
+                "x": 506,
+                "y": 106
+              },
+              "endMap": {
+                "x": 368,
+                "y": 138
+              },
+              "startGeo": {
+                "lat": 19.827661,
+                "lon": -155.977034
+              },
+              "endGeo": {
+                "lat": 19.827173,
+                "lon": -155.976995
+              },
+              "raw": {
+                "id": 11097371915,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798402731000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 15,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236553212,
+                  "lon": -1860878499,
+                  "x": 506,
+                  "y": 106,
+                  "lie": "Unknown",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236547392,
+                  "lon": -1860878032,
+                  "x": 368,
+                  "y": 138,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 54.459,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": null,
+          "par": 4,
+          "pin": {
+            "lat": 19.825032,
+            "lon": -155.979547
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 241.972,
+              "yards": 264.6,
+              "startLie": "TeeBox",
+              "endLie": "Green",
+              "startMap": {
+                "x": 329,
+                "y": 589
+              },
+              "endMap": {
+                "x": 277,
+                "y": 123
+              },
+              "startGeo": {
+                "lat": 19.826671,
+                "lon": -155.977976
+              },
+              "endGeo": {
+                "lat": 19.825021,
+                "lon": -155.979481
+              },
+              "raw": {
+                "id": 11097371925,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798403007000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 16,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236541393,
+                  "lon": -1860889742,
+                  "x": 329,
+                  "y": 589,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236521714,
+                  "lon": -1860907696,
+                  "x": 277,
+                  "y": 123,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 241.972,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "strokes": 4,
+          "putts": null,
+          "fairwayShotOutcome": "HIT",
+          "par": 4,
+          "pin": {
+            "lat": 19.820562,
+            "lon": -155.981591
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 211.665,
+              "yards": 231.5,
+              "startLie": "TeeBox",
+              "endLie": "Fairway",
+              "startMap": {
+                "x": 365,
+                "y": 529
+              },
+              "endMap": {
+                "x": 377,
+                "y": 246
+              },
+              "startGeo": {
+                "lat": 19.823441,
+                "lon": -155.981087
+              },
+              "endGeo": {
+                "lat": 19.821563,
+                "lon": -155.981403
+              },
+              "raw": {
+                "id": 11097371920,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798403578000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 17,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236502865,
+                  "lon": -1860926858,
+                  "x": 365,
+                  "y": 529,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236480458,
+                  "lon": -1860930620,
+                  "x": 377,
+                  "y": 246,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 211.665,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "Pitching Wedge",
+              "clubId": 950232117,
+              "shotType": "APPROACH",
+              "meters": 114.234,
+              "yards": 124.9,
+              "startLie": "Fairway",
+              "endLie": "Green",
+              "startMap": {
+                "x": 378,
+                "y": 244
+              },
+              "endMap": {
+                "x": 388,
+                "y": 91
+              },
+              "startGeo": {
+                "lat": 19.82155,
+                "lon": -155.981414
+              },
+              "endGeo": {
+                "lat": 19.820541,
+                "lon": -155.981607
+              },
+              "raw": {
+                "id": 11097371931,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798403777000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232117,
+                "holeNumber": 17,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236480308,
+                  "lon": -1860930752,
+                  "x": 378,
+                  "y": 244,
+                  "lie": "Fairway",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236468259,
+                  "lon": -1860933059,
+                  "x": 388,
+                  "y": 91,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 114.234,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "APPROACH",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        },
+        {
+          "number": 18,
+          "strokes": 6,
+          "putts": null,
+          "fairwayShotOutcome": "RIGHT",
+          "par": 5,
+          "pin": {
+            "lat": 19.815632,
+            "lon": -155.982033
+          },
+          "shots": [
+            {
+              "order": 1,
+              "club": "Driver",
+              "clubId": 950232105,
+              "shotType": "TEE",
+              "meters": 179.663,
+              "yards": 196.5,
+              "startLie": "TeeBox",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 356,
+                "y": 553
+              },
+              "endMap": {
+                "x": 342,
+                "y": 353
+              },
+              "startGeo": {
+                "lat": 19.819267,
+                "lon": -155.98089
+              },
+              "endGeo": {
+                "lat": 19.817656,
+                "lon": -155.980997
+              },
+              "raw": {
+                "id": 11097371933,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798404240000,
+                "shotOrder": 1,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 950232105,
+                "holeNumber": 18,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236453065,
+                  "lon": -1860924499,
+                  "x": 356,
+                  "y": 553,
+                  "lie": "TeeBox",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236433848,
+                  "lon": -1860925786,
+                  "x": 342,
+                  "y": 353,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 179.663,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "TEE",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 2,
+              "club": "3 Hybrid",
+              "clubId": 955153681,
+              "shotType": "UNKNOWN",
+              "meters": 183.324,
+              "yards": 200.5,
+              "startLie": "Rough",
+              "endLie": "Rough",
+              "startMap": {
+                "x": 342,
+                "y": 352
+              },
+              "endMap": {
+                "x": 401,
+                "y": 155
+              },
+              "startGeo": {
+                "lat": 19.817648,
+                "lon": -155.981
+              },
+              "endGeo": {
+                "lat": 19.816146,
+                "lon": -155.98172
+              },
+              "raw": {
+                "id": 11097371944,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798404410000,
+                "shotOrder": 2,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 955153681,
+                "holeNumber": 18,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236433747,
+                  "lon": -1860925820,
+                  "x": 342,
+                  "y": 352,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236415835,
+                  "lon": -1860934402,
+                  "x": 401,
+                  "y": 155,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 183.324,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "UNKNOWN",
+                "excludeFromStats": false
+              }
+            },
+            {
+              "order": 3,
+              "club": null,
+              "clubId": 0,
+              "shotType": "RECOVERY",
+              "meters": 67.0808,
+              "yards": 73.4,
+              "startLie": "Rough",
+              "endLie": "Green",
+              "startMap": {
+                "x": 401,
+                "y": 155
+              },
+              "endMap": {
+                "x": 430,
+                "y": 86
+              },
+              "startGeo": {
+                "lat": 19.816146,
+                "lon": -155.98172
+              },
+              "endGeo": {
+                "lat": 19.815627,
+                "lon": -155.982045
+              },
+              "raw": {
+                "id": 11097371940,
+                "scorecardId": 395628513,
+                "playerProfileId": 134747949,
+                "shotTime": 1798404465000,
+                "shotOrder": 3,
+                "shotTimeZoneOffset": -36000000,
+                "clubId": 0,
+                "holeNumber": 18,
+                "autoShotType": "USED",
+                "startLoc": {
+                  "lat": 236415835,
+                  "lon": -1860934402,
+                  "x": 401,
+                  "y": 155,
+                  "lie": "Rough",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "endLoc": {
+                  "lat": 236409643,
+                  "lon": -1860938285,
+                  "x": 430,
+                  "y": 86,
+                  "lie": "Green",
+                  "lieSource": "CARTOGRAPHY"
+                },
+                "meters": 67.0808,
+                "shotSource": "DEVICE_AUTO",
+                "shotType": "RECOVERY",
+                "excludeFromStats": false
+              }
+            }
+          ]
+        }
+      ],
+      "flags": []
     }
   ],
   "stats": {
     "approach": [
-      {
-        "shotId": "10625067128",
-        "scorecardId": "379752055",
-        "holeNumber": 4,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 112.21,
-        "startingDistanceToHoleYd": 122.7,
-        "remainingDistanceM": 21.38,
-        "remainingDistanceYd": 23.4,
-        "offsetAngleDeg": 31,
-        "startingLie": "TeeBox",
-        "endingLie": "Bunker"
-      },
-      {
-        "shotId": "10625067166",
-        "scorecardId": "379752055",
-        "holeNumber": 13,
-        "clubId": 950232114,
-        "startingDistanceToHoleM": 153.7,
-        "startingDistanceToHoleYd": 168.1,
-        "remainingDistanceM": 9.63,
-        "remainingDistanceYd": 10.5,
-        "offsetAngleDeg": 55,
-        "startingLie": "TeeBox",
-        "endingLie": "Green"
-      },
       {
         "shotId": "10711375901",
         "scorecardId": "382720938",
@@ -34327,134 +36835,56 @@
         "endingLie": "Bunker"
       },
       {
-        "shotId": "10625067122",
-        "scorecardId": "379752055",
+        "shotId": "11097371907",
+        "scorecardId": "395628513",
         "holeNumber": 11,
-        "clubId": 950232115,
-        "startingDistanceToHoleM": 138.75,
-        "startingDistanceToHoleYd": 151.7,
-        "remainingDistanceM": 13.91,
-        "remainingDistanceYd": 15.2,
-        "offsetAngleDeg": 222,
-        "startingLie": "Rough",
-        "endingLie": "Bunker"
-      },
-      {
-        "shotId": "10625067125",
-        "scorecardId": "379752055",
-        "holeNumber": 5,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 79.14,
-        "startingDistanceToHoleYd": 86.5,
-        "remainingDistanceM": 2.54,
-        "remainingDistanceYd": 2.8,
-        "offsetAngleDeg": 95,
-        "startingLie": "Fairway",
-        "endingLie": "Green"
-      },
-      {
-        "shotId": "10625067126",
-        "scorecardId": "379752055",
-        "holeNumber": 1,
         "clubId": 950232116,
-        "startingDistanceToHoleM": 123.75,
-        "startingDistanceToHoleYd": 135.3,
-        "remainingDistanceM": 25.96,
-        "remainingDistanceYd": 28.4,
-        "offsetAngleDeg": 158,
-        "startingLie": "Fairway",
-        "endingLie": "Fairway"
+        "startingDistanceToHoleM": 126.38,
+        "startingDistanceToHoleYd": 138.2,
+        "remainingDistanceM": 28.17,
+        "remainingDistanceYd": 30.8,
+        "offsetAngleDeg": 230,
+        "startingLie": "TeeBox",
+        "endingLie": "Rough"
       },
       {
-        "shotId": "10625067139",
-        "scorecardId": "379752055",
-        "holeNumber": 6,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 89.99,
-        "startingDistanceToHoleYd": 98.4,
-        "remainingDistanceM": 9.43,
-        "remainingDistanceYd": 10.3,
-        "offsetAngleDeg": 50,
-        "startingLie": "Rough",
-        "endingLie": "Green"
-      },
-      {
-        "shotId": "10625067150",
-        "scorecardId": "379752055",
-        "holeNumber": 18,
+        "shotId": "11097371919",
+        "scorecardId": "395628513",
+        "holeNumber": 3,
         "clubId": 950232114,
-        "startingDistanceToHoleM": 162.17,
-        "startingDistanceToHoleYd": 177.4,
-        "remainingDistanceM": 66.17,
-        "remainingDistanceYd": 72.4,
-        "offsetAngleDeg": 183,
-        "startingLie": "Rough",
-        "endingLie": "Fairway"
-      },
-      {
-        "shotId": "10625067160",
-        "scorecardId": "379752055",
-        "holeNumber": 8,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 80.36,
-        "startingDistanceToHoleYd": 87.9,
-        "remainingDistanceM": 21.44,
-        "remainingDistanceYd": 23.4,
-        "offsetAngleDeg": 33,
-        "startingLie": "Rough",
+        "startingDistanceToHoleM": 150.85,
+        "startingDistanceToHoleYd": 165,
+        "remainingDistanceM": 24.05,
+        "remainingDistanceYd": 26.3,
+        "offsetAngleDeg": 125,
+        "startingLie": "TeeBox",
         "endingLie": "Bunker"
       },
       {
-        "shotId": "10625071621",
-        "scorecardId": "379752055",
-        "holeNumber": 17,
-        "clubId": 950232117,
-        "startingDistanceToHoleM": 108.9,
-        "startingDistanceToHoleYd": 119.1,
-        "remainingDistanceM": 47.78,
-        "remainingDistanceYd": 52.3,
-        "offsetAngleDeg": 157,
-        "startingLie": "Rough",
-        "endingLie": "Rough"
-      },
-      {
-        "shotId": "10625607695",
-        "scorecardId": "379752055",
-        "holeNumber": 3,
-        "clubId": 950232117,
-        "startingDistanceToHoleM": 97.06,
-        "startingDistanceToHoleYd": 106.1,
-        "remainingDistanceM": 19.57,
-        "remainingDistanceYd": 21.4,
-        "offsetAngleDeg": 332,
-        "startingLie": "Fairway",
-        "endingLie": "Rough"
-      },
-      {
-        "shotId": "10625649398",
-        "scorecardId": "379752055",
-        "holeNumber": 14,
-        "clubId": 955153681,
-        "startingDistanceToHoleM": 187.53,
-        "startingDistanceToHoleYd": 205.1,
-        "remainingDistanceM": 149.34,
-        "remainingDistanceYd": 163.3,
-        "offsetAngleDeg": 179,
-        "startingLie": "Rough",
-        "endingLie": "Rough"
-      },
-      {
-        "shotId": "10625654058",
-        "scorecardId": "379752055",
-        "holeNumber": 16,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 94.6,
-        "startingDistanceToHoleYd": 103.5,
-        "remainingDistanceM": 56.09,
-        "remainingDistanceYd": 61.3,
-        "offsetAngleDeg": 183,
-        "startingLie": "Rough",
+        "shotId": "11097371926",
+        "scorecardId": "395628513",
+        "holeNumber": 15,
+        "clubId": 950232115,
+        "startingDistanceToHoleM": 129.54,
+        "startingDistanceToHoleYd": 141.7,
+        "remainingDistanceM": 54.39,
+        "remainingDistanceYd": 59.5,
+        "offsetAngleDeg": 72,
+        "startingLie": "TeeBox",
         "endingLie": "Unknown"
+      },
+      {
+        "shotId": "11097371937",
+        "scorecardId": "395628513",
+        "holeNumber": 7,
+        "clubId": 950232117,
+        "startingDistanceToHoleM": 124.77,
+        "startingDistanceToHoleYd": 136.5,
+        "remainingDistanceM": 17.5,
+        "remainingDistanceYd": 19.1,
+        "offsetAngleDeg": 129,
+        "startingLie": "TeeBox",
+        "endingLie": "Green"
       },
       {
         "shotId": "10711375912",
@@ -35523,82 +37953,147 @@
         "endingLie": "Green"
       },
       {
-        "shotId": "10625067143",
-        "scorecardId": "379752055",
-        "holeNumber": 9,
-        "clubId": 950232115,
-        "startingDistanceToHoleM": 140.4,
-        "startingDistanceToHoleYd": 153.5,
-        "remainingDistanceM": 16.8,
-        "remainingDistanceYd": 18.4,
-        "offsetAngleDeg": 351,
-        "startingLie": "Fairway",
-        "endingLie": "Fairway"
-      },
-      {
-        "shotId": "10625067161",
-        "scorecardId": "379752055",
-        "holeNumber": 10,
-        "clubId": 950232115,
-        "startingDistanceToHoleM": 136.44,
-        "startingDistanceToHoleYd": 149.2,
-        "remainingDistanceM": 78.81,
-        "remainingDistanceYd": 86.2,
-        "offsetAngleDeg": 170,
+        "shotId": "11097371910",
+        "scorecardId": "395628513",
+        "holeNumber": 14,
+        "clubId": 950232113,
+        "startingDistanceToHoleM": 159.15,
+        "startingDistanceToHoleYd": 174,
+        "remainingDistanceM": 40.17,
+        "remainingDistanceYd": 43.9,
+        "offsetAngleDeg": 159,
         "startingLie": "Rough",
         "endingLie": "Fairway"
       },
       {
-        "shotId": "10625067162",
-        "scorecardId": "379752055",
-        "holeNumber": 18,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 66.17,
-        "startingDistanceToHoleYd": 72.4,
-        "remainingDistanceM": 0,
-        "remainingDistanceYd": 0,
-        "offsetAngleDeg": 180,
+        "shotId": "11097371914",
+        "scorecardId": "395628513",
+        "holeNumber": 4,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 86.62,
+        "startingDistanceToHoleYd": 94.7,
+        "remainingDistanceM": 12.66,
+        "remainingDistanceYd": 13.8,
+        "offsetAngleDeg": 215,
         "startingLie": "Fairway",
         "endingLie": "Green"
       },
       {
-        "shotId": "10625602218",
-        "scorecardId": "379752055",
-        "holeNumber": 2,
-        "clubId": 950232117,
-        "startingDistanceToHoleM": 98.34,
-        "startingDistanceToHoleYd": 107.5,
-        "remainingDistanceM": 39.65,
-        "remainingDistanceYd": 43.4,
-        "offsetAngleDeg": 33,
-        "startingLie": "Rough",
-        "endingLie": "Rough"
-      },
-      {
-        "shotId": "10625649399",
-        "scorecardId": "379752055",
-        "holeNumber": 14,
-        "clubId": 950232114,
-        "startingDistanceToHoleM": 149.34,
-        "startingDistanceToHoleYd": 163.3,
-        "remainingDistanceM": 28.63,
-        "remainingDistanceYd": 31.3,
-        "offsetAngleDeg": 51,
-        "startingLie": "Rough",
-        "endingLie": "Rough"
-      },
-      {
-        "shotId": "10625654059",
-        "scorecardId": "379752055",
-        "holeNumber": 16,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 55.58,
-        "startingDistanceToHoleYd": 60.8,
-        "remainingDistanceM": 22.37,
-        "remainingDistanceYd": 24.5,
-        "offsetAngleDeg": 284,
+        "shotId": "11097371915",
+        "scorecardId": "395628513",
+        "holeNumber": 15,
+        "clubId": 0,
+        "startingDistanceToHoleM": 54.39,
+        "startingDistanceToHoleYd": 59.5,
+        "remainingDistanceM": 0.07,
+        "remainingDistanceYd": 0.1,
+        "offsetAngleDeg": 349,
         "startingLie": "Unknown",
-        "endingLie": "Bunker"
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371916",
+        "scorecardId": "395628513",
+        "holeNumber": 8,
+        "clubId": 950232113,
+        "startingDistanceToHoleM": 154.96,
+        "startingDistanceToHoleYd": 169.5,
+        "remainingDistanceM": 12.16,
+        "remainingDistanceYd": 13.3,
+        "offsetAngleDeg": 117,
+        "startingLie": "Rough",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371921",
+        "scorecardId": "395628513",
+        "holeNumber": 1,
+        "clubId": 950232115,
+        "startingDistanceToHoleM": 148.64,
+        "startingDistanceToHoleYd": 162.6,
+        "remainingDistanceM": 26.3,
+        "remainingDistanceYd": 28.8,
+        "offsetAngleDeg": 267,
+        "startingLie": "Rough",
+        "endingLie": "Fairway"
+      },
+      {
+        "shotId": "11097371924",
+        "scorecardId": "395628513",
+        "holeNumber": 2,
+        "clubId": 950232112,
+        "startingDistanceToHoleM": 209.69,
+        "startingDistanceToHoleYd": 229.3,
+        "remainingDistanceM": 0.07,
+        "remainingDistanceYd": 0.1,
+        "offsetAngleDeg": 340,
+        "startingLie": "Fairway",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371931",
+        "scorecardId": "395628513",
+        "holeNumber": 17,
+        "clubId": 950232117,
+        "startingDistanceToHoleM": 111.59,
+        "startingDistanceToHoleYd": 122,
+        "remainingDistanceM": 2.92,
+        "remainingDistanceYd": 3.2,
+        "offsetAngleDeg": 25,
+        "startingLie": "Fairway",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371939",
+        "scorecardId": "395628513",
+        "holeNumber": 9,
+        "clubId": 950232117,
+        "startingDistanceToHoleM": 122.69,
+        "startingDistanceToHoleYd": 134.2,
+        "remainingDistanceM": 2.02,
+        "remainingDistanceYd": 2.2,
+        "offsetAngleDeg": 92,
+        "startingLie": "Rough",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371942",
+        "scorecardId": "395628513",
+        "holeNumber": 12,
+        "clubId": 950232117,
+        "startingDistanceToHoleM": 116.1,
+        "startingDistanceToHoleYd": 127,
+        "remainingDistanceM": 13.45,
+        "remainingDistanceYd": 14.7,
+        "offsetAngleDeg": 6,
+        "startingLie": "Fairway",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371943",
+        "scorecardId": "395628513",
+        "holeNumber": 5,
+        "clubId": 950232112,
+        "startingDistanceToHoleM": 180.69,
+        "startingDistanceToHoleYd": 197.6,
+        "remainingDistanceM": 0.05,
+        "remainingDistanceYd": 0.1,
+        "offsetAngleDeg": 303,
+        "startingLie": "Fairway",
+        "endingLie": "Green"
+      },
+      {
+        "shotId": "11097371945",
+        "scorecardId": "395628513",
+        "holeNumber": 6,
+        "clubId": 0,
+        "startingDistanceToHoleM": 113.51,
+        "startingDistanceToHoleYd": 124.1,
+        "remainingDistanceM": 24.4,
+        "remainingDistanceYd": 26.7,
+        "offsetAngleDeg": 248,
+        "startingLie": "Fairway",
+        "endingLie": "Rough"
       },
       {
         "shotId": "10711375918",
@@ -35952,19 +38447,6 @@
         "endingLie": "Rough"
       },
       {
-        "shotId": "10625067147",
-        "scorecardId": "379752055",
-        "holeNumber": 10,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 78.81,
-        "startingDistanceToHoleYd": 86.2,
-        "remainingDistanceM": 0,
-        "remainingDistanceYd": 0,
-        "offsetAngleDeg": 180,
-        "startingLie": "Fairway",
-        "endingLie": "Green"
-      },
-      {
         "shotId": "10744330492",
         "scorecardId": "383800251",
         "holeNumber": 18,
@@ -36006,6 +38488,20 @@
     ],
     "chip": [
       {
+        "shotId": "11097371932",
+        "scorecardId": "395628513",
+        "holeNumber": 3,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 24.05,
+        "startingDistanceToHoleYd": 26.3,
+        "remainingDistanceM": 19.47,
+        "remainingDistanceYd": 21.3,
+        "offsetAngleDeg": 123,
+        "startingLie": "Bunker",
+        "endingLie": "Fairway",
+        "onePuttAfter": false
+      },
+      {
         "shotId": "11074734829",
         "scorecardId": "394846001",
         "holeNumber": 11,
@@ -36015,6 +38511,90 @@
         "remainingDistanceM": 8.34,
         "remainingDistanceYd": 9.1,
         "offsetAngleDeg": 241,
+        "startingLie": "Bunker",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684037",
+        "scorecardId": "395109601",
+        "holeNumber": 16,
+        "clubId": 0,
+        "startingDistanceToHoleM": 21.25,
+        "startingDistanceToHoleYd": 23.2,
+        "remainingDistanceM": 5.63,
+        "remainingDistanceYd": 6.2,
+        "offsetAngleDeg": 142,
+        "startingLie": "Bunker",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684138",
+        "scorecardId": "395109602",
+        "holeNumber": 15,
+        "clubId": 0,
+        "startingDistanceToHoleM": 31.19,
+        "startingDistanceToHoleYd": 34.1,
+        "remainingDistanceM": 11.77,
+        "remainingDistanceYd": 12.9,
+        "offsetAngleDeg": 187,
+        "startingLie": "Bunker",
+        "endingLie": "Fairway",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684155",
+        "scorecardId": "395109602",
+        "holeNumber": 7,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 28.86,
+        "startingDistanceToHoleYd": 31.6,
+        "remainingDistanceM": 15.79,
+        "remainingDistanceYd": 17.3,
+        "offsetAngleDeg": 41,
+        "startingLie": "Bunker",
+        "endingLie": "Bunker",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10839822775",
+        "scorecardId": "387018406",
+        "holeNumber": 14,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 29.28,
+        "startingDistanceToHoleYd": 32,
+        "remainingDistanceM": 5.09,
+        "remainingDistanceYd": 5.6,
+        "offsetAngleDeg": 346,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684159",
+        "scorecardId": "395109602",
+        "holeNumber": 2,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 15.51,
+        "startingDistanceToHoleYd": 17,
+        "remainingDistanceM": 26.11,
+        "remainingDistanceYd": 28.6,
+        "offsetAngleDeg": 3,
+        "startingLie": "Bunker",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684160",
+        "scorecardId": "395109602",
+        "holeNumber": 6,
+        "clubId": 0,
+        "startingDistanceToHoleM": 20.87,
+        "startingDistanceToHoleYd": 22.8,
+        "remainingDistanceM": 8.52,
+        "remainingDistanceYd": 9.3,
+        "offsetAngleDeg": 219,
         "startingLie": "Bunker",
         "endingLie": "Green",
         "onePuttAfter": false
@@ -36062,20 +38642,6 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10796497619",
-        "scorecardId": "385587137",
-        "holeNumber": 11,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 31.05,
-        "startingDistanceToHoleYd": 34,
-        "remainingDistanceM": 11.99,
-        "remainingDistanceYd": 13.1,
-        "offsetAngleDeg": 194,
-        "startingLie": "Fairway",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
         "shotId": "10796497609",
         "scorecardId": "385587137",
         "holeNumber": 17,
@@ -36090,45 +38656,17 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10839822775",
-        "scorecardId": "387018406",
-        "holeNumber": 14,
+        "shotId": "11097371923",
+        "scorecardId": "395628513",
+        "holeNumber": 11,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 29.28,
-        "startingDistanceToHoleYd": 32,
-        "remainingDistanceM": 5.09,
-        "remainingDistanceYd": 5.6,
-        "offsetAngleDeg": 346,
+        "startingDistanceToHoleM": 28.17,
+        "startingDistanceToHoleYd": 30.8,
+        "remainingDistanceM": 1.51,
+        "remainingDistanceYd": 1.7,
+        "offsetAngleDeg": 88,
         "startingLie": "Rough",
         "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684138",
-        "scorecardId": "395109602",
-        "holeNumber": 15,
-        "clubId": 0,
-        "startingDistanceToHoleM": 31.19,
-        "startingDistanceToHoleYd": 34.1,
-        "remainingDistanceM": 11.77,
-        "remainingDistanceYd": 12.9,
-        "offsetAngleDeg": 187,
-        "startingLie": "Bunker",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10711381543",
-        "scorecardId": "382720938",
-        "holeNumber": 13,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 16.74,
-        "startingDistanceToHoleYd": 18.3,
-        "remainingDistanceM": 16.64,
-        "remainingDistanceYd": 18.2,
-        "offsetAngleDeg": 189,
-        "startingLie": "Rough",
-        "endingLie": "Bunker",
         "onePuttAfter": false
       },
       {
@@ -36146,423 +38684,31 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "11082684155",
-        "scorecardId": "395109602",
-        "holeNumber": 7,
+        "shotId": "10711381543",
+        "scorecardId": "382720938",
+        "holeNumber": 13,
         "clubId": 950232119,
-        "startingDistanceToHoleM": 28.86,
-        "startingDistanceToHoleYd": 31.6,
-        "remainingDistanceM": 15.79,
-        "remainingDistanceYd": 17.3,
-        "offsetAngleDeg": 41,
-        "startingLie": "Bunker",
-        "endingLie": "Bunker",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067114",
-        "scorecardId": "379752055",
-        "holeNumber": 4,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 21.38,
-        "startingDistanceToHoleYd": 23.4,
-        "remainingDistanceM": 28.72,
-        "remainingDistanceYd": 31.4,
-        "offsetAngleDeg": 326,
-        "startingLie": "Bunker",
-        "endingLie": "Bunker",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684159",
-        "scorecardId": "395109602",
-        "holeNumber": 2,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 15.51,
-        "startingDistanceToHoleYd": 17,
-        "remainingDistanceM": 26.11,
-        "remainingDistanceYd": 28.6,
-        "offsetAngleDeg": 3,
-        "startingLie": "Bunker",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684160",
-        "scorecardId": "395109602",
-        "holeNumber": 6,
-        "clubId": 0,
-        "startingDistanceToHoleM": 20.87,
-        "startingDistanceToHoleYd": 22.8,
-        "remainingDistanceM": 8.52,
-        "remainingDistanceYd": 9.3,
-        "offsetAngleDeg": 219,
-        "startingLie": "Bunker",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684037",
-        "scorecardId": "395109601",
-        "holeNumber": 16,
-        "clubId": 0,
-        "startingDistanceToHoleM": 21.25,
-        "startingDistanceToHoleYd": 23.2,
-        "remainingDistanceM": 5.63,
-        "remainingDistanceYd": 6.2,
-        "offsetAngleDeg": 142,
-        "startingLie": "Bunker",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11058019053",
-        "scorecardId": "394277304",
-        "holeNumber": 10,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 29.7,
-        "startingDistanceToHoleYd": 32.5,
-        "remainingDistanceM": 8.82,
-        "remainingDistanceYd": 9.6,
-        "offsetAngleDeg": 315,
-        "startingLie": "Rough",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11074734832",
-        "scorecardId": "394846001",
-        "holeNumber": 4,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 12.98,
-        "startingDistanceToHoleYd": 14.2,
-        "remainingDistanceM": 6.79,
-        "remainingDistanceYd": 7.4,
-        "offsetAngleDeg": 84,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10839683361",
-        "scorecardId": "387018406",
-        "holeNumber": 7,
-        "clubId": 0,
-        "startingDistanceToHoleM": 25.01,
-        "startingDistanceToHoleYd": 27.4,
-        "remainingDistanceM": 17.92,
-        "remainingDistanceYd": 19.6,
-        "offsetAngleDeg": 174,
-        "startingLie": "Rough",
-        "endingLie": "Bunker",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11074734824",
-        "scorecardId": "394846001",
-        "holeNumber": 3,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 22.49,
-        "startingDistanceToHoleYd": 24.6,
-        "remainingDistanceM": 8.18,
-        "remainingDistanceYd": 8.9,
-        "offsetAngleDeg": 145,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11074734833",
-        "scorecardId": "394846001",
-        "holeNumber": 6,
-        "clubId": 950232117,
-        "startingDistanceToHoleM": 29.41,
-        "startingDistanceToHoleYd": 32.2,
-        "remainingDistanceM": 11.16,
-        "remainingDistanceYd": 12.2,
-        "offsetAngleDeg": 214,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10839817123",
-        "scorecardId": "387018406",
-        "holeNumber": 15,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 16.72,
+        "startingDistanceToHoleM": 16.74,
         "startingDistanceToHoleYd": 18.3,
-        "remainingDistanceM": 16.59,
-        "remainingDistanceYd": 18.1,
-        "offsetAngleDeg": 174,
-        "startingLie": "Bunker",
+        "remainingDistanceM": 16.64,
+        "remainingDistanceYd": 18.2,
+        "offsetAngleDeg": 189,
+        "startingLie": "Rough",
         "endingLie": "Bunker",
         "onePuttAfter": false
       },
       {
-        "shotId": "11074734847",
-        "scorecardId": "394846001",
-        "holeNumber": 10,
-        "clubId": 0,
-        "startingDistanceToHoleM": 31.84,
-        "startingDistanceToHoleYd": 34.8,
-        "remainingDistanceM": 15.98,
-        "remainingDistanceYd": 17.5,
-        "offsetAngleDeg": 229,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10839818779",
-        "scorecardId": "387018406",
-        "holeNumber": 3,
-        "clubId": 0,
-        "startingDistanceToHoleM": 44.37,
-        "startingDistanceToHoleYd": 48.5,
-        "remainingDistanceM": 10.89,
-        "remainingDistanceYd": 11.9,
-        "offsetAngleDeg": 181,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11058019064",
-        "scorecardId": "394277304",
-        "holeNumber": 17,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 27.64,
-        "startingDistanceToHoleYd": 30.2,
-        "remainingDistanceM": 9.88,
-        "remainingDistanceYd": 10.8,
-        "offsetAngleDeg": 161,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10875953826",
-        "scorecardId": "388200682",
-        "holeNumber": 15,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 21.52,
-        "startingDistanceToHoleYd": 23.5,
-        "remainingDistanceM": 16.92,
-        "remainingDistanceYd": 18.5,
-        "offsetAngleDeg": 107,
-        "startingLie": "Rough",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10875953835",
-        "scorecardId": "388200682",
-        "holeNumber": 2,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 38.3,
-        "startingDistanceToHoleYd": 41.9,
-        "remainingDistanceM": 19.57,
-        "remainingDistanceYd": 21.4,
-        "offsetAngleDeg": 184,
-        "startingLie": "Fairway",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684051",
-        "scorecardId": "395109601",
-        "holeNumber": 3,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 33.87,
-        "startingDistanceToHoleYd": 37,
-        "remainingDistanceM": 16.02,
-        "remainingDistanceYd": 17.5,
-        "offsetAngleDeg": 151,
-        "startingLie": "Fairway",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10875953845",
-        "scorecardId": "388200682",
-        "holeNumber": 4,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 48.65,
-        "startingDistanceToHoleYd": 53.2,
-        "remainingDistanceM": 15.66,
-        "remainingDistanceYd": 17.1,
-        "offsetAngleDeg": 1,
-        "startingLie": "Rough",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11058019051",
-        "scorecardId": "394277304",
-        "holeNumber": 18,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 40,
-        "startingDistanceToHoleYd": 43.7,
-        "remainingDistanceM": 21.82,
-        "remainingDistanceYd": 23.9,
-        "offsetAngleDeg": 64,
-        "startingLie": "Fairway",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684049",
-        "scorecardId": "395109601",
-        "holeNumber": 2,
-        "clubId": 0,
-        "startingDistanceToHoleM": 27.04,
-        "startingDistanceToHoleYd": 29.6,
-        "remainingDistanceM": 4.98,
-        "remainingDistanceYd": 5.4,
-        "offsetAngleDeg": 292,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10796497610",
+        "shotId": "10796497619",
         "scorecardId": "385587137",
-        "holeNumber": 18,
-        "clubId": 950232115,
-        "startingDistanceToHoleM": 44.08,
-        "startingDistanceToHoleYd": 48.2,
-        "remainingDistanceM": 14.78,
-        "remainingDistanceYd": 16.2,
-        "offsetAngleDeg": 110,
-        "startingLie": "Rough",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067135",
-        "scorecardId": "379752055",
         "holeNumber": 11,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 13.91,
-        "startingDistanceToHoleYd": 15.2,
-        "remainingDistanceM": 16.49,
-        "remainingDistanceYd": 18,
-        "offsetAngleDeg": 261,
-        "startingLie": "Bunker",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067140",
-        "scorecardId": "379752055",
-        "holeNumber": 8,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 21.44,
-        "startingDistanceToHoleYd": 23.4,
-        "remainingDistanceM": 15.93,
-        "remainingDistanceYd": 17.4,
-        "offsetAngleDeg": 168,
-        "startingLie": "Bunker",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067145",
-        "scorecardId": "379752055",
-        "holeNumber": 1,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 25.96,
-        "startingDistanceToHoleYd": 28.4,
-        "remainingDistanceM": 0.09,
-        "remainingDistanceYd": 0.1,
-        "offsetAngleDeg": 323,
-        "startingLie": "Fairway",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684163",
-        "scorecardId": "395109602",
-        "holeNumber": 2,
-        "clubId": 0,
-        "startingDistanceToHoleM": 26.11,
-        "startingDistanceToHoleYd": 28.6,
-        "remainingDistanceM": 6.53,
-        "remainingDistanceYd": 7.1,
-        "offsetAngleDeg": 218,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625071622",
-        "scorecardId": "379752055",
-        "holeNumber": 17,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 47.78,
-        "startingDistanceToHoleYd": 52.3,
-        "remainingDistanceM": 10.58,
-        "remainingDistanceYd": 11.6,
-        "offsetAngleDeg": 182,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625155410",
-        "scorecardId": "379752055",
-        "holeNumber": 4,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 28.72,
-        "startingDistanceToHoleYd": 31.4,
-        "remainingDistanceM": 7.81,
-        "remainingDistanceYd": 8.5,
-        "offsetAngleDeg": 12,
-        "startingLie": "Bunker",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684158",
-        "scorecardId": "395109602",
-        "holeNumber": 9,
-        "clubId": 0,
-        "startingDistanceToHoleM": 23.71,
-        "startingDistanceToHoleYd": 25.9,
-        "remainingDistanceM": 18.68,
-        "remainingDistanceYd": 20.4,
-        "offsetAngleDeg": 227,
-        "startingLie": "Rough",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "11082684156",
-        "scorecardId": "395109602",
-        "holeNumber": 5,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 14.22,
-        "startingDistanceToHoleYd": 15.6,
-        "remainingDistanceM": 13.07,
-        "remainingDistanceYd": 14.3,
-        "offsetAngleDeg": 46,
+        "startingDistanceToHoleM": 31.05,
+        "startingDistanceToHoleYd": 34,
+        "remainingDistanceM": 11.99,
+        "remainingDistanceYd": 13.1,
+        "offsetAngleDeg": 194,
         "startingLie": "Fairway",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625607696",
-        "scorecardId": "379752055",
-        "holeNumber": 3,
-        "clubId": 950232118,
-        "startingDistanceToHoleM": 19.57,
-        "startingDistanceToHoleYd": 21.4,
-        "remainingDistanceM": 0.14,
-        "remainingDistanceYd": 0.2,
-        "offsetAngleDeg": 93,
-        "startingLie": "Rough",
-        "endingLie": "Green",
+        "endingLie": "Fairway",
         "onePuttAfter": false
       },
       {
@@ -36575,6 +38721,20 @@
         "remainingDistanceM": 5.08,
         "remainingDistanceYd": 5.6,
         "offsetAngleDeg": 225,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11074734824",
+        "scorecardId": "394846001",
+        "holeNumber": 3,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 22.49,
+        "startingDistanceToHoleYd": 24.6,
+        "remainingDistanceM": 8.18,
+        "remainingDistanceYd": 8.9,
+        "offsetAngleDeg": 145,
         "startingLie": "Rough",
         "endingLie": "Green",
         "onePuttAfter": false
@@ -36594,30 +38754,86 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10711375927",
-        "scorecardId": "382720938",
-        "holeNumber": 12,
+        "shotId": "11074734832",
+        "scorecardId": "394846001",
+        "holeNumber": 4,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 24,
-        "startingDistanceToHoleYd": 26.2,
-        "remainingDistanceM": 7.06,
-        "remainingDistanceYd": 7.7,
-        "offsetAngleDeg": 313,
+        "startingDistanceToHoleM": 12.98,
+        "startingDistanceToHoleYd": 14.2,
+        "remainingDistanceM": 6.79,
+        "remainingDistanceYd": 7.4,
+        "offsetAngleDeg": 84,
         "startingLie": "Rough",
         "endingLie": "Green",
         "onePuttAfter": false
       },
       {
-        "shotId": "10711381544",
-        "scorecardId": "382720938",
-        "holeNumber": 13,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 16.64,
-        "startingDistanceToHoleYd": 18.2,
-        "remainingDistanceM": 6.91,
-        "remainingDistanceYd": 7.6,
-        "offsetAngleDeg": 144,
-        "startingLie": "Bunker",
+        "shotId": "11074734833",
+        "scorecardId": "394846001",
+        "holeNumber": 6,
+        "clubId": 950232117,
+        "startingDistanceToHoleM": 29.41,
+        "startingDistanceToHoleYd": 32.2,
+        "remainingDistanceM": 11.16,
+        "remainingDistanceYd": 12.2,
+        "offsetAngleDeg": 214,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11074734847",
+        "scorecardId": "394846001",
+        "holeNumber": 10,
+        "clubId": 0,
+        "startingDistanceToHoleM": 31.84,
+        "startingDistanceToHoleYd": 34.8,
+        "remainingDistanceM": 15.98,
+        "remainingDistanceYd": 17.5,
+        "offsetAngleDeg": 229,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684049",
+        "scorecardId": "395109601",
+        "holeNumber": 2,
+        "clubId": 0,
+        "startingDistanceToHoleM": 27.04,
+        "startingDistanceToHoleYd": 29.6,
+        "remainingDistanceM": 4.98,
+        "remainingDistanceYd": 5.4,
+        "offsetAngleDeg": 292,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684051",
+        "scorecardId": "395109601",
+        "holeNumber": 3,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 33.87,
+        "startingDistanceToHoleYd": 37,
+        "remainingDistanceM": 16.02,
+        "remainingDistanceYd": 17.5,
+        "offsetAngleDeg": 151,
+        "startingLie": "Fairway",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11097371930",
+        "scorecardId": "395628513",
+        "holeNumber": 10,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 42.64,
+        "startingDistanceToHoleYd": 46.6,
+        "remainingDistanceM": 20.31,
+        "remainingDistanceYd": 22.2,
+        "offsetAngleDeg": 194,
+        "startingLie": "Rough",
         "endingLie": "Green",
         "onePuttAfter": false
       },
@@ -36636,15 +38852,155 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10744330502",
-        "scorecardId": "383800251",
-        "holeNumber": 2,
+        "shotId": "11082684156",
+        "scorecardId": "395109602",
+        "holeNumber": 5,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 45.91,
-        "startingDistanceToHoleYd": 50.2,
-        "remainingDistanceM": 21.41,
-        "remainingDistanceYd": 23.4,
-        "offsetAngleDeg": 278,
+        "startingDistanceToHoleM": 14.22,
+        "startingDistanceToHoleYd": 15.6,
+        "remainingDistanceM": 13.07,
+        "remainingDistanceYd": 14.3,
+        "offsetAngleDeg": 46,
+        "startingLie": "Fairway",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684158",
+        "scorecardId": "395109602",
+        "holeNumber": 9,
+        "clubId": 0,
+        "startingDistanceToHoleM": 23.71,
+        "startingDistanceToHoleYd": 25.9,
+        "remainingDistanceM": 18.68,
+        "remainingDistanceYd": 20.4,
+        "offsetAngleDeg": 227,
+        "startingLie": "Rough",
+        "endingLie": "Fairway",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11097371913",
+        "scorecardId": "395628513",
+        "holeNumber": 1,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 26.3,
+        "startingDistanceToHoleYd": 28.8,
+        "remainingDistanceM": 0.02,
+        "remainingDistanceYd": 0,
+        "offsetAngleDeg": 300,
+        "startingLie": "Fairway",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11097371909",
+        "scorecardId": "395628513",
+        "holeNumber": 6,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 24.4,
+        "startingDistanceToHoleYd": 26.7,
+        "remainingDistanceM": 2.75,
+        "remainingDistanceYd": 3,
+        "offsetAngleDeg": 349,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11082684163",
+        "scorecardId": "395109602",
+        "holeNumber": 2,
+        "clubId": 0,
+        "startingDistanceToHoleM": 26.11,
+        "startingDistanceToHoleYd": 28.6,
+        "remainingDistanceM": 6.53,
+        "remainingDistanceYd": 7.1,
+        "offsetAngleDeg": 218,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11097371908",
+        "scorecardId": "395628513",
+        "holeNumber": 14,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 40.17,
+        "startingDistanceToHoleYd": 43.9,
+        "remainingDistanceM": 2.27,
+        "remainingDistanceYd": 2.5,
+        "offsetAngleDeg": 218,
+        "startingLie": "Fairway",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10875953845",
+        "scorecardId": "388200682",
+        "holeNumber": 4,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 48.65,
+        "startingDistanceToHoleYd": 53.2,
+        "remainingDistanceM": 15.66,
+        "remainingDistanceYd": 17.1,
+        "offsetAngleDeg": 1,
+        "startingLie": "Rough",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10839818779",
+        "scorecardId": "387018406",
+        "holeNumber": 3,
+        "clubId": 0,
+        "startingDistanceToHoleM": 44.37,
+        "startingDistanceToHoleYd": 48.5,
+        "remainingDistanceM": 10.89,
+        "remainingDistanceYd": 11.9,
+        "offsetAngleDeg": 181,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10839817123",
+        "scorecardId": "387018406",
+        "holeNumber": 15,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 16.72,
+        "startingDistanceToHoleYd": 18.3,
+        "remainingDistanceM": 16.59,
+        "remainingDistanceYd": 18.1,
+        "offsetAngleDeg": 174,
+        "startingLie": "Bunker",
+        "endingLie": "Bunker",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10839683361",
+        "scorecardId": "387018406",
+        "holeNumber": 7,
+        "clubId": 0,
+        "startingDistanceToHoleM": 25.01,
+        "startingDistanceToHoleYd": 27.4,
+        "remainingDistanceM": 17.92,
+        "remainingDistanceYd": 19.6,
+        "offsetAngleDeg": 174,
+        "startingLie": "Rough",
+        "endingLie": "Bunker",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10875953826",
+        "scorecardId": "388200682",
+        "holeNumber": 15,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 21.52,
+        "startingDistanceToHoleYd": 23.5,
+        "remainingDistanceM": 16.92,
+        "remainingDistanceYd": 18.5,
+        "offsetAngleDeg": 107,
         "startingLie": "Rough",
         "endingLie": "Rough",
         "onePuttAfter": false
@@ -36664,43 +39020,141 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "11082684148",
-        "scorecardId": "395109602",
-        "holeNumber": 3,
+        "shotId": "10875953835",
+        "scorecardId": "388200682",
+        "holeNumber": 2,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 17.19,
-        "startingDistanceToHoleYd": 18.8,
-        "remainingDistanceM": 11.77,
-        "remainingDistanceYd": 12.9,
-        "offsetAngleDeg": 330,
+        "startingDistanceToHoleM": 38.3,
+        "startingDistanceToHoleYd": 41.9,
+        "remainingDistanceM": 19.57,
+        "remainingDistanceYd": 21.4,
+        "offsetAngleDeg": 184,
+        "startingLie": "Fairway",
+        "endingLie": "Fairway",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10796497610",
+        "scorecardId": "385587137",
+        "holeNumber": 18,
+        "clubId": 950232115,
+        "startingDistanceToHoleM": 44.08,
+        "startingDistanceToHoleYd": 48.2,
+        "remainingDistanceM": 14.78,
+        "remainingDistanceYd": 16.2,
+        "offsetAngleDeg": 110,
+        "startingLie": "Rough",
+        "endingLie": "Fairway",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10744330502",
+        "scorecardId": "383800251",
+        "holeNumber": 2,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 45.91,
+        "startingDistanceToHoleYd": 50.2,
+        "remainingDistanceM": 21.41,
+        "remainingDistanceYd": 23.4,
+        "offsetAngleDeg": 278,
         "startingLie": "Rough",
         "endingLie": "Rough",
         "onePuttAfter": false
       },
       {
-        "shotId": "11082684064",
-        "scorecardId": "395109601",
-        "holeNumber": 1,
+        "shotId": "11058019051",
+        "scorecardId": "394277304",
+        "holeNumber": 18,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 25.25,
-        "startingDistanceToHoleYd": 27.6,
-        "remainingDistanceM": 8.54,
-        "remainingDistanceYd": 9.3,
-        "offsetAngleDeg": 30,
+        "startingDistanceToHoleM": 40,
+        "startingDistanceToHoleYd": 43.7,
+        "remainingDistanceM": 21.82,
+        "remainingDistanceYd": 23.9,
+        "offsetAngleDeg": 64,
+        "startingLie": "Fairway",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10711381544",
+        "scorecardId": "382720938",
+        "holeNumber": 13,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 16.64,
+        "startingDistanceToHoleYd": 18.2,
+        "remainingDistanceM": 6.91,
+        "remainingDistanceYd": 7.6,
+        "offsetAngleDeg": 144,
+        "startingLie": "Bunker",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11058019053",
+        "scorecardId": "394277304",
+        "holeNumber": 10,
+        "clubId": 950232119,
+        "startingDistanceToHoleM": 29.7,
+        "startingDistanceToHoleYd": 32.5,
+        "remainingDistanceM": 8.82,
+        "remainingDistanceYd": 9.6,
+        "offsetAngleDeg": 315,
+        "startingLie": "Rough",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11058019064",
+        "scorecardId": "394277304",
+        "holeNumber": 17,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 27.64,
+        "startingDistanceToHoleYd": 30.2,
+        "remainingDistanceM": 9.88,
+        "remainingDistanceYd": 10.8,
+        "offsetAngleDeg": 161,
         "startingLie": "Rough",
         "endingLie": "Green",
         "onePuttAfter": false
       },
       {
-        "shotId": "11074734842",
-        "scorecardId": "394846001",
+        "shotId": "10711375927",
+        "scorecardId": "382720938",
         "holeNumber": 12,
         "clubId": 950232120,
-        "startingDistanceToHoleM": 47.5,
-        "startingDistanceToHoleYd": 51.9,
-        "remainingDistanceM": 1.24,
-        "remainingDistanceYd": 1.4,
-        "offsetAngleDeg": 198,
+        "startingDistanceToHoleM": 24,
+        "startingDistanceToHoleYd": 26.2,
+        "remainingDistanceM": 7.06,
+        "remainingDistanceYd": 7.7,
+        "offsetAngleDeg": 313,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10711375905",
+        "scorecardId": "382720938",
+        "holeNumber": 6,
+        "clubId": 0,
+        "startingDistanceToHoleM": 29.98,
+        "startingDistanceToHoleYd": 32.8,
+        "remainingDistanceM": 16.19,
+        "remainingDistanceYd": 17.7,
+        "offsetAngleDeg": 208,
+        "startingLie": "Rough",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "10744330470",
+        "scorecardId": "383800251",
+        "holeNumber": 7,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 38.99,
+        "startingDistanceToHoleYd": 42.6,
+        "remainingDistanceM": 0.09,
+        "remainingDistanceYd": 0.1,
+        "offsetAngleDeg": 267,
         "startingLie": "Fairway",
         "endingLie": "Green",
         "onePuttAfter": false
@@ -36720,104 +39174,6 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10711375905",
-        "scorecardId": "382720938",
-        "holeNumber": 6,
-        "clubId": 0,
-        "startingDistanceToHoleM": 29.98,
-        "startingDistanceToHoleYd": 32.8,
-        "remainingDistanceM": 16.19,
-        "remainingDistanceYd": 17.7,
-        "offsetAngleDeg": 208,
-        "startingLie": "Rough",
-        "endingLie": "Rough",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067156",
-        "scorecardId": "379752055",
-        "holeNumber": 9,
-        "clubId": 950232121,
-        "startingDistanceToHoleM": 16.8,
-        "startingDistanceToHoleYd": 18.4,
-        "remainingDistanceM": 0.27,
-        "remainingDistanceYd": 0.3,
-        "offsetAngleDeg": 330,
-        "startingLie": "Fairway",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625067157",
-        "scorecardId": "379752055",
-        "holeNumber": 11,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 16.49,
-        "startingDistanceToHoleYd": 18,
-        "remainingDistanceM": 0.11,
-        "remainingDistanceYd": 0.1,
-        "offsetAngleDeg": 83,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625291513",
-        "scorecardId": "379752055",
-        "holeNumber": 8,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 15.93,
-        "startingDistanceToHoleYd": 17.4,
-        "remainingDistanceM": 0.32,
-        "remainingDistanceYd": 0.3,
-        "offsetAngleDeg": 216,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625602219",
-        "scorecardId": "379752055",
-        "holeNumber": 2,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 39.65,
-        "startingDistanceToHoleYd": 43.4,
-        "remainingDistanceM": 12.77,
-        "remainingDistanceYd": 14,
-        "offsetAngleDeg": 32,
-        "startingLie": "Rough",
-        "endingLie": "Bunker",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625649400",
-        "scorecardId": "379752055",
-        "holeNumber": 14,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 28.63,
-        "startingDistanceToHoleYd": 31.3,
-        "remainingDistanceM": 0.26,
-        "remainingDistanceYd": 0.3,
-        "offsetAngleDeg": 86,
-        "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10625654060",
-        "scorecardId": "379752055",
-        "holeNumber": 16,
-        "clubId": 950232119,
-        "startingDistanceToHoleM": 22.37,
-        "startingDistanceToHoleYd": 24.5,
-        "remainingDistanceM": 11.9,
-        "remainingDistanceYd": 13,
-        "offsetAngleDeg": 112,
-        "startingLie": "Bunker",
-        "endingLie": "Fairway",
-        "onePuttAfter": false
-      },
-      {
         "shotId": "11074734819",
         "scorecardId": "394846001",
         "holeNumber": 16,
@@ -36828,20 +39184,6 @@
         "remainingDistanceYd": 10.9,
         "offsetAngleDeg": 126,
         "startingLie": "Rough",
-        "endingLie": "Green",
-        "onePuttAfter": false
-      },
-      {
-        "shotId": "10744330470",
-        "scorecardId": "383800251",
-        "holeNumber": 7,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 38.99,
-        "startingDistanceToHoleYd": 42.6,
-        "remainingDistanceM": 0.09,
-        "remainingDistanceYd": 0.1,
-        "offsetAngleDeg": 267,
-        "startingLie": "Fairway",
         "endingLie": "Green",
         "onePuttAfter": false
       },
@@ -36860,6 +39202,20 @@
         "onePuttAfter": false
       },
       {
+        "shotId": "11082684148",
+        "scorecardId": "395109602",
+        "holeNumber": 3,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 17.19,
+        "startingDistanceToHoleYd": 18.8,
+        "remainingDistanceM": 11.77,
+        "remainingDistanceYd": 12.9,
+        "offsetAngleDeg": 330,
+        "startingLie": "Rough",
+        "endingLie": "Rough",
+        "onePuttAfter": false
+      },
+      {
         "shotId": "10875953837",
         "scorecardId": "388200682",
         "holeNumber": 13,
@@ -36874,6 +39230,20 @@
         "onePuttAfter": false
       },
       {
+        "shotId": "11082684064",
+        "scorecardId": "395109601",
+        "holeNumber": 1,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 25.25,
+        "startingDistanceToHoleYd": 27.6,
+        "remainingDistanceM": 8.54,
+        "remainingDistanceYd": 9.3,
+        "offsetAngleDeg": 30,
+        "startingLie": "Rough",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
         "shotId": "10875953848",
         "scorecardId": "388200682",
         "holeNumber": 2,
@@ -36883,6 +39253,20 @@
         "remainingDistanceM": 0.26,
         "remainingDistanceYd": 0.3,
         "offsetAngleDeg": 262,
+        "startingLie": "Fairway",
+        "endingLie": "Green",
+        "onePuttAfter": false
+      },
+      {
+        "shotId": "11074734842",
+        "scorecardId": "394846001",
+        "holeNumber": 12,
+        "clubId": 950232120,
+        "startingDistanceToHoleM": 47.5,
+        "startingDistanceToHoleYd": 51.9,
+        "remainingDistanceM": 1.24,
+        "remainingDistanceYd": 1.4,
+        "offsetAngleDeg": 198,
         "startingLie": "Fairway",
         "endingLie": "Green",
         "onePuttAfter": false
@@ -36916,20 +39300,6 @@
         "onePuttAfter": false
       },
       {
-        "shotId": "10625602220",
-        "scorecardId": "379752055",
-        "holeNumber": 2,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 12.77,
-        "startingDistanceToHoleYd": 14,
-        "remainingDistanceM": 12.14,
-        "remainingDistanceYd": 13.3,
-        "offsetAngleDeg": 183,
-        "startingLie": "Bunker",
-        "endingLie": "Bunker",
-        "onePuttAfter": false
-      },
-      {
         "shotId": "10878467733",
         "scorecardId": "388200682",
         "holeNumber": 18,
@@ -36956,191 +39326,9 @@
         "startingLie": "Rough",
         "endingLie": "Green",
         "onePuttAfter": false
-      },
-      {
-        "shotId": "10625602221",
-        "scorecardId": "379752055",
-        "holeNumber": 2,
-        "clubId": 950232120,
-        "startingDistanceToHoleM": 12.14,
-        "startingDistanceToHoleYd": 13.3,
-        "remainingDistanceM": 0.11,
-        "remainingDistanceYd": 0.1,
-        "offsetAngleDeg": 182,
-        "startingLie": "Bunker",
-        "endingLie": "Green",
-        "onePuttAfter": false
       }
     ],
     "drive": [
-      {
-        "shotId": "10625067130",
-        "scorecardId": "379752055",
-        "holeNumber": 1,
-        "clubId": 955153681,
-        "shotTime": "2026-08-22T20:26:12.000Z",
-        "shotDistanceM": 201.426,
-        "shotDistanceYd": 220.3,
-        "dispersionDistanceM": -18.89,
-        "dispersionDistanceYd": -20.7,
-        "fairwayShotOutcome": "HIT"
-      },
-      {
-        "shotId": "10625067132",
-        "scorecardId": "379752055",
-        "holeNumber": 9,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T22:32:24.000Z",
-        "shotDistanceM": 259.465,
-        "shotDistanceYd": 283.8,
-        "dispersionDistanceM": -22.31,
-        "dispersionDistanceYd": -24.4,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625067141",
-        "scorecardId": "379752055",
-        "holeNumber": 5,
-        "clubId": 950232112,
-        "shotTime": "2026-08-22T21:32:11.000Z",
-        "shotDistanceM": 187.784,
-        "shotDistanceYd": 205.4,
-        "dispersionDistanceM": -7.76,
-        "dispersionDistanceYd": -8.5,
-        "fairwayShotOutcome": "HIT"
-      },
-      {
-        "shotId": "10625067149",
-        "scorecardId": "379752055",
-        "holeNumber": 8,
-        "clubId": 955153681,
-        "shotTime": "2026-08-22T22:19:49.000Z",
-        "shotDistanceM": 248.964,
-        "shotDistanceYd": 272.3,
-        "dispersionDistanceM": -23.99,
-        "dispersionDistanceYd": -26.2,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625067152",
-        "scorecardId": "379752055",
-        "holeNumber": 11,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T23:08:45.000Z",
-        "shotDistanceM": 249.181,
-        "shotDistanceYd": 272.5,
-        "dispersionDistanceM": 60.95,
-        "dispersionDistanceYd": 66.7,
-        "fairwayShotOutcome": "RIGHT"
-      },
-      {
-        "shotId": "10625067153",
-        "scorecardId": "379752055",
-        "holeNumber": 18,
-        "clubId": 950232105,
-        "shotTime": "2026-08-23T01:09:39.000Z",
-        "shotDistanceM": 288.782,
-        "shotDistanceYd": 315.8,
-        "dispersionDistanceM": 43.28,
-        "dispersionDistanceYd": 47.3,
-        "fairwayShotOutcome": "RIGHT"
-      },
-      {
-        "shotId": "10625067154",
-        "scorecardId": "379752055",
-        "holeNumber": 12,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T23:28:46.000Z",
-        "shotDistanceM": 239.617,
-        "shotDistanceYd": 262,
-        "dispersionDistanceM": -39.64,
-        "dispersionDistanceYd": -43.4,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625067164",
-        "scorecardId": "379752055",
-        "holeNumber": 10,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T22:51:50.000Z",
-        "shotDistanceM": 213.466,
-        "shotDistanceYd": 233.4,
-        "dispersionDistanceM": -34.47,
-        "dispersionDistanceYd": -37.7,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625067165",
-        "scorecardId": "379752055",
-        "holeNumber": 6,
-        "clubId": 955153681,
-        "shotTime": "2026-08-22T21:51:01.000Z",
-        "shotDistanceM": 242.916,
-        "shotDistanceYd": 265.7,
-        "dispersionDistanceM": -13.99,
-        "dispersionDistanceYd": -15.3,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625071620",
-        "scorecardId": "379752055",
-        "holeNumber": 17,
-        "clubId": 955153681,
-        "shotTime": "2026-08-22T20:11:02.000Z",
-        "shotDistanceM": 222.213,
-        "shotDistanceYd": 243,
-        "dispersionDistanceM": -22.98,
-        "dispersionDistanceYd": -25.1,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625602216",
-        "scorecardId": "379752055",
-        "holeNumber": 2,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T20:11:02.000Z",
-        "shotDistanceM": 208.331,
-        "shotDistanceYd": 227.8,
-        "dispersionDistanceM": -30.59,
-        "dispersionDistanceYd": -33.5,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625607694",
-        "scorecardId": "379752055",
-        "holeNumber": 3,
-        "clubId": 955153681,
-        "shotTime": "2026-08-22T20:11:02.000Z",
-        "shotDistanceM": 228.764,
-        "shotDistanceYd": 250.2,
-        "dispersionDistanceM": 5.73,
-        "dispersionDistanceYd": 6.3,
-        "fairwayShotOutcome": "HIT"
-      },
-      {
-        "shotId": "10625649397",
-        "scorecardId": "379752055",
-        "holeNumber": 14,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T20:11:02.000Z",
-        "shotDistanceM": 116.056,
-        "shotDistanceYd": 126.9,
-        "dispersionDistanceM": -26.91,
-        "dispersionDistanceYd": -29.4,
-        "fairwayShotOutcome": "LEFT"
-      },
-      {
-        "shotId": "10625654057",
-        "scorecardId": "379752055",
-        "holeNumber": 16,
-        "clubId": 950232105,
-        "shotTime": "2026-08-22T20:11:02.000Z",
-        "shotDistanceM": 245.8,
-        "shotDistanceYd": 268.8,
-        "dispersionDistanceM": 64.85,
-        "dispersionDistanceYd": 70.9,
-        "fairwayShotOutcome": "RIGHT"
-      },
       {
         "shotId": "10711375902",
         "scorecardId": "382720938",
@@ -38592,6 +40780,174 @@
         "dispersionDistanceM": 3.92,
         "dispersionDistanceYd": 4.3,
         "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371911",
+        "scorecardId": "395628513",
+        "holeNumber": 8,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T18:54:10.000Z",
+        "shotDistanceM": 190.902,
+        "shotDistanceYd": 208.8,
+        "dispersionDistanceM": -23.8,
+        "dispersionDistanceYd": -26,
+        "fairwayShotOutcome": "LEFT"
+      },
+      {
+        "shotId": "11097371912",
+        "scorecardId": "395628513",
+        "holeNumber": 2,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T17:50:31.000Z",
+        "shotDistanceM": 268.532,
+        "shotDistanceYd": 293.7,
+        "dispersionDistanceM": -1.43,
+        "dispersionDistanceYd": -1.6,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371918",
+        "scorecardId": "395628513",
+        "holeNumber": 10,
+        "clubId": 0,
+        "shotTime": "2026-12-27T19:16:09.000Z",
+        "shotDistanceM": 169.77,
+        "shotDistanceYd": 185.7,
+        "dispersionDistanceM": 21.69,
+        "dispersionDistanceYd": 23.7,
+        "fairwayShotOutcome": "RIGHT"
+      },
+      {
+        "shotId": "11097371920",
+        "scorecardId": "395628513",
+        "holeNumber": 17,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T20:32:58.000Z",
+        "shotDistanceM": 211.665,
+        "shotDistanceYd": 231.5,
+        "dispersionDistanceM": 7.17,
+        "dispersionDistanceYd": 7.8,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371925",
+        "scorecardId": "395628513",
+        "holeNumber": 16,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T20:23:27.000Z",
+        "shotDistanceM": 241.972,
+        "shotDistanceYd": 264.6,
+        "dispersionDistanceM": -6.98,
+        "dispersionDistanceYd": -7.6,
+        "fairwayShotOutcome": "NO_FAIRWAY"
+      },
+      {
+        "shotId": "11097371927",
+        "scorecardId": "395628513",
+        "holeNumber": 13,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T19:46:29.000Z",
+        "shotDistanceM": 189.862,
+        "shotDistanceYd": 207.6,
+        "dispersionDistanceM": 6.42,
+        "dispersionDistanceYd": 7,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371928",
+        "scorecardId": "395628513",
+        "holeNumber": 9,
+        "clubId": 955153681,
+        "shotTime": "2026-12-27T19:04:50.000Z",
+        "shotDistanceM": 165.467,
+        "shotDistanceYd": 181,
+        "dispersionDistanceM": -23.71,
+        "dispersionDistanceYd": -25.9,
+        "fairwayShotOutcome": "LEFT"
+      },
+      {
+        "shotId": "11097371933",
+        "scorecardId": "395628513",
+        "holeNumber": 18,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T20:44:00.000Z",
+        "shotDistanceM": 179.663,
+        "shotDistanceYd": 196.5,
+        "dispersionDistanceM": 28.25,
+        "dispersionDistanceYd": 30.9,
+        "fairwayShotOutcome": "RIGHT"
+      },
+      {
+        "shotId": "11097371934",
+        "scorecardId": "395628513",
+        "holeNumber": 6,
+        "clubId": 955153681,
+        "shotTime": "2026-12-27T18:36:00.000Z",
+        "shotDistanceM": 174.338,
+        "shotDistanceYd": 190.7,
+        "dispersionDistanceM": 21.36,
+        "dispersionDistanceYd": 23.4,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371935",
+        "scorecardId": "395628513",
+        "holeNumber": 4,
+        "clubId": 955153681,
+        "shotTime": "2026-12-27T18:11:27.000Z",
+        "shotDistanceM": 228.649,
+        "shotDistanceYd": 250.1,
+        "dispersionDistanceM": -11.55,
+        "dispersionDistanceYd": -12.6,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371936",
+        "scorecardId": "395628513",
+        "holeNumber": 12,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T19:35:42.000Z",
+        "shotDistanceM": 219.123,
+        "shotDistanceYd": 239.6,
+        "dispersionDistanceM": 13.95,
+        "dispersionDistanceYd": 15.3,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371938",
+        "scorecardId": "395628513",
+        "holeNumber": 14,
+        "clubId": 0,
+        "shotTime": "2026-12-27T20:03:29.000Z",
+        "shotDistanceM": 188.527,
+        "shotDistanceYd": 206.2,
+        "dispersionDistanceM": -15.24,
+        "dispersionDistanceYd": -16.7,
+        "fairwayShotOutcome": "LEFT"
+      },
+      {
+        "shotId": "11097371941",
+        "scorecardId": "395628513",
+        "holeNumber": 5,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T18:20:49.000Z",
+        "shotDistanceM": 244.73,
+        "shotDistanceYd": 267.6,
+        "dispersionDistanceM": 6.37,
+        "dispersionDistanceYd": 7,
+        "fairwayShotOutcome": "HIT"
+      },
+      {
+        "shotId": "11097371946",
+        "scorecardId": "395628513",
+        "holeNumber": 1,
+        "clubId": 950232105,
+        "shotTime": "2026-12-27T17:38:55.000Z",
+        "shotDistanceM": 211.26,
+        "shotDistanceYd": 231,
+        "dispersionDistanceM": 45.18,
+        "dispersionDistanceYd": 49.4,
+        "fairwayShotOutcome": "RIGHT"
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "source": "thegrint",
   "adapter": "parse-grint-export.mjs",
-  "capturedAt": "2026-12-20T15:55:29.517Z",
-  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json + raw/grint-export-2026-12-20-1555.json",
+  "capturedAt": "2026-12-28T21:17:23.698Z",
+  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json + raw/grint-export-2026-12-20-1555.json + raw/grint-export-2026-12-28-2117.json",
   "userId": "1221374",
-  "handicapIndex": 13.9,
+  "handicapIndex": 12.8,
   "rounds": [
     {
       "roundId": "13764594",
@@ -17633,6 +17633,104 @@
         ]
       },
       "flags": []
+    },
+    {
+      "roundId": "65940428",
+      "entry": "full",
+      "url": "https://thegrint.com/score/edit_score/65940428?handicap_company_id=3",
+      "date": "2026-12-27",
+      "courseGrintId": "36080",
+      "courseName": "Ke'olu | Hualalai Golf Club",
+      "teeName": "Koa",
+      "courseHandicap": "12.0",
+      "holesRecorded": 18,
+      "totals": {
+        "strokes": 79,
+        "putts": 31
+      },
+      "perHole": {
+        "strokes": [
+          "4",
+          "5",
+          "4",
+          "4",
+          "4",
+          "5",
+          "2",
+          "3",
+          "5",
+          "4",
+          "4",
+          "4",
+          "8",
+          "5",
+          "4",
+          "4",
+          "4",
+          "6"
+        ],
+        "putts": [
+          "1",
+          "2",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "1",
+          "1",
+          "2",
+          "3",
+          "2",
+          "2",
+          "3",
+          "2",
+          "2"
+        ],
+        "fairways": [
+          "2",
+          "3",
+          "2",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "3",
+          "2",
+          "3",
+          "3",
+          "8"
+        ],
+        "shotCodes": [
+          "",
+          "",
+          "S",
+          "",
+          "",
+          "S",
+          "",
+          "",
+          "F",
+          "",
+          "",
+          "",
+          "D",
+          "",
+          "",
+          "",
+          "",
+          "D"
+        ]
+      },
+      "flags": []
     }
   ],
   "differentials": [
@@ -18662,7 +18760,7 @@
       "seq": 147,
       "courseName": "Eagle Vines Golf Club",
       "differential": 16.7,
-      "countsTowardHdcp": true,
+      "countsTowardHdcp": false,
       "trendingHdcp": 11.4
     },
     {
@@ -18790,6 +18888,13 @@
       "differential": 19.7,
       "countsTowardHdcp": false,
       "trendingHdcp": 13.9
+    },
+    {
+      "seq": 166,
+      "courseName": "Ke'olu | Hualalai Golf Club",
+      "differential": 8,
+      "countsTowardHdcp": true,
+      "trendingHdcp": 12.8
     }
   ],
   "series": {
@@ -19425,6 +19530,10 @@
       {
         "courseName": "Papago Golf Course",
         "value": 6
+      },
+      {
+        "courseName": "Ke'olu | Hualalai Golf Club",
+        "value": 8
       }
     ],
     "parSavesPct": [
@@ -20063,6 +20172,10 @@
       {
         "courseName": "Papago Golf Course",
         "value": 29
+      },
+      {
+        "courseName": "Ke'olu | Hualalai Golf Club",
+        "value": 29
       }
     ],
     "fairwayHitPct": [
@@ -20537,6 +20650,10 @@
       {
         "courseName": "Papago Golf Course",
         "value": 50
+      },
+      {
+        "courseName": "Ke'olu | Hualalai Golf Club",
+        "value": 85.7
       }
     ],
     "par3HitPct": [
@@ -21171,6 +21288,10 @@
       {
         "courseName": "Papago Golf Course",
         "value": 25
+      },
+      {
+        "courseName": "Ke'olu | Hualalai Golf Club",
+        "value": 50
       }
     ],
     "puttDist": [
@@ -22436,6 +22557,14 @@
         "putts1": 2,
         "putts2": 24,
         "putts3": 12,
+        "putts4Plus": 0
+      },
+      {
+        "courseName": "Ke'olu | Hualalai Golf Club",
+        "putts0": 0,
+        "putts1": 7,
+        "putts2": 18,
+        "putts3": 6,
         "putts4Plus": 0
       }
     ]
