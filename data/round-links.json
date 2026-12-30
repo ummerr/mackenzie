@@ -285,6 +285,23 @@
         }
       ],
       "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
+    },
+    {
+      "scorecardId": "395863637",
+      "garminDate": "2026-12-29",
+      "garminCourseName": "Hualalai Golf Club ~ Ke'olu Course",
+      "roundId": "65980243",
+      "status": "confirmed",
+      "basis": "same facility, same date, same strokes",
+      "candidates": [
+        {
+          "roundId": "65980243",
+          "date": "2026-12-29",
+          "courseName": "Ke'olu | Hualalai Golf Club",
+          "strokes": 99
+        }
+      ],
+      "note": "auto-confirmed: one candidate, same facility, same date, same strokes (DECISIONS.md 2026-10-12)"
     }
   ]
 }
