@@ -1,8 +1,8 @@
 {
   "source": "thegrint",
   "adapter": "parse-grint-export.mjs",
-  "capturedAt": "2026-12-30T18:12:30.340Z",
-  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json + raw/grint-export-2026-12-20-1555.json + raw/grint-export-2026-12-28-2117.json + raw/grint-export-2026-12-30-1812.json",
+  "capturedAt": "2027-01-01T18:40:06.009Z",
+  "rawFile": "raw/grint-export-2026-08-19.json + raw/grint-export-2026-08-23-0235.json + raw/grint-export-2026-09-09-1640.json + raw/grint-export-2026-09-16-1610.json + raw/grint-export-2026-09-29-1522.json + raw/grint-export-2026-10-06-1604.json + raw/grint-export-2026-10-15-1616.json + raw/grint-export-2026-12-11-0401.json + raw/grint-export-2026-12-18-1635.json + raw/grint-export-2026-12-19-1540.json + raw/grint-export-2026-12-20-1555.json + raw/grint-export-2026-12-28-2117.json + raw/grint-export-2026-12-30-1812.json + raw/grint-export-2027-01-01-1840.json",
   "userId": "1221374",
   "handicapIndex": 12.8,
   "rounds": [
@@ -17829,6 +17829,104 @@
         ]
       },
       "flags": []
+    },
+    {
+      "roundId": "66030337",
+      "entry": "full",
+      "url": "https://thegrint.com/score/edit_score/66030337?handicap_company_id=3",
+      "date": "2026-12-31",
+      "courseGrintId": "10879",
+      "courseName": "Nicklaus Course | Hualalai Golf Club",
+      "teeName": "Championship",
+      "courseHandicap": "12.0",
+      "holesRecorded": 18,
+      "totals": {
+        "strokes": 92,
+        "putts": 34
+      },
+      "perHole": {
+        "strokes": [
+          "5",
+          "5",
+          "5",
+          "8",
+          "3",
+          "5",
+          "5",
+          "6",
+          "5",
+          "8",
+          "4",
+          "5",
+          "4",
+          "5",
+          "4",
+          "4",
+          "4",
+          "7"
+        ],
+        "putts": [
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "fairways": [
+          "8",
+          "1",
+          "3",
+          "8",
+          "3",
+          "2",
+          "3",
+          "8",
+          "3",
+          "1",
+          "3",
+          "8",
+          "1",
+          "2",
+          "3",
+          "3",
+          "2",
+          "8"
+        ],
+        "shotCodes": [
+          "",
+          "",
+          "",
+          "DD",
+          "",
+          "",
+          "",
+          "",
+          "D",
+          "F",
+          "F",
+          "D",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "SDD"
+        ]
+      },
+      "flags": []
     }
   ],
   "differentials": [
@@ -19000,6 +19098,13 @@
       "differential": 23,
       "countsTowardHdcp": false,
       "trendingHdcp": 12.8
+    },
+    {
+      "seq": 168,
+      "courseName": "Nicklaus Course | Hualalai Golf Club",
+      "differential": 16.6,
+      "countsTowardHdcp": false,
+      "trendingHdcp": 12.8
     }
   ],
   "series": {
@@ -19643,6 +19748,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 3
+      },
+      {
+        "courseName": "Nicklaus Course | Hualalai Golf Club",
+        "value": 7
       }
     ],
     "parSavesPct": [
@@ -20289,6 +20398,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 17
+      },
+      {
+        "courseName": "Nicklaus Course | Hualalai Golf Club",
+        "value": 0
       }
     ],
     "fairwayHitPct": [
@@ -20771,6 +20884,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 71.4
+      },
+      {
+        "courseName": "Nicklaus Course | Hualalai Golf Club",
+        "value": 42.9
       }
     ],
     "par3HitPct": [
@@ -21413,6 +21530,10 @@
       {
         "courseName": "Ke'olu | Hualalai Golf Club",
         "value": 75
+      },
+      {
+        "courseName": "Nicklaus Course | Hualalai Golf Club",
+        "value": 25
       }
     ],
     "puttDist": [
@@ -22694,6 +22815,14 @@
         "putts1": 2,
         "putts2": 28,
         "putts3": 6,
+        "putts4Plus": 0
+      },
+      {
+        "courseName": "Nicklaus Course | Hualalai Golf Club",
+        "putts0": 0,
+        "putts1": 2,
+        "putts2": 32,
+        "putts3": 0,
         "putts4Plus": 0
       }
     ]
